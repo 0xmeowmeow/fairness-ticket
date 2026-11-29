@@ -41,7 +41,7 @@ All the numbers are in [`data.json`](data.json). To see how a different set of w
 
 - **The ranking follows from the data.** `build-changes.py` reads the party scores out of `index.html`, applies the weights, and stops with an error if the result does not match the published order.
 - **The change record follows from the pages.** The differences between versions are computed from the archived pages themselves, not written by hand. The reasons and the quoted remarks are in the script, where they can be read.
-- **This repository has its own history.** Every later change to any file is a commit.
+- **This repository records changes from 30 November 2026 onward.** Its earlier history was reset on that date when the author withdrew some material. The published versions of the ranking and the change record are unaffected.
 
 To rebuild: `python3 build-changes.py` (Python 3, no packages needed).
 
