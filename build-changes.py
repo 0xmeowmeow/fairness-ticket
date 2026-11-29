@@ -15,9 +15,16 @@ VERSIONS = [
     ('4', 'v4/index.html', '29 November 2026', 'States the finding that no party passes every time. Opens the page to submissions.'),
     ('5', 'v5/index.html', '29 November 2026', 'States the one outcome the page is after. Adds the case for modelling both sides of an attack, and a caveat on the AI\'s own calibration.'),
     ('6', 'v6/index.html', '30 November 2026', 'Sets out what is and is not supported about where the letter against Steele-John came from.'),
-    ('7', 'index.html', '30 November 2026', 'Withdraws a suggested link between the letter and the leadership ballot. Moves the affair to its own page.'),
+    ('7', 'v7/index.html', '30 November 2026', 'Withdraws a suggested link between the letter and the leadership ballot. Moves the affair to its own page.'),
+    ('8', 'index.html', '30 November 2026', 'Narrows the site to the ranking and the case for an office for men. Side pages are archived.'),
 ]
 NOTES = {
+ '8': [
+  ('Archived: the page of the author\'s positions on other questions. It stays at meow-meow.io/fairness-ticket/positions/ and is no longer linked from current pages or open to challenge.', 'The author\'s decision, to keep the argument on the ranking and the case for an office for men. Each of those entries is a separate debate.'),
+  ('Archived: the commentary on the Steele-John affair, now at meow-meow.io/fairness-ticket/steele-john/commentary/. The Steele-John page keeps the timeline, the claims with their levels of support, what was looked for and not found, and his own statement.', 'The facts support his place in the ranking. The commentary is the author\'s judgment and is a separate debate.'),
+  ('Kept: the page on the exchange between two senators.', 'The author judged it necessary, because it is the explanation he is most often asked for.'),
+  ('Links to the archived pages removed from the ranking and the questions page.', 'So that the pages in current use point only at the argument being made.'),
+ ],
  '7': [
   ('Taken down by the author: the page reading one comment thread closely, and the entry on consent, domestic violence and suicide under other questions.', 'The author\'s decision. Both are kept privately.'),
   ('Withdrawn: the row that listed a link between the letter and the party\'s leadership ballot as "circumstantial", and the rows that existed only to support it.', 'The author set the test himself: if the source of the suggestion could not be found, the claim would not be made, even as circumstantial. The AI checked published reports and looked for the commentary the author remembered reading. What it found argues that women\'s safety was being used for political ends. It does not mention the leadership ballot.'),
@@ -291,6 +298,11 @@ for i,(v,path,date,what) in enumerate(VERSIONS[:-1]):
     t=t.replace('<body>\n','<body>\n'+ban,1)
     (HERE/path).write_text(t)
 print('built changes/ and', len(VERSIONS)-1, 'archive page(s)')
+
+def archived(html_text, what):
+    ban=f'<div class="banner"><b>Archived.</b> {what} It is kept for the record, is not part of the current argument, and is not open to submissions. <a href="{BASE}">Go to the current ranking</a> · <a href="{BASE}changes/">See the change record</a></div>\n'
+    t=html_text.replace('</head>','<meta name="robots" content="noindex"></head>',1) if 'name="robots"' not in html_text else html_text
+    return t.replace('<body>\n','<body>\n'+ban,1)
 
 # ---------------------------------------------------------------- submissions and decisions
 # decisions-data.json is a list of objects, newest first:
@@ -609,7 +621,6 @@ FAQ = [
    'On racist: this ranking measures one thing, and race is not it. One Nation\'s record on immigration and on Muslim Australians is real. Nothing here scores it, and nothing here excuses it. The author does not share many of One Nation\'s views and has said so. Placing a party high on one test is not adopting the rest of its platform, any more than placing a Greens senator first makes the author a Green.',
    'Racist policies harm people, and men are among the people they harm. The author recognises that. The decision to put this one issue first is, in the end, rooted in helping himself first, and the rule behind it is the one given on every flight: put on your own oxygen mask before attending to others. The author sees the cost of that choice and stands by it.',
    'If One Nation\'s record on race rules the party out for you, that is a legitimate way to weigh things. It is a dimension this page does not have. You can <a href="'+BASE+'submit/">argue that it should</a>, and the answer will be posted either way.',
-   'The author\'s own view of whether One Nation deserves the label, and the challenge to that view, are set out in full under <a href="'+BASE+'positions/#one-nation-racist">how the author reasons about other things</a>.',
    'On dumb: the working is all here. The sources, the weights, every revision, and the mistakes, including the ones the AI made and the ones that went against the author. Find the error and <a href="'+BASE+'submit/">send it in</a>.']),
  ('women', 'Is this against women, or against feminism?',
   ['No. The outcome the page is after is equality between men and women. It says in terms that women are the larger group harmed on every survey measure and that funding should reflect that, that nothing women have won should be rolled back, and that a threat against women is exactly as indefensible as a threat against men. See <a href="'+BASE+'#after">what this page is after</a>.',
@@ -662,7 +673,7 @@ FAQ_COMMENTS = [
 
 fb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · questions</div><h1>Questions people ask</h1>',
  '<p class="lede">Short answers to the things this page gets asked, starting with the obvious one: why the order looks the way it does.</p>',
- f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}positions/">The author on other issues</a> · <a href="{BASE}try/">Try your own weights</a> · <a href="{BASE}submit/">Submit evidence or a correction</a></p>',
+ f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}exchange/">One exchange, read in layers</a> · <a href="{BASE}try/">Try your own weights</a> · <a href="{BASE}submit/">Submit evidence or a correction</a></p>',
  '<ul>'+''.join(f'<li><a href="#{i}">{E(q)}</a></li>' for i,q,_ in FAQ)+'</ul><p><b>Raised in the comments</b></p><ul>'+''.join(f'<li><a href="#{i}">{E(q)}</a></li>' for i,q,_ in FAQ_COMMENTS)+'</ul></section>']
 for i,q,ps_ in FAQ:
     fb.append(f'<section id="{i}"><h2>{E(q)}</h2>'+''.join(f'<p>{x}</p>' for x in ps_)+'</section>')
@@ -766,14 +777,17 @@ pb.append('<section id="coming"><h2>Still to be written up</h2><p>The author has
 pb.append(f'<footer>Want the author\'s reasoning on something else? <a href="{BASE}submit/">Ask through the form</a>. If it is answered, it is added here.</footer></div>')
 pp=page('Fairness Ticket: other questions','How the author of the Fairness Ticket reasons about other issues, with each position open to challenge.',BASE+'positions/','\n'.join(pb))
 pp=pp.replace('</head>','<style>details{border:1px solid var(--line);background:var(--surface);padding:.6rem .9rem;max-width:68ch}summary{cursor:pointer;font-weight:600}details ol{margin:.7rem 0 .2rem;padding-left:1.3rem;display:flex;flex-direction:column;gap:.5rem}.pill{font-family:var(--mono);font-size:.78rem;padding:.1rem .5rem;border:1px solid var(--line)}summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}</style></head>',1)
-(HERE/'positions'/'index.html').write_text(pp)
-print('built positions/ with', len(POSITIONS), 'position(s)')
+pp=pp.replace(f'<p class="note"><a href="{BASE}submit/">Challenge this position</a></p>','')
+pp=re.sub(r'<p class="note"><a href="[^"]*">Back to the ranking</a> · <a href="[^"]*exchange/">One exchange, read in layers</a> · <a href="[^"]*faq/">Questions people ask</a> · <a href="[^"]*submit/">Challenge a position</a></p>','',pp)
+pp=re.sub(r'<footer>Want the author\'s reasoning on something else\?.*?</footer>','<footer>This page is archived and is no longer being added to.</footer>',pp,flags=re.S)
+(HERE/'positions'/'index.html').write_text(archived(pp,'These are the author\'s positions on questions other than the ranking, as they stood on 30 November 2026.'))
+print('built positions/ (archived) with', len(POSITIONS), 'position(s)')
 
 
 # ---------------------------------------------------------------- one exchange, read in layers
 xb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · one exchange</div><h1>Two posts that hold the whole country</h1>',
  '<p class="lede">In September 2022 two Australian senators exchanged a few sentences. Most people saw one thing in it and stopped. The author\'s view is that almost everything about where Australia is now can be read out of that exchange, if it is read in layers.</p>',
- f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}positions/">The author on other issues</a> · <a href="{BASE}submit/">Challenge this reading</a></p></section>',
+ f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}faq/">Questions people ask</a> · <a href="{BASE}submit/">Challenge this reading</a></p></section>',
 
  '<section id="what"><h2>What was said</h2><p>Queen Elizabeth II died on 8 September 2022. The next day Senator Mehreen Faruqi, of the Greens, posted this, and went on to call for a treaty with First Nations, reparations and a republic:</p>'
  '<blockquote>Condolences to those who mourn the Queen. I cannot mourn the leader of a racist empire built on stolen lives, land and wealth of colonized people.</blockquote>'
@@ -811,7 +825,7 @@ xb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
 
  '<section id="limits"><h2>What this reading rests on</h2><ul><li>The two posts are quoted from a published summary of the first judgment. The court\'s own pages could not be opened; the appeal outcome is from news reports of it.</li><li>The reading of Hanson\'s list as the Australian dream is the author\'s interpretation. The court made no finding about that part of her reply.</li><li>School-leaving age and parts of both careers are from memory.</li><li>The poll and survey figures are from different sources and dates. The 31% is a floor from arithmetic, not a measured overlap.</li><li>No analysis of One Nation\'s Victorian vote by income or education had been published when this was written. "Outer edge" rests on two seats.</li><li>Everything here can be challenged, and the people best placed to do it are other Australians who read that exchange differently.</li></ul></section>',
 
- f'<footer>Sources: <a href="https://www.hrlc.org.au/case-summaries/2024-11-25-faruqi-v-hanson">summary of Faruqi v Hanson [2024] FCA 1264</a>; <a href="https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2026/2026fcafc0096">Hanson v Faruqi [2026] FCAFC 96</a>; <a href="https://scanloninstitute.org.au/mapping-social-cohesion-2025/">Mapping Social Cohesion 2025</a>; <a href="https://www.abc.net.au/news/2026-11-29/greens-celebrate-historic-victorian-success/107438624">ABC on the Victorian result</a>. More of the author\'s reasoning is under <a href="{BASE}positions/">other questions</a>.</footer></div>']
+ f'<footer>Sources: <a href="https://www.hrlc.org.au/case-summaries/2024-11-25-faruqi-v-hanson">summary of Faruqi v Hanson [2024] FCA 1264</a>; <a href="https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2026/2026fcafc0096">Hanson v Faruqi [2026] FCAFC 96</a>; <a href="https://scanloninstitute.org.au/mapping-social-cohesion-2025/">Mapping Social Cohesion 2025</a>; <a href="https://www.abc.net.au/news/2026-11-29/greens-celebrate-historic-victorian-success/107438624">ABC on the Victorian result</a>.</footer></div>']
 xp=page('Fairness Ticket: one exchange','The 2022 exchange between Pauline Hanson and Mehreen Faruqi, read in layers: race, class, power, the Australian dream and what came after.',BASE+'exchange/','\n'.join(xb))
 xp=xp.replace('</head>','<style>blockquote{margin:0;padding:.7rem 1rem;border-left:4px solid var(--muted);background:var(--surface);max-width:68ch;font-style:italic}ol{margin:0;padding-left:1.3rem;max-width:68ch;display:flex;flex-direction:column;gap:.45rem}</style></head>',1)
 (HERE/'exchange'/'index.html').write_text(xp)
@@ -861,5 +875,12 @@ sb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
  '<section id="silence"><h2>What the silence means</h2><p>Nothing on this page shows who was behind the letter. That absence should not be read as showing that nobody was, or that there is nothing to find. It has to be weighed together with why it is absent.</p><p>In this affair, the people who would know cannot speak. The seven signatories are not named. The party\'s process is confidential. The inquiry has not reported, and it is not certain its findings will be published in full. Anyone who named a person without proof would risk a defamation claim. So the public record has a hole in it, and the hole is made by rules. It is not made by there being nothing there.</p><p>That is why a woman who wants him heard could only ask the question, who benefits if he is absent, and could not answer it. The author cannot answer it either, and this page does not try. Nobody can say. That is the point being made, and it is the only one.</p><p>A hole carries information about its edges. It shows exactly where speech stops. It does not show what is inside, and this page does not claim to know.</p><p>The silence hides things in both directions. The letter itself says there were others too afraid of backlash to sign it. A process in which the accused, the people accusing and the people watching are all unable to speak cannot do justice to any of them. The harm that results is not aimed by anyone, and it does not fall evenly.</p><p>This is one reason the author puts so much weight on free speech, and why he sees the two subjects as linked. He does not feel safe or free writing criticism of this kind: a page like this one risks being given a label that has nothing to do with what it says. The ranking sets out the mechanism he is worried about, in <a href="'+BASE+'#criticism">what happens to criticism</a> and <a href="'+BASE+'#laws">the two new laws</a>: criticism of a framework built around one sex is filed as backlash, and the law then penalises what is left up and not what is taken down. That mechanism would fall harder on one sex. Whether anyone intends that is not something this page has shown.</p></section>',
  '<section><h2>What would change this page</h2><ul><li>The findings of the inquiry, whichever way they go.</li><li>The outcome of the charges against his former partner.</li><li>Any evidence of who wrote or leaked the letter, from someone with direct knowledge.</li></ul></section>',
  f'<footer>Sources: ABC, 15, 16 and 18 October 2026; SBS, 19 October 2026; Guardian Australia, 18 October 2026; Crikey, 19 October 2026; News24; reports of the charges in early November 2026. Links are with the <a href="{BASE}#sources">ranking\'s sources</a>.</footer></div>']
-(HERE/'steele-john'/'index.html').write_text(page('Fairness Ticket: the Steele-John affair','What happened to Senator Jordon Steele-John in October 2026, with each claim given exactly the support it has.',BASE+'steele-john/','\n'.join(sb)))
+KEEP=('What happened, in order','Each claim, and how far it is supported','Looked for and not found','What he said','What would change this page')
+facts=[x for x in sb if '<h2>' not in x and '<h2 ' not in x or any('<h2>'+k in x for k in KEEP)]
+comm=[x for x in sb if ('<h2>' in x or '<h2 ' in x) and not any('<h2>'+k in x for k in KEEP)]
+(HERE/'steele-john'/'index.html').write_text(page('Fairness Ticket: the Steele-John affair','What happened to Senator Jordon Steele-John in October 2026, with each claim given exactly the support it has.',BASE+'steele-john/','\n'.join(facts)))
+cpage=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · one case · commentary</div><h1>The Steele-John affair: the author\'s commentary</h1><p class="lede">The author\'s reading of what the affair shows. The facts, with their levels of support, are on <a href="'+BASE+'steele-john/">the main page for this case</a>.</p></section>']+comm+['<footer>This page is archived and is no longer being added to.</footer></div>']
+cp=page('Fairness Ticket: Steele-John commentary','The author\'s commentary on the Steele-John affair, archived.',BASE+'steele-john/commentary/','\n'.join(cpage))
+cp=cp.replace('</head>','<style>blockquote{margin:0;padding:.7rem 1rem;border-left:4px solid var(--muted);background:var(--surface);max-width:68ch;font-style:italic}</style></head>',1)
+(HERE/'steele-john'/'commentary'/'index.html').write_text(archived(cp,'This is the author\'s commentary on the Steele-John affair, as it stood on 30 November 2026.'))
 print('built steele-john/')
