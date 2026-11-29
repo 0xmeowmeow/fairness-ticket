@@ -22,6 +22,7 @@ VERSIONS = [
 NOTES = {
  '9': [
   ('Added under "What this page is after": a statement that trans men and trans women both need support and are at least partly under this argument\'s umbrella.', 'The author\'s own statement, added at his request. No score changed.'),
+  ('Added to the same section: intersex people need representation; whether trans and intersex people want their own office or a place in this one is theirs to decide.', 'The author\'s own statement. He will support those fights where warranted and does not claim to lead them.'),
  ],
  '8': [
   ('Archived: the page of the author\'s positions on other questions. It stays at meow-meow.io/fairness-ticket/positions/ and is no longer linked from current pages or open to challenge.', 'The author\'s decision, to keep the argument on the ranking and the case for an office for men. Each of those entries is a separate debate.'),
