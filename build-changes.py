@@ -16,9 +16,13 @@ VERSIONS = [
     ('5', 'v5/index.html', '29 November 2026', 'States the one outcome the page is after. Adds the case for modelling both sides of an attack, and a caveat on the AI\'s own calibration.'),
     ('6', 'v6/index.html', '30 November 2026', 'Sets out what is and is not supported about where the letter against Steele-John came from.'),
     ('7', 'v7/index.html', '30 November 2026', 'Withdraws a suggested link between the letter and the leadership ballot. Moves the affair to its own page.'),
-    ('8', 'index.html', '30 November 2026', 'Narrows the site to the ranking and the case for an office for men. Side pages are archived.'),
+    ('8', 'v8/index.html', '30 November 2026', 'Narrows the site to the ranking and the case for an office for men. Side pages are archived.'),
+    ('9', 'index.html', '1 December 2026', 'Says who the argument includes: trans men and trans women.'),
 ]
 NOTES = {
+ '9': [
+  ('Added under "What this page is after": a statement that trans men and trans women both need support and are at least partly under this argument\'s umbrella.', 'The author\'s own statement, added at his request. No score changed.'),
+ ],
  '8': [
   ('Archived: the page of the author\'s positions on other questions. It stays at meow-meow.io/fairness-ticket/positions/ and is no longer linked from current pages or open to challenge.', 'The author\'s decision, to keep the argument on the ranking and the case for an office for men. Each of those entries is a separate debate.'),
   ('Archived: the commentary on the Steele-John affair, now at meow-meow.io/fairness-ticket/steele-john/commentary/. The Steele-John page keeps the timeline, the claims with their levels of support, what was looked for and not found, and his own statement.', 'The facts support his place in the ranking. The commentary is the author\'s judgment and is a separate debate.'),
@@ -148,6 +152,9 @@ SAID = [
   ('Author', 'Pointed out the page left out the Greens\' own earlier investigation and the police findings: the party knew about the claims and had taken a stance it then abandoned.'),
   ('AI', 'I had the "not substantiated" statement and the charge report from my first search and left both off the page while adding the critic. That is now in the account section.'),
   ('AI', 'The police closing the complaint against Steele-John is his account. The charges against his former partner are reported by several outlets; her case has not been decided.'),
+ ]),
+ ('Version 9', [
+  ('Author', 'Asked for one more thing to be added: support for trans men and trans women. Both need support. The fight is for men, it has large effects on trans people too, and neither group is completely included or excluded.'),
  ]),
  ('Version 7', [
   ('Author', 'Said the suggestion had come from a party supporter, a woman who strongly supports women and who saw the affair as gender being used as a weapon. Said that if the source could not be found the claim would not be made, even as circumstantial: "I am not going around inventing conspiracies."'),
