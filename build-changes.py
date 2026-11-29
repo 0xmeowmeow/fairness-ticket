@@ -1,0 +1,865 @@
+#!/usr/bin/env python3
+"""Build the archive banner pages and the change log for /fairness-ticket/.
+Run from this folder after editing index.html:  python3 build-changes.py
+To add a version: copy the outgoing index.html to vN/index.html first, add an entry to VERSIONS and NOTES."""
+import difflib, html, re, pathlib
+from html.parser import HTMLParser
+HERE = pathlib.Path(__file__).parent
+BASE = 'https://meow-meow.io/fairness-ticket/'
+REPO = 'https://github.com/0xmeowmeow/fairness-ticket'
+# oldest first; the last one is the current page
+VERSIONS = [
+    ('1', 'v1/index.html', '29 November 2026', 'First published version.'),
+    ('2', 'v2/index.html', '29 November 2026', 'Rescored against a wider evidence file. Adds a sixth dimension and the AI\'s own account.'),
+    ('3', 'v3/index.html', '29 November 2026', 'Adds the two new laws, how criticism is handled, and what the Greens already knew about Steele-John.'),
+    ('4', 'v4/index.html', '29 November 2026', 'States the finding that no party passes every time. Opens the page to submissions.'),
+    ('5', 'v5/index.html', '29 November 2026', 'States the one outcome the page is after. Adds the case for modelling both sides of an attack, and a caveat on the AI\'s own calibration.'),
+    ('6', 'v6/index.html', '30 November 2026', 'Sets out what is and is not supported about where the letter against Steele-John came from.'),
+    ('7', 'index.html', '30 November 2026', 'Withdraws a suggested link between the letter and the leadership ballot. Moves the affair to its own page.'),
+]
+NOTES = {
+ '7': [
+  ('Taken down by the author: the page reading one comment thread closely, and the entry on consent, domestic violence and suicide under other questions.', 'The author\'s decision. Both are kept privately.'),
+  ('Withdrawn: the row that listed a link between the letter and the party\'s leadership ballot as "circumstantial", and the rows that existed only to support it.', 'The author set the test himself: if the source of the suggestion could not be found, the claim would not be made, even as circumstantial. The AI checked published reports and looked for the commentary the author remembered reading. What it found argues that women\'s safety was being used for political ends. It does not mention the leadership ballot.'),
+  ('Recorded in the AI\'s account on the ranking: how it described the party\'s file on Steele-John, and how it treated the author\'s judgment of the leader.', 'The author asked for it to be recorded. The AI had taken a newspaper\'s description of the file as a secret dossier for managing the media, when the man it concerned and the party\'s own finding described a record made in his support. It also answered the author\'s moral judgment of the leader as if it were a factual claim needing proof.'),
+  ('Removed from the positions page and the Steele-John page: the writer\'s defence of "kill all men" and the softening placed around it.', 'The AI had written in her defence ("stated fairly"), that it was not a crime, that she apologised, and that the politicians beside her were there for another cause. Each is a version of a defence the AI had made in earlier conversations with the author and withdrawn, and it had read that record the day before. The author pointed it out. One standard: a call to kill any group is indefensible.'),
+  ('New page for the whole Steele-John affair: a timeline, each claim with its level of support, and what was looked for and not found.', 'Requested by the author.'),
+ ],
+ '6': [
+  ('New table in the Steele-John entry: nine claims about where the letter came from, each with its level of support.', 'The author asked for a suggestion he had heard, that the letter followed from the leadership ballot, to be stated at exactly the level of support each part is owed. No score changed.'),
+  ('Added after the table: what the affair would show if Steele-John\'s account is right.', 'The author\'s point: gender can be used as an attack by people with power against others with power. Stated conditionally, because the account is not established.'),
+  ('The table names no one as responsible for the letter.', 'The AI searched and found no source connecting the letter to any candidate in the ballot. The author\'s instruction was not to overstate by the smallest amount, and the page\'s own rule is that an allegation needs direct knowledge.'),
+ ],
+ '5': [
+  ('New section: "What this page is after".', 'The author holds one outcome and no platform, and said so. An earlier draft by the AI listed six positions; the author corrected it. The AI then named the outcome as an office for men; the author corrected that too. The outcome is equality between men and women, and the office, standing next to the Office for Women, is the means.'),
+  ('New passage: "Preventing an attack means modelling it", with a study of two-way violence.', 'The author\'s argument: preventing harm to women needs a model of the attack, including what is not currently measured. The AI found and checked the study.'),
+  ('New page: "Questions people ask", including what radical centrism is and the author having once stood against Barnaby Joyce.', 'Requested by the author. Most people do not understand the position, and someone had pointed out the Joyce coincidence.'),
+  ('New page: "How the author reasons about other things", starting with whether One Nation is a racist party.', 'Requested by the author, so that readers can see how positions are reached and challenged. The first entry includes the AI\'s correction of the author, which he asked for.'),
+  ('Questions page: eleven more answers, to objections raised in public comments on the author\'s posts.', 'Requested by the author. The comments were read, reworded and grouped; nobody is named or quoted.'),
+  ('New page: "How the same comments read to different people", a close reading of the replies to the author\'s Men\'s Day post.', 'Requested by the author, who read them while grieving a friend, so that people can see what effect such replies have.'),
+  ('Corrected on the thread page: a category the AI had titled "Men abusing the women who disagreed".', 'The AI wrote it from a misreading. The captured thread shows insults in every direction, and the harshest exchange was between two men. The error leaned the same way as the ones described in the AI\'s account on the ranking. The author\'s point that rough language depends on context and culture replaced it.'),
+  ('Added to "What this page is after": the one question the page tries to answer.', 'The author\'s own statement of its scope: whether his vote is the best choice at the time, and nothing wider.'),
+  ('New page: "Two posts that hold the whole country", the 2022 exchange between Pauline Hanson and Mehreen Faruqi read in layers.', 'Requested by the author, who holds that the exchange contains the whole picture of where the country is and that most people stop at one layer of it.'),
+  ('All the code and data made public, and linked from the ranking.', 'The author: without it people would criticise the page, and they would be right to.'),
+  ('New page linked from the ranking: "Change the rule and see what happens", with the scores published as a data file.', 'The author\'s idea: readers who care about the issue should be able to change the weights and the scores and see their own order.'),
+  ('New section: a caveat that the AI\'s calibration has not been checked, with what a check would involve.', 'Requested by the author: "It\'s not personal, just accurate and fair." No score changed.'),
+ ],
+ '4': [
+  ('New table: "The finding: no party passes every time".', 'The AI stated it after weighing the defence bill. The author accepted it as fair and asked for it to be on the page. No score changed.'),
+  ('Wording corrected in the AI\'s account: "a score the author favours" replaced.', 'The author does not prefer any party. "Favours" was the AI\'s word. One Nation was placed first on one test, delivery of an office for men, and nowhere else.'),
+  ('Links added to a submission form and a decisions page.', 'Requested by the author, so anyone can send evidence or a correction and see what was decided.'),
+ ],
+ '3': [
+  ('New section: "Two new laws, read together", covering the Digital Duty of Care bill and the defence bill, with a table of how each party voted.', 'Requested by the author: both bills bear on freedom and have to be read as parts of one system.'),
+  ('One Nation: power answerable to citizens 8 to 6.', 'It voted to pass the defence bill. This is the first revision that lowers the party the author had placed first on the delivery test.'),
+  ('Greens: power answerable 5 to 6. Pocock 7 to 8. Lambie 6 to 5. Liberals 3 to 2.', 'Their votes on the defence bill.'),
+  ('New section: "What happens to criticism". Labor: fair process 3 to 2.', 'Requested by the author. Ministers and the government-funded prevention body class criticism of the campaign as backlash and publish no test for telling the two apart.'),
+  ('Steele-John entry: added what the Greens already knew. Greens: fair process 3 to 2.', 'Pointed out by the author. The party examined the earlier allegations in 2016 and found them not substantiated; police have since charged his former partner. The AI had both facts from its first search and left them out.'),
+ ],  # what changed going INTO this version, and who supplied the reason
+ '2': [
+  ('New dimension, weight 3: "One standard for both sexes".', 'The author\'s earlier written conclusion that the fix is accountability at one standard, not more protection. The first model scored help for men and had no score for accountability.'),
+  ('"Structural reform" renamed "Power answerable to citizens", and it now counts votes on laws that govern speech.', 'The author\'s stated priority: the ability of citizens to criticise and repeal power. Adds the Digital Duty of Care bill and the hate speech laws.'),
+  ('One Nation\'s deduction for the "holiday" remark moved from equal value to one standard.', 'The remark fails the swap test; it does not change which way the party pushes the system. Counting it in both places would count it twice.'),
+  ('New section: "What is measured, and what gets counted".', 'Survey, homicide, suicide and policing figures from the author\'s evidence review.'),
+  ('Removed: an outside critic\'s counter-reading of Steele-John\'s statement, and the link to it.', 'The AI that drafted the page added it unasked, to the accused man\'s entry only. See "What the AI added" on the current page.'),
+  ('New section: the AI\'s own account of what it added.', 'Requested by the author, so readers can see the bias with the evidence.'),
+  ('Labor: equal value 3 to 2, power answerable 2 to 1. Greens: power answerable 7 to 5. Nationals and Liberals: power answerable 2 to 4 and 3.', 'Evidence listed in each party\'s entry on the current page.'),
+ ],
+}
+# Drafts before anything was public. Party scores out of 10 at each step.
+DRAFTS = [
+ ('Draft 1', 'Five dimensions. Steele-John scored as Greens party score plus an adjustment.', 'First attempt at the author\'s criteria.',
+  {'Steele-John':7.2,'One Nation':6.2,'Independents':'5.6–5.9','Nationals':4.2,'Liberals':4.0,'Labor':3.8,'Greens':3.7}),
+ ('Draft 2', 'Steele-John scored on his own record. Labor\'s equal-value score cut. Repacholi marked down.', 'The author supplied Steele-John\'s public statement, Repacholi\'s absence, and Labor\'s 25 November package.',
+  {'Steele-John':9.1,'One Nation':6.4,'Independents':'5.6–5.9','Nationals':4.2,'Liberals':4.0,'Labor':3.5,'Greens':3.7}),
+ ('Draft 3', 'First dimension redefined: measured from today\'s women-only default, not from a party\'s internal balance.', 'The author pointed out the starting point is not level, and that women already have an office.',
+  {'Steele-John':9.1,'One Nation':6.7,'Independents':'5.6–5.9','Nationals':4.2,'Liberals':4.0,'Labor':3.5,'Greens':3.7}),
+ ('Version 1 (published)', 'Tyron Whitten credited for the office-for-men speeches. Preference order and its one condition added.', 'Found while checking the author\'s account of Senator Wong\'s answer.',
+  {'Steele-John':9.1,'One Nation':6.9,'Independents':'5.6–5.9','Nationals':4.2,'Liberals':4.0,'Labor':3.5,'Greens':3.7}),
+ ('Version 2 (published)', 'Sixth dimension added; one renamed; wider evidence.', 'The author\'s earlier evidence file.',
+  {'Steele-John':9.1,'One Nation':6.9,'Independents':5.5,'Nationals':4.7,'Liberals':4.4,'Labor':2.8,'Greens':3.0}),
+ ('Version 3 (published)', 'Two new laws and the handling of criticism added. Greens\' earlier finding on Steele-John added.', 'The author asked for the bills, the criticism evidence and the Greens\' own record to be included.',
+  {'Steele-John':9.1,'One Nation':6.6,'Independents':'5.3–5.6','Nationals':4.7,'Liberals':4.2,'Labor':2.6,'Greens':3.0}),
+ ('Versions 4 and 5 (published)', 'The finding that no party passes; submissions; the one outcome; the calibration caveat.', 'The author accepted the finding and asked for the rest.',
+  {'Steele-John':9.1,'One Nation':6.6,'Independents':'5.3–5.6','Nationals':4.7,'Liberals':4.2,'Labor':2.6,'Greens':3.0}),
+]
+
+
+# What was said at each step: the author's request or point, then the AI's remarks to the author at the time,
+# quoted from the working conversation. Only remarks about the ranking belong here. Add to this for every new version.
+SAID = [
+ ('Draft 1', [
+  ('Author', 'Asked for a ranking on integrity and fairness, with party stance counted first, acts against one\'s own party for fairness counted above almost everything, Steele-John at the top, then One Nation, then the Greens.'),
+  ('AI', 'Greens last, not third. They score 7 on structural reform but 2 on equal value of lives and 3 on fair process, and those two carry half the weight. Their published policies describe violence as violence against women and never mention male victims or male suicide.'),
+  ('AI', 'Steele-John first, but provisional. The inquiry has not reported. He also acted in his own defence, not for someone else.'),
+  ('AI', 'One Nation second, on two dimensions. I held equal value at 7 because Hanson called paid domestic violence leave a "holiday", which fails the "equally" half of your test. Its conduct integrity is 3.'),
+  ('AI', 'Independents\' position is partly placeholder. I found no evidence on how they treat male victims or fair process, so those cells are neutral 5s.'),
+  ('Author', 'Said there were not enough dimensions: the Greens abandoned that senator, so something was missing. The point is valuing men\'s and women\'s lives equally; help for men in crisis is being treated only as help for perpetrators.'),
+  ('AI', 'A single "integrity" score can\'t hold a party that stands for reform yet drops its own senator; separate dimensions can.'),
+ ]),
+ ('Draft 2', [
+  ('Author', 'Pointed to Steele-John\'s public statement: his own experience must not be used against women who are victims, and should be judged as one incident and nothing more. "Every factor intersected here."'),
+  ('AI', 'His 18 October 2026 statement is the one act in the whole document that hits every dimension at once. This is also the test One Nation only half-passes: it counts men as victims but has discounted women\'s side.'),
+  ('AI', 'I read his statement through press quotation, not the full six pages, and the phrase "nothing more and nothing less" was not in the quoted parts.'),
+  ('AI', 'At least one critic reads the same passage the opposite way, as putting a moral burden on the people who asked for an investigation; the document notes this once.'),
+  ('Note', 'That last remark is the unrequested counter-reading. It stayed in the first published version and was removed in version 2.'),
+  ('Author', 'Reported that Labor\'s envoy for men\'s health did not attend the action to end male suicide because Parliament was not sitting, and asked for that to be weighed.'),
+  ('AI', 'Weighted as you asked. The envoy role is not tied to sitting days and the reason given does not explain the absence. I could not find a published account of the absence, so it is recorded as reported by you.'),
+  ('Author', 'Said Labor had recently made large national statements calling men the problem.'),
+  ('AI', 'I did not find those words, but the framing is in the $217.6 million national package of 25 November 2026. Ministers mention men only as the source of violence. Nothing in it names or funds male victims.'),
+ ]),
+ ('Draft 3', [
+  ('Author', 'If the accepted default is "only women", standing for men is an equal position, because it supplies what is missing.'),
+  ('AI', 'Yes. I was scoring One Nation on how balanced its own statements are, when the right test is which way a party pushes the system from where the system sits now.'),
+  ('AI', 'I left One Nation at 8, not 9, for one reason. The correction requires standing for men; it does not require remarks that discount women\'s side. That one point is exactly the gap between One Nation and Steele-John.'),
+  ('Author', 'Women already have an office.'),
+  ('AI', 'Your office point is now the opening argument. A call for an office for men is a call to match what already exists. The Office for Women\'s home in the Department of the Prime Minister and Cabinet is from my memory, not re-checked today.'),
+ ]),
+ ('Version 1', [
+  ('Author', 'One Nation has to be preferenced first because it has the best chance of delivering an office for men, on one condition: Labor doing it while in government. Senator Wong has said she does not think it necessary; that could change.'),
+  ('AI', 'I couldn\'t confirm she said it isn\'t necessary. An opinion piece reports that when Whitten asked at estimates, she pointed to the Special Envoy for Men\'s Health instead of answering why not; I did not read the transcript.'),
+  ('AI', 'Finding Whitten also closed a gap from earlier: he gave the two Senate speeches I couldn\'t credit.'),
+  ('AI', 'I could not confirm that the office for men is formal One Nation policy, as opposed to Whitten\'s own campaign. Your preference rests on One Nation delivering it, so that is worth pinning down.'),
+  ('Author', 'Asked for the Greens leader to be shown last, to make plain the ranking is not against the Greens.'),
+ ]),
+ ('Version 2', [
+  ('Author', 'Asked for the earlier evidence review to be read, because it held evidence the ranking was missing.'),
+  ('AI', 'The model was missing your core conclusion: the fix is one standard, with women held accountable as full agents, and not more protection for anyone. I had scored "help for men" and never scored accountability.'),
+  ('AI', 'I put a critic\'s counter-reading of Steele-John\'s statement on your public page without being asked. It is removed from the draft.'),
+  ('AI', 'One Nation\'s "holiday" deduction moved. It now sits under one standard, where the same test cuts both ways.'),
+  ('AI', 'Not re-checked today: the survey, homicide, suicide and bill-vote figures come from your earlier evidence review, and the page says so.'),
+  ('Author', 'Asked for an account of the counter-reading to go on the page, because people do not believe the system carries a bias until shown one.'),
+  ('AI', 'Every party got a line that softened the criticism. Steele-John, the one man on the page accused by women, got a hostile outside reading placed beside his own words. I did not look for a critic of the Labor ministers or of the seven letter-writers.'),
+ ]),
+ ('Version 3', [
+  ('Author', 'Asked whether the two recent bills, on the digital duty of care and on defence, had been weighed, in the context of how they could be used in the system as a whole.'),
+  ('AI', 'The Digital Duty of Care bill was only partly on the page, as a line in each party\'s score, and the defence bill was not on it at all.'),
+  ('AI', 'One Nation voted for the defence bill. It called the first law "Orwellian machinery" and then voted with Labor and the Coalition for secret zones with no exception for journalists. This is the first revision that lowers a score you favour, and the page says so.'),
+  ('Note', 'The author does not favour any party. "A score you favour" was the AI\'s wording and has been corrected on the page.'),
+  ('AI', 'Defence bill votes come from news reports, not the division lists. I don\'t know who the 12 were in the 43 to 12 vote, so the Greens and One Nation have no entry there.'),
+  ('Author', 'Asked for Labor\'s handling of criticism of the violence campaign to be included.'),
+  ('Author', 'Pointed out the page left out the Greens\' own earlier investigation and the police findings: the party knew about the claims and had taken a stance it then abandoned.'),
+  ('AI', 'I had the "not substantiated" statement and the charge report from my first search and left both off the page while adding the critic. That is now in the account section.'),
+  ('AI', 'The police closing the complaint against Steele-John is his account. The charges against his former partner are reported by several outlets; her case has not been decided.'),
+ ]),
+ ('Version 7', [
+  ('Author', 'Said the suggestion had come from a party supporter, a woman who strongly supports women and who saw the affair as gender being used as a weapon. Said that if the source could not be found the claim would not be made, even as circumstantial: "I am not going around inventing conspiracies."'),
+  ('AI', 'I found commentary that makes the argument you remember, about women\'s safety being used for political ends, and that asks who benefits if he is not in Parliament. It does not mention the leadership ballot or any candidate in it. By your own test the claim comes out.'),
+  ('Author', 'Put a further possibility: that the losing candidate saw a man win over a woman and acted with her faction to even it, and that the party would keep this quiet.'),
+  ('AI', 'I can see how that story could be told. There is no evidence for it, the one person with a stated theory of the motive points somewhere else, and "they would hide it" means nothing could ever count against it. The page criticises seven people for accusing a man on the strength of what they had heard. This would be the same act toward a woman.'),
+  ('Author', 'Said the leader\'s action was dishonourable, and that this is his own statement: the leader did what he thought right, may have followed process, and it was wrong.'),
+  ('AI', '"It\'s why Shoebridge acted dishonourably" I can\'t support either. What\'s on record is that he announced a leave Steele-John disputes. Why he did it isn\'t known.'),
+  ('Note', 'The AI treated a judgment of an act as a claim about motive that needed evidence. The author\'s judgment did not depend on motive. The AI withdrew the objection.'),
+  ('Author', 'Said the file on Steele-John was made to protect him fairly, recorded a finding in his support, and was then used against the purpose it was made for; and that the AI was showing bias in how it saw this, which it needed to record.'),
+  ('AI', 'You are right about what I did. From the first draft I described that file in the newspaper\'s terms, as a media-management dossier and a mark against the party, and for a time as something unfair to him. He had said what it was for, and the party had said the allegations in it were not substantiated. I took the hostile description as the neutral one.'),
+ ]),
+ ('Version 6', [
+  ('Author', 'Raised a suggestion he had heard: that the attack on Steele-John was set off by the result of the Greens leadership ballot. Asked for it to be stated explicitly, with each part given exactly the support it is owed, neither under nor over by the smallest amount.'),
+  ('AI', 'Established: the letter came from inside the party, from seven members, none a direct complainant, thirteen days after the ballot. One outlet reports Steele-John is understood to have backed Shoebridge. The link to the ballot is circumstantial. I found no source connecting the letter to any candidate in it, and Steele-John himself points to preselections in Western Australia.'),
+ ]),
+ ('Version 5', [
+  ('Author', 'Asked how the page could show plainly which group it does not belong to, given how criticism of this kind gets labelled.'),
+  ('AI', '"Manosphere" isn\'t a legal category; it\'s assigned by markers: opposing women\'s equality, asserting male primacy, and hostility or violence toward women. So the way to show you\'re outside the group is a dated public record that fails each marker.'),
+  ('Author', 'Said there is no preferred party and no position held other than a single outcome, with no certainty that the outcome would have any effect.'),
+  ('AI', 'Then the section I drafted is wrong in shape. It reads like a platform, and you don\'t have one. "I don\'t know if this will have any effect, and here is how you\'d tell" is a stronger line than any list of commitments.'),
+  ('Author', 'Harm by men against women cannot be prevented without understanding the reason for the attack. That means modelling the attack side, which could show something not currently measured: the actions of women. This accuses women of nothing. Good outcomes cannot depend on everyone feeling comfortable if the evidence shows a more complex pattern.'),
+  ('AI', 'It is hard to write, and it\'s also ordinary method everywhere outside this subject. Explaining an attack is not excusing it: the person who attacks is responsible for attacking.'),
+  ('AI', 'When researchers studied women who killed their male partners, they found entrapment. The remedy was exits. Dugan, Nagin and Rosenfeld found that the long fall in partner homicide in the United States was mainly a fall in men being killed. Modelling the attacker\'s reasons, without excusing the killing, saved men\'s lives.'),
+  ('Note', 'That last remark overstated the study, which found mixed support. The AI checked before publishing and left the claim off the page. It is described in the calibration caveat.'),
+  ('AI', 'I assumed the single outcome is the office for men, since you didn\'t say otherwise.'),
+  ('Author', 'The outcome is equality for men and women, which is more complex than one person can assess or implement. Only an office for men standing next to, not in opposition to, the Office for Women could hope to achieve it.'),
+  ('Author', 'Passed on an observation someone made: the author once ran against Barnaby Joyce and now votes in a way that aligns with him. What they have in common is crossing the floor on things that matter.'),
+  ('AI', 'It\'s the page\'s own logic showing up. You ran against him on the politics and land near him on that one behaviour, which is what you\'d expect from a rule that ignores left and right. The page keeps his credit small, at +0.3, because those votes weren\'t about fairness between men and women.'),
+  ('Author', 'Asked for one caveat at the end: the AI\'s own calibration needs checking. "It\'s not personal, just accurate and fair."'),
+ ]),
+ ('Version 4', [
+  ('AI', 'On greatest chance of success, the evidence now says no party votes your way every time: One Nation wants the office for men and voted for the defence bill; the Greens and Pocock voted against the defence bill and offer nothing on men.'),
+  ('Author', 'Accepted the finding as fair and asked for it to be on the page, described as a result the scoring generated.'),
+  ('AI', 'Pocock\'s score is half placeholder. His votes are good where I found them, but there is nothing on record from him about male victims, an office for men, or one standard, and I don\'t know how he voted on the Digital Duty of Care bill.'),
+  ('Author', 'Asked for a way for anyone to submit evidence for evaluation, with each decision posted, with or without reasons.'),
+ ]),
+]
+
+class Blocks(HTMLParser):
+    BL = {'h1','h2','h3','p','li','tr','dt','dd','blockquote'}
+    def __init__(s):
+        super().__init__(); s.out=[]; s.cur=None; s.tag=None; s.depth=0; s.sec=''; s.on=False
+    def handle_starttag(s,t,a):
+        a=dict(a)
+        if t=='div' and 'wrap' in (a.get('class') or '').split(): s.on=True
+        if not s.on: return
+        if s.cur is None:
+            if t in s.BL or (t=='div' and 'row' in (a.get('class') or '').split()):
+                s.cur=[]; s.tag=t; s.depth=1
+        elif t==s.tag:
+            s.depth+=1
+            if s.cur: s.cur.append(' · ')
+        elif t in ('td','th','div','span') and s.cur and not s.cur[-1].endswith(' '): s.cur.append(' · ' if t in('td','th') else ' ')
+    def handle_endtag(s,t):
+        if s.cur is not None and t==s.tag:
+            s.depth-=1
+            if s.depth==0:
+                txt=re.sub(r'\s+',' ',''.join(s.cur)).strip(' ·')
+                if s.tag=='h2': s.sec=txt
+                if txt: s.out.append((s.sec, s.tag, txt))
+                s.cur=None
+    def handle_data(s,d):
+        if s.cur is not None: s.cur.append(d)
+def blocks(path):
+    p=Blocks(); p.feed((HERE/path).read_text()); return p.out
+def scores(path):
+    t=(HERE/path).read_text()
+    return [(html.unescape(n), float(sc)) for n,sc in re.findall(r'<div class="who"><b>(.*?)</b>.*?<div class="sc">([\d.]+)</div>', t)]
+E=html.escape
+cur=(HERE/'index.html').read_text()
+style=cur[cur.index('<style>'):cur.index('</style>')+8]
+fonts=re.search(r'<link rel="stylesheet" href="https://fonts[^>]+>',cur).group(0)
+extra='''<style>
+.diff{display:flex;flex-direction:column;gap:.5rem}
+.diff div{padding:.45rem .7rem;font-size:.9rem;max-width:72ch;border-left:4px solid var(--line);background:var(--surface)}
+.diff .del{border-color:var(--alp);text-decoration:line-through;text-decoration-color:var(--alp);color:var(--muted)}
+.diff .ins{border-color:var(--grn)}
+.diff .lab{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;text-decoration:none}
+.up{color:var(--grn)} .down{color:var(--alp)}
+.said{display:flex;flex-direction:column;gap:.5rem}
+.said div{padding:.5rem .75rem;font-size:.92rem;max-width:72ch;border-left:4px solid var(--line);background:var(--surface)}
+.said .s-ai{border-color:var(--accent)} .said .s-author{border-color:var(--ind)} .said .s-note{border-color:var(--alp);font-style:italic}
+.said .lab{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
+.banner{background:var(--accent-soft);border-bottom:2px solid var(--accent);padding:.7rem max(16px,env(safe-area-inset-right,0px)) .7rem max(16px,env(safe-area-inset-left,0px));font-size:.92rem}
+</style>'''
+def page(title, desc, canon, body, noindex=False):
+    return f'''<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} — meow-meow.io</title><meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex">' if noindex else ''}
+{fonts}
+{style}
+{extra}</head><body>
+{body}<script src="/lightbox.js" defer></script>
+</body></html>
+'''
+def diff_html(old,new):
+    a=[b[2] for b in old]; b=[x[2] for x in new]; out=[]; last=None; n_del=n_ins=0
+    for op,i1,i2,j1,j2 in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcodes():
+        if op=='equal': continue
+        sec=(new[j1][0] if j1<len(new) and j2>j1 else old[i1][0]) or 'Top of page'
+        if sec!=last: out.append(f'<h3>{E(sec)}</h3>'); last=sec
+        for k in range(i1,i2): out.append(f'<div class="del"><span class="lab">removed</span>{E(a[k])}</div>'); n_del+=1
+        for k in range(j1,j2): out.append(f'<div class="ins"><span class="lab">added</span>{E(b[k])}</div>'); n_ins+=1
+    return '\n'.join(out), n_del, n_ins
+
+body=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · change record</div>',
+ '<h1>How this page has changed</h1>',
+ '<p class="lede">The ranking is revised when the evidence changes. Every published version stays readable, and every change is listed here with the reason for it and who supplied that reason.</p>',
+ f'<p class="note"><a href="{BASE}">Back to the current ranking</a> · <a href="#said">What was said at each step</a> · <a href="#drafts">Before it was published</a></p></section>',
+ '<section><h2>Published versions</h2><div class="tw"><table><tr><th>Version</th><th>Published</th><th>What it is</th><th>Read it</th></tr>']
+for i,(v,path,date,what) in reversed(list(enumerate(VERSIONS))):
+    curv = i==len(VERSIONS)-1
+    url = BASE if curv else f'{BASE}v{v}/'
+    body.append(f'<tr><td class="t">Version {v}{" (current)" if curv else ""}</td><td>{date}</td><td>{E(what)}</td><td><a href="{url}">Open</a></td></tr>')
+body.append('</table></div></section>')
+for i in range(len(VERSIONS)-1,0,-1):
+    (ov,op_,od,_),(nv,np_,nd,_)=VERSIONS[i-1],VERSIONS[i]
+    body.append(f'<section id="v{nv}"><h2>Version {ov} to version {nv}</h2>')
+    body.append('<h3>What changed, and why</h3><div class="tw"><table><tr><th>Change</th><th>Reason, and where it came from</th></tr>'+''.join(f'<tr><td>{E(c)}</td><td>{E(w)}</td></tr>' for c,w in NOTES.get(nv,[]))+'</table></div>')
+    so=dict(scores(op_)); sn=scores(np_)
+    body.append('<h3>Scores before and after</h3><p class="how"><b>How to read this:</b> scores are out of 10, higher is better. Change is the new score minus the old one. A change under about 0.5 is inside the margin of judgment. Rows are in the new order.</p><div class="tw"><table><tr><th class="n">#</th><th>Who</th><th class="n">Version '+ov+'</th><th class="n">Version '+nv+'</th><th class="n">Change</th></tr>')
+    for k,(n,sc) in enumerate(sn,1):
+        o=so.get(n); d='' if o is None else ('no change' if abs(sc-o)<0.05 else f'{sc-o:+.1f}')
+        cls='' if o is None or abs(sc-o)<0.05 else (' up' if sc>o else ' down')
+        body.append(f'<tr><td class="n">{k}</td><td class="t">{E(n)}</td><td class="n">{"new" if o is None else f"{o:.1f}"}</td><td class="n">{sc:.1f}</td><td class="n{cls}">{d}</td></tr>')
+    body.append('</table></div>')
+    dh,nd_,ni_=diff_html(blocks(op_),blocks(np_))
+    body.append(f'<h3>Every changed passage</h3><p class="how"><b>How to read this:</b> the two versions are compared block by block: each paragraph, list item, table row and ranking row. Struck-through blocks with a red edge were in version {ov} and are gone. Blocks with a green edge are new in version {nv}. A reworded block shows as one removed and one added. Unchanged blocks are not shown. {nd_} blocks removed, {ni_} added.</p><div class="diff">{dh}</div></section>')
+body.append('<section id="said"><h2>What was said at each step</h2><p>The ranking was built in conversation between the author and an AI model, Claude. These are the points the author made and what the AI said back at the time, in order. The AI\'s remarks are quoted from that conversation, including where it could not confirm something, where it disagreed, and where it was later shown to be leaning one way. Only remarks about the ranking are included.</p><p class="how"><b>How to read this:</b> "Author" lines summarise what the author asked or argued. "AI" lines are the AI\'s own words to the author, trimmed but not reworded; "you" in them means the author. "Note" lines were added afterwards.</p>')
+for step,lines in SAID:
+    body.append(f'<h3>{E(step)}</h3><div class="said">'+''.join(f'<div class="s-{w.lower()}"><span class="lab">{w}</span>{E(t)}</div>' for w,t in lines)+'</div>')
+body.append('</section>')
+names=list(DRAFTS[0][3])
+body.append('<section id="drafts"><h2>Before it was published</h2><p>The ranking went through three drafts before the first public version. The published versions are in the same table so the whole path can be read in one place. They are listed because the direction of the changes is part of the argument: every revision followed evidence or reasoning the author supplied or asked for, and the AI drafting the page started none of them.</p><p class="how"><b>How to read this:</b> each row is one step. Scores are out of 10, higher is better. Steele-John is one person; the other columns are party scores.</p><div class="tw"><table><tr><th>Step</th><th>What changed</th><th>What prompted it</th>'+''.join(f'<th class="n">{E(n)}</th>' for n in names)+'</tr>')
+for st,what,why,sc in DRAFTS:
+    body.append(f'<tr><td class="t">{st}</td><td>{E(what)}</td><td>{E(why)}</td>'+''.join(f'<td class="n">{sc[n]}</td>' for n in names)+'</tr>')
+body.append(f'</table></div></section><footer>Generated from the published pages themselves by <a href="{REPO}/blob/main/build-changes.py">a script anyone can read</a>. Nothing here is edited by hand except the reasons and the quoted remarks. The same repository keeps its own history of every file.</footer></div>')
+(HERE/'changes'/'index.html').write_text(page('Fairness Ticket changes','Every published version of the Fairness Ticket ranking, with what changed and why.',BASE+'changes/','\n'.join(body)))
+# archive banners
+for i,(v,path,date,what) in enumerate(VERSIONS[:-1]):
+    t=(HERE/path).read_text()
+    t=re.sub(r'<div class="banner">.*?</div>\n','',t,flags=re.S)
+    ban=f'<div class="banner"><b>Archived: version {v}, {date}.</b> This is not the current ranking. <a href="{BASE}">Read the current version</a> · <a href="{BASE}changes/">See what changed and why</a></div>\n'
+    if '.banner{' not in t: t=t.replace('</head>',extra+'</head>',1)
+    if 'name="robots"' not in t: t=t.replace('</head>','<meta name="robots" content="noindex"></head>',1)
+    t=t.replace('<body>\n','<body>\n'+ban,1)
+    (HERE/path).write_text(t)
+print('built changes/ and', len(VERSIONS)-1, 'archive page(s)')
+
+# ---------------------------------------------------------------- submissions and decisions
+# decisions-data.json is a list of objects, newest first:
+#   {"id":"FT-…","received":"29 November 2026","decided":"…","summary":"what was submitted, in our words",
+#    "decision":"added" | "not added" | "considering", "reasons":"text" or null, "version":"4" or null, "quote":"their words, only with consent" or null,
+#    "challenges":[{"id":"FT-…","received":"…","outcome":"considering" | "stands" | "changed","reasons":"text" or null}]}
+# When a challenge changes a decision, set "decision" to "added" and keep the challenge listed.
+import json
+form_css='''<style>
+form{display:flex;flex-direction:column;gap:1.1rem;max-width:68ch}
+label{display:block;font-weight:600;margin-bottom:.3rem}
+.hint{display:block;font-weight:400;font-size:.86rem;color:var(--muted)}
+input[type=text],textarea,select{width:100%;box-sizing:border-box;background:var(--surface);color:var(--fg);border:1px solid var(--line);padding:.6rem .7rem;font:inherit}
+textarea{min-height:9rem;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;gap:.6rem;align-items:flex-start}.check input{margin-top:.35rem}.check label{font-weight:400;margin:0}
+.hp{position:absolute;left:-9999px}
+button{align-self:flex-start;font:inherit;font-weight:600;background:var(--accent);color:var(--bg);border:0;padding:.7rem 1.3rem;cursor:pointer}
+.err{color:var(--alp);font-weight:600}
+.ok{background:var(--accent-soft);border-left:6px solid var(--accent);padding:1rem 1.1rem}
+.pill{font-family:var(--mono);font-size:.78rem;padding:.1rem .5rem;border:1px solid var(--line);white-space:nowrap}
+</style>'''
+PHP_HEAD=r'''<?php
+// Submissions for the Fairness Ticket. Appended to a file outside the web root and, if a notify address is configured, emailed to the author.
+// Nothing submitted here is ever shown publicly by this script. Decisions are published by hand on /fairness-ticket/decisions/.
+declare(strict_types=1);
+$DIR   = dirname(rtrim((string)$_SERVER['DOCUMENT_ROOT'], '/')) . '/fairness-inbox';   // one level above the public folder, so it is never served
+$INBOX = "$DIR/submissions.jsonl"; $RATE = "$DIR/rate.json"; $NOTIFY = "$DIR/notify-to";
+$KINDS = ['evidence' => 'New evidence about a person or party', 'correction' => 'A correction to something on the page',
+          'missing' => 'A person or party that should be scored', 'argument' => 'An argument about the rule or the weights',
+          'challenge' => 'A challenge to a decision already posted'];
+$pre = preg_match('/^FT-[0-9]{6}-[0-9a-f]{5}$/', (string)($_GET['challenge'] ?? '')) ? (string)$_GET['challenge'] : '';
+$sent = false; $err = ''; $id = '';
+function field(string $k, int $max): string { $v = trim((string)($_POST[$k] ?? '')); return mb_substr($v, 0, $max); }
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  if (($_POST['website'] ?? '') !== '') { $sent = true; $id = 'FT-received'; }   // honeypot: bots fill it, people never see it
+  else {
+    $kind = field('kind', 20); $about = field('about', 200); $claim = field('claim', 6000); $source = field('source', 3000);
+    $name = field('name', 120); $contact = field('contact', 200); $quote = isset($_POST['quote']); $ref = field('ref', 40);
+    if (!isset($KINDS[$kind])) { $kind = 'evidence'; }
+    if ($claim === '' || $source === '') { $err = 'Please fill in what should change and how it can be checked.'; }
+    elseif ($kind === 'challenge' && $ref === '') { $err = 'Please give the reference of the decision you are challenging.'; }
+    else {
+      $ip = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . 'fairness-inbox'); $now = time();
+      $r = is_file($RATE) ? (json_decode((string)file_get_contents($RATE), true) ?: []) : [];
+      foreach ($r as $k => $v) { $r[$k] = array_values(array_filter($v, fn($t) => $t > $now - 3600)); if (!$r[$k]) unset($r[$k]); }
+      if (count($r[$ip] ?? []) >= 5) { $err = 'That is five in an hour. Please send the rest later.'; }
+      else {
+        $r[$ip][] = $now; @file_put_contents($RATE, json_encode($r), LOCK_EX);
+        $id = 'FT-' . gmdate('ymd') . '-' . substr(bin2hex(random_bytes(4)), 0, 5);
+        $row = ['id' => $id, 'time' => gmdate('c'), 'kind' => $kind, 'ref' => $ref, 'about' => $about, 'claim' => $claim, 'source' => $source,
+                'name' => $name, 'contact' => $contact, 'may_quote' => $quote];
+        if (@file_put_contents($INBOX, json_encode($row, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX) === false) { $err = 'It could not be saved. Please try again later.'; }
+        else {
+          $sent = true;
+          $to = is_file($NOTIFY) ? trim((string)file_get_contents($NOTIFY)) : '';
+          if ($to !== '' && filter_var($to, FILTER_VALIDATE_EMAIL)) {   // fixed headers: nothing the visitor typed goes into them
+            $body = "Submission $id\nKind: {$KINDS[$kind]}\nChallenges decision: $ref\nAbout: $about\nMay quote: " . ($quote ? 'yes' : 'no') . "\nName: $name\nContact: $contact\n\nWHAT SHOULD CHANGE\n$claim\n\nHOW IT CAN BE CHECKED\n$source\n";
+            @mail($to, "Fairness Ticket submission $id", $body, "From: fairness-ticket@meow-meow.io\r\nContent-Type: text/plain; charset=UTF-8");
+          }
+        }
+      }
+    }
+  }
+}
+$h = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+?>'''
+PHP_BODY=r'''<div class="wrap">
+<section><div class="eyebrow">Fairness Ticket 2026 · submissions</div>
+<?php if ($sent): ?>
+<h1>Received</h1>
+<div class="ok"><p>Your reference is <b><?= $h($id) ?></b>. Keep it: the decision will be listed under that reference, not under your name.</p></div>
+<p>It has gone privately to the author. When a decision is made it is posted on the <a href="__BASE__decisions/">decisions page</a>.</p>
+<p class="note"><a href="__BASE__">Back to the ranking</a></p>
+</section>
+<?php else: ?>
+<h1>Submit something for evaluation</h1>
+<p class="lede">If the ranking is missing evidence, has a fact wrong, leaves someone out, or weighs something badly, send it here.</p>
+<p class="note"><a href="__BASE__">Back to the ranking</a> · <a href="__BASE__decisions/">Decisions so far</a></p>
+</section>
+<section><h2>What happens to it</h2>
+<ul>
+  <li>It goes privately to the author. It is not published by sending it.</li>
+  <li>It is weighed by the same rule as everything on the page: can it be checked, and would the judgment be the same with the sexes swapped. Evidence that lowers a favoured score is weighed the same as evidence that raises one.</li>
+  <li>The decision is posted on the <a href="__BASE__decisions/">decisions page</a>: added, not added, or still being considered. If it is added, the change shows in the <a href="__BASE__changes/">change record</a>.</li>
+  <li>Reasons are published where the author chooses to publish them. The author reserves the right to post a decision without reasons.</li>
+  <li>A decision not to add something can be challenged, by the person who sent it or by anyone else. Say what the decision got wrong or what it did not weigh. The challenge is weighed again and the outcome is posted under the same reference.</li>
+  <li>You are not named. Your words are not quoted unless you tick the box below.</li>
+</ul></section>
+<section><h2>Your submission</h2>
+<?php if ($err): ?><p class="err"><?= $h($err) ?></p><?php endif; ?>
+<form method="post" accept-charset="utf-8">
+  <div><label for="kind">What is it?</label><select id="kind" name="kind"><?php foreach ($KINDS as $k => $v): ?><option value="<?= $h($k) ?>"<?= (($_POST['kind'] ?? ($pre !== '' ? 'challenge' : '')) === $k) ? ' selected' : '' ?>><?= $h($v) ?></option><?php endforeach; ?></select></div>
+  <div><label for="ref">Reference of the decision you are challenging <span class="hint">Only for a challenge. It looks like FT-261129-ab12c and is shown on the decisions page.</span></label><input type="text" id="ref" name="ref" maxlength="40" value="<?= $h($_POST['ref'] ?? $pre) ?>"></div>
+  <div><label for="about">Who or what is it about? <span class="hint">A person, a party, a dimension, or a sentence on the page.</span></label><input type="text" id="about" name="about" maxlength="200" value="<?= $h($_POST['about'] ?? '') ?>"></div>
+  <div><label for="claim">What should change, and why? (required)</label><textarea id="claim" name="claim" required maxlength="6000"><?= $h($_POST['claim'] ?? '') ?></textarea></div>
+  <div><label for="source">How can it be checked? (required) <span class="hint">Links to a vote, a transcript, a policy, a report. If it is something you saw first-hand, say so and say when and where.</span></label><textarea id="source" name="source" required maxlength="3000"><?= $h($_POST['source'] ?? '') ?></textarea></div>
+  <div><label for="name">Your name (optional)</label><input type="text" id="name" name="name" maxlength="120" value="<?= $h($_POST['name'] ?? '') ?>"></div>
+  <div><label for="contact">A way to reach you (optional) <span class="hint">Only if you want a reply or are willing to be asked a question.</span></label><input type="text" id="contact" name="contact" maxlength="200" value="<?= $h($_POST['contact'] ?? '') ?>"></div>
+  <div class="check"><input type="checkbox" id="quote" name="quote"<?= isset($_POST['quote']) ? ' checked' : '' ?>><label for="quote">My words may be quoted on the decisions page, without my name.</label></div>
+  <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+  <button type="submit">Send to the author</button>
+</form>
+<p class="note">What is kept: what you type here, the time, and a scrambled form of your network address used only to limit floods. It is stored privately on this site's server and read by the author and the AI model that helps maintain the page.</p>
+</section>
+<?php endif; ?>
+</div>'''
+sub=page('Fairness Ticket submissions','Send evidence, corrections or arguments for the Fairness Ticket ranking to be evaluated.',BASE+'submit/',PHP_BODY.replace('__BASE__',BASE))
+sub=sub.replace('</head>',form_css+'</head>',1)
+(HERE/'submit'/'index.php').write_text(PHP_HEAD+sub)
+
+dec=json.loads((HERE/'decisions-data.json').read_text())
+CH={'considering':'Being weighed again','stands':'Decision stands','changed':'Decision changed'}
+LAB={'added':('Added','up'),'not added':('Not added','down'),'considering':('Still being considered','')}
+b=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · decisions</div><h1>Decisions on submissions</h1>',
+ '<p class="lede">Anyone can send evidence, a correction or an argument. Each one is weighed by the author, and the decision is listed here under its reference.</p>',
+ f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}submit/">Submit something</a> · <a href="{BASE}changes/">Change record</a></p></section>',
+ '<section><h2>How to read this page</h2><ul><li><b>Added</b> means the ranking changed because of it; the version it entered is linked.</li><li><b>Not added</b> means it was weighed and the ranking was left as it is.</li><li><b>Still being considered</b> means no decision yet.</li><li>Reasons are shown where the author has chosen to publish them. A decision posted without reasons is still a decision. The author reserves that right.</li><li><b>Any "not added" decision can be challenged</b>, by the person who sent it or by anyone else, using the link under it. Each challenge and its outcome are listed under the same reference, so a reversal is as visible as the first decision.</li><li>Submitters are not named. Their words appear only if they agreed to be quoted.</li></ul></section>',
+ '<section><h2>Decisions</h2>']
+if not dec: b.append('<p>No submissions have been decided yet. This page will list each one as it is decided, newest first.</p>')
+for d in dec:
+    lab,cls=LAB[d['decision']]
+    b.append(f'<div class="party ind"><h3>{E(d["id"])} <span class="n">received {E(d["received"])}'+(f', decided {E(d["decided"])}' if d.get('decided') else '')+f'</span></h3><p><span class="pill {cls}">{lab}</span>'+(f' · entered in <a href="{BASE}changes/#v{E(d["version"])}">version {E(d["version"])}</a>' if d.get('version') else '')+f'</p><p><b>What was submitted.</b> {E(d["summary"])}</p>'+(f'<blockquote>{E(d["quote"])}</blockquote>' if d.get('quote') else '')+(f'<p><b>Reasons.</b> {E(d["reasons"])}</p>' if d.get('reasons') else ('<p class="note">Reasons not published.</p>' if d['decision']!='considering' else ''))
+      +''.join(f'<p><b>Challenge {E(ch.get("id",""))}</b>, received {E(ch["received"])}: <span class="pill">{CH[ch["outcome"]]}</span>'+(f' {E(ch["reasons"])}' if ch.get('reasons') else (' <span class="note">Reasons not published.</span>' if ch['outcome']!='considering' else ''))+'</p>' for ch in d.get('challenges',[]))
+      +(f'<p class="note"><a href="{BASE}submit/?challenge={E(d["id"])}">Challenge this decision</a></p>' if d['decision']=='not added' else '')+'</div>')
+b.append('</section></div>')
+dp=page('Fairness Ticket decisions','Decisions on evidence and corrections submitted to the Fairness Ticket ranking.',BASE+'decisions/','\n'.join(b))
+dp=dp.replace('</head>',form_css+'<style>blockquote{margin:0;padding:.7rem 1rem;border-left:4px solid var(--muted);background:var(--surface);max-width:68ch;font-style:italic}</style></head>',1)
+(HERE/'decisions'/'index.html').write_text(dp)
+print('built submit/ and decisions/ with', len(dec), 'decision(s)')
+
+# ---------------------------------------------------------------- try it yourself
+# Party dimension scores are read from the party table in index.html, so this page cannot drift from the ranking.
+DIMS = [
+ ('Push toward equal value of lives', 'Equal value', 3, "Measured against today's default, which treats women as the only victims: does this party move the system toward counting men too?"),
+ ('One standard for both sexes', 'One standard', 3, 'The same conduct gets the same judgment whoever does it. Women held accountable as full agents; messaging addressed to everyone.'),
+ ('Men in crisis: help as help', 'Men in crisis', 2, 'Services, roles or funding that support men directly, not only perpetrator programs.'),
+ ('Fair process', 'Fair process', 2, 'Natural justice in family law, complaints and the party\'s treatment of its own accused members. Room to dissent.'),
+ ('Power answerable to citizens', 'Answerable', 2, 'Citizens can see, criticise and repeal what government does: referenda, free political speech, transparency.'),
+ ('Conduct integrity', 'Conduct', 1, 'Record on expenses, donations and disclosure.'),
+]
+ROSTER = [  # name, role, colour class, party row in the table, personal adjustment, reason for the adjustment
+ ('Jordon Steele-John','Greens senator, Western Australia','grn','Jordon Steele-John, own record',1.5,'Publicly contradicted his own leader over a leave of absence he says he never agreed to.'),
+ ('Tyron Whitten','One Nation senator, Western Australia','on','One Nation',0.8,'Asked for an office for men by name five times in 2026.'),
+ ('Sean Bell','One Nation senator, New South Wales','on','One Nation',0.3,'Said an opponent deserves due process.'),
+ ('Barnaby Joyce','One Nation member for New England','on','One Nation',0.3,'Voted against his own party 28 times as a Nationals senator.'),
+ ('Pauline Hanson, Malcolm Roberts, David Farley','One Nation','on','One Nation',0,''),
+ ('Leah Blyth','One Nation senator, South Australia','on','One Nation',-0.3,'Said she was "not completely across" her new party\'s policies.'),
+ ('Pat Conaghan','Nationals member for Cowper','nat','Nationals',1.0,'Voted against his party on the gambling advertising bill.'),
+ ("Llew O'Brien",'Coalition member for Wide Bay','nat','Nationals',1.0,'Shadow Special Envoy for Men and Boys.'),
+ ('David Pocock','Independent senator, Australian Capital Territory','ind','David Pocock',0,''),
+ ('Community independents','Haines, Wilkie, Chaney, Ryan, Scamps, Boele, Spender, Steggall','ind','Community independents',0,''),
+ ('Jacqui Lambie','Senator, Tasmania','ind','Jacqui Lambie',0,''),
+ ('Andrew Wallace','Liberal member for Fisher','lib','Liberals',1.0,'Voted against his party on the gambling advertising bill.'),
+ ('All other Nationals','','nat','Nationals',0,''),
+ ('All other Liberals','','lib','Liberals',0,''),
+ ('Nick McKim','Greens senator, Tasmania','grn','Greens',1.0,'Asked publicly for natural justice for Steele-John.'),
+ ('Dan Repacholi','Labor member for Hunter','alp','Labor',0.5,"Put men's health in Labor's platform (+1.5); stayed away from the action to end male suicide (-1.0)."),
+ ('All other Greens','','grn','Greens',0,''),
+ ('All other Labor','','alp','Labor',0,''),
+ ('David Shoebridge','Greens leader','grn','Greens',-0.7,'Announced a leave of absence Steele-John says he never agreed to.'),
+]
+tbl=cur[cur.index('<h3>Party scores</h3>'):]; tbl=tbl[:tbl.index('</table>')]
+PARTIES=[(html.unescape(n),[int(x) for x in re.findall(r'<td class="n">(\d+)</td>',rest)]) for n,rest in re.findall(r'<tr><td class="t">(.*?)</td>(.*?)</tr>',tbl)]
+assert len(PARTIES)==9 and all(len(v)==6 for _,v in PARTIES), PARTIES
+pmap=dict(PARTIES); Wd=[d[2] for d in DIMS]
+shown=dict(scores('index.html'))
+for n,r,c_,pk,adj,why in ROSTER:   # the default weights must reproduce the published ranking exactly
+    v=sum(a*b for a,b in zip(pmap[pk],Wd))/sum(Wd)+adj
+    assert abs(round(v+1e-9,1)-shown[n])<0.051, (n,v,shown[n])
+DATA={'version':VERSIONS[-1][0],'date':VERSIONS[-1][2],'source':BASE,
+      'dimensions':[{'name':a,'short':b,'weight':w,'means':m} for a,b,w,m in DIMS],
+      'parties':[{'name':n,'scores':v} for n,v in PARTIES],
+      'people':[{'name':n,'role':r,'colour':c_,'party':pk,'adjustment':adj,'reason':why} for n,r,c_,pk,adj,why in ROSTER]}
+(HERE/'data.json').write_text(json.dumps(DATA,indent=1,ensure_ascii=False))
+TRY_CSS='''<style>
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) 9rem 2.2rem;gap:.25rem .8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.ctl label{font-weight:600}.ctl small{grid-column:1 / -1;color:var(--muted);font-size:.84rem}
+.ctl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;font-weight:600;background:var(--surface);color:var(--fg);border:1px solid var(--fg);padding:.5rem .9rem;cursor:pointer}
+button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+td input[type=number]{width:3.4rem;font:inherit;font-family:var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:.2rem .3rem;text-align:right}
+.mv{font-family:var(--mono);font-size:.78rem;color:var(--muted)}.mv.up{color:var(--grn)}.mv.down{color:var(--alp)}
+.sum{background:var(--accent-soft);border-left:6px solid var(--accent);padding:.8rem 1rem}
+.check{display:flex;gap:.6rem;align-items:center}
+#link{width:100%;box-sizing:border-box;font:inherit;font-family:var(--mono);font-size:.8rem;background:var(--surface);color:var(--fg);border:1px solid var(--line);padding:.45rem .6rem}
+@media (max-width:560px){.ctl{grid-template-columns:minmax(0,1fr) 2.2rem}.ctl input[type=range]{grid-column:1 / -1;grid-row:2}.ctl small{grid-row:3}}
+</style>'''
+TRY_BODY=r'''<div class="wrap">
+<section><div class="eyebrow">Fairness Ticket 2026 · your own weights</div>
+<h1>Change the rule and see what happens</h1>
+<p class="lede">The ranking is one set of scores multiplied by one set of weights. Both are choices. Change either and the order below changes as you do it.</p>
+<p class="note"><a href="__BASE__">Back to the ranking</a> · <a href="__BASE__data.json">The scores as a data file</a> · <a href="__BASE__faq/">Questions</a> · <a href="__REPO__">The code</a> · <a href="__BASE__submit/">Send in what you find</a></p>
+</section>
+
+<section><h2>1. How much should each thing count?</h2>
+<p class="how"><b>How to read this:</b> each slider is a weight from 0 to 5. A weight of 0 removes that dimension. Only the proportions matter: all sixes gives the same order as all ones. The page's own weights are 3, 3, 2, 2, 2, 1.</p>
+<p class="note">Optional, before you move anything: which single weight do you think would have to change to move the bottom of the list?</p>
+<div id="weights"></div>
+<div class="check"><input type="checkbox" id="adj" checked><label for="adj">Count personal adjustments, such as voting against one's own party for fairness</label></div>
+<div class="btns"><button type="button" id="p-page">The page's weights</button><button type="button" id="p-equal">Every dimension equal</button><button type="button" id="p-reset">Undo all my changes</button></div>
+</section>
+
+<section><h2>2. Your order</h2>
+<div class="sum" id="sum" aria-live="polite"></div>
+<p class="how"><b>How to read this:</b> score is out of 10, higher is better. The small label on each row says how far it moved from the page's order: "up 2" means two places higher.</p>
+<div class="ballot" id="ballot"></div>
+</section>
+
+<section><h2>3. Disagree with a score?</h2>
+<p>The weights are only half of it. Each party's score on each dimension is a judgment from the evidence on the main page. If you think one is wrong, change it here and watch what it does.</p>
+<p class="how"><b>How to read this:</b> each cell is a score from 0 to 10, higher is better. 5 means no evidence either way. Steele-John has his own row because he is scored on his own record.</p>
+<div class="tw"><table id="scores"></table></div>
+</section>
+
+<section><h2>4. Keep it, or send it in</h2>
+<p>This link holds your weights and any scores you changed. Anyone who opens it sees your order.</p>
+<input id="link" type="text" readonly aria-label="Link to your version">
+<div class="btns"><button type="button" class="primary" id="copy">Copy the link</button><span id="copied" class="note" aria-live="polite"></span></div>
+<p>If your version rests on evidence the page does not have, or you think a weight is plainly wrong, <a href="__BASE__submit/">submit it for evaluation</a> and paste the link. The decision is posted either way.</p>
+<p class="note">Nothing you do here is recorded or sent anywhere. It all happens in your browser. Scores are version __VER__ of the ranking, __DATE__.</p>
+</section>
+</div>
+<script>
+const D = __DATA__;
+const W0 = D.dimensions.map(d => d.weight), S0 = D.parties.map(p => p.scores.slice());
+let W = W0.slice(), S = S0.map(r => r.slice()), useAdj = true;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function rank(w, s, adj) {
+  const tot = w.reduce((a, b) => a + b, 0);
+  if (!tot) return null;
+  const ps = {}; D.parties.forEach((p, i) => ps[p.name] = s[i].reduce((a, v, k) => a + v * w[k], 0) / tot);
+  return D.people.map((p, i) => ({p, i, sc: Math.max(0, Math.min(10, ps[p.party] + (adj ? p.adjustment : 0)))}))
+          .sort((a, b) => (Math.round(b.sc * 10) - Math.round(a.sc * 10)) || (a.i - b.i));
+}
+const base = rank(W0, S0, true), basePos = {}; base.forEach((r, k) => basePos[r.p.name] = k);
+function draw() {
+  const r = rank(W, S, useAdj);
+  if (!r) { $('ballot').innerHTML = ''; $('sum').textContent = 'Every weight is zero, so there is nothing to rank by. Raise at least one.'; return; }
+  let moved = 0;
+  $('ballot').innerHTML = r.map((x, k) => {
+    const d = basePos[x.p.name] - k; if (d) moved++;
+    const mv = d > 0 ? `<span class="mv up">up ${d}</span>` : d < 0 ? `<span class="mv down">down ${-d}</span>` : `<span class="mv">same place</span>`;
+    return `<div class="row ${x.p.colour}"><div class="box">${k + 1}</div><div class="who"><b>${esc(x.p.name)}</b>${x.p.role ? `<span>${esc(x.p.role)}</span>` : ''}</div><div class="bar"><i style="width:${Math.round(x.sc * 10)}%"></i></div><div class="sc">${x.sc.toFixed(1)}</div><div class="why">${mv}${useAdj && x.p.adjustment ? ` · personal adjustment ${x.p.adjustment > 0 ? '+' : ''}${x.p.adjustment}: ${esc(x.p.reason)}` : ''}</div></div>`;
+  }).join('');
+  const same = moved === 0;
+  $('sum').innerHTML = `<b>First:</b> ${esc(r[0].p.name)}. <b>Last:</b> ${esc(r[r.length - 1].p.name)}. ` + (same ? 'This is the page\'s own order.' : `${moved} of ${r.length} rows have moved from the page's order.`);
+  const st = state(); const url = location.href.split('#')[0] + (st ? '#' + st : '');
+  $('link').value = url; try { history.replaceState(null, '', st ? '#' + st : location.pathname); } catch (e) {}
+}
+const enc = v => v === 10 ? 'a' : String(v), dec = c => c === 'a' ? 10 : parseInt(c, 10);
+function state() {
+  const parts = [];
+  if (W.join() !== W0.join()) parts.push('w=' + W.join(''));
+  if (!useAdj) parts.push('a=0');
+  if (S.flat().join() !== S0.flat().join()) parts.push('s=' + S.flat().map(enc).join(''));
+  return parts.join('&');
+}
+function load() {
+  const h = location.hash.slice(1); if (!h) return;
+  h.split('&').forEach(kv => { const [k, v] = kv.split('=');
+    if (k === 'w' && /^[0-5]{6}$/.test(v)) W = v.split('').map(Number);
+    if (k === 'a' && v === '0') useAdj = false;
+    if (k === 's' && new RegExp('^[0-9a]{' + S0.flat().length + '}$').test(v)) S = S0.map((r, i) => r.map((_, j) => dec(v[i * r.length + j])));
+  });
+}
+function controls() {
+  $('weights').innerHTML = D.dimensions.map((d, k) => `<div class="ctl"><label for="w${k}">${esc(d.name)}</label><input type="range" id="w${k}" min="0" max="5" step="1" value="${W[k]}"><output id="o${k}" for="w${k}">${W[k]}</output><small>${esc(d.means)}</small></div>`).join('');
+  D.dimensions.forEach((d, k) => $('w' + k).addEventListener('input', e => { W[k] = +e.target.value; $('o' + k).textContent = W[k]; draw(); }));
+  $('scores').innerHTML = '<tr><th>Party or block</th>' + D.dimensions.map(d => `<th class="n">${esc(d.short)}</th>`).join('') + '</tr>' +
+    D.parties.map((p, i) => `<tr><td class="t">${esc(p.name)}</td>` + p.scores.map((_, j) => `<td class="n"><input type="number" id="s${i}_${j}" min="0" max="10" step="1" value="${S[i][j]}" aria-label="${esc(p.name)}: ${esc(D.dimensions[j].name)}"></td>`).join('') + '</tr>').join('');
+  D.parties.forEach((p, i) => p.scores.forEach((_, j) => $(`s${i}_${j}`).addEventListener('input', e => { const v = Math.round(+e.target.value); if (v >= 0 && v <= 10) { S[i][j] = v; draw(); } })));
+  $('adj').checked = useAdj;
+}
+$('adj').addEventListener('change', e => { useAdj = e.target.checked; draw(); });
+$('p-page').addEventListener('click', () => { W = W0.slice(); controls(); draw(); });
+$('p-equal').addEventListener('click', () => { W = W0.map(() => 1); controls(); draw(); });
+$('p-reset').addEventListener('click', () => { W = W0.slice(); S = S0.map(r => r.slice()); useAdj = true; controls(); draw(); });
+$('copy').addEventListener('click', () => { const v = $('link').value;
+  (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => $('copied').textContent = 'Copied.', () => { $('link').focus(); $('link').select(); $('copied').textContent = 'Select the link above and copy it.'; }); });
+load(); controls(); draw();
+</script>'''
+tp=page('Fairness Ticket: your own weights','Change the weights and scores behind the Fairness Ticket ranking and see how the order changes.',BASE+'try/',
+        TRY_BODY.replace('__BASE__',BASE).replace('__REPO__',REPO).replace('__VER__',DATA['version']).replace('__DATE__',DATA['date']).replace('__DATA__',json.dumps(DATA,ensure_ascii=False).replace('</','<\\/')))
+tp=tp.replace('</head>',TRY_CSS+'</head>',1)
+(HERE/'try'/'index.html').write_text(tp)
+print('built try/ and data.json from', len(PARTIES), 'party rows; default weights reproduce the published ranking')
+
+# ---------------------------------------------------------------- questions people ask
+# (id, question, [paragraphs]). Paragraphs are HTML. Keep answers short and link to where the evidence is.
+FAQ = [
+ ('random', 'The order looks random. A Greens senator, then One Nation, then independents. What is going on?',
+  ['It is one rule applied to everyone, and the rule is not left or right. Read <a href="'+BASE+'#rule">the rule</a> first, then the order.',
+   'The same party holds first place and last place. That alone rules out a ranking for or against any side.']),
+ ('centrist', 'The author calls this radical centrism. What is that, and why do its choices look like garbage from the outside?',
+  ['The term is not in common use, and other people may mean something different by it or file this position under another name. This is what the author means by it. The definition below is the one that applies everywhere on these pages, and like everything else here it can be <a href="'+BASE+'submit/">challenged</a>.',
+   'Most people place politics on one line, left to right. A party is a bundle: if you know where it sits on the line, you can guess its position on almost everything. Most voters pick a bundle.',
+   'A radical centrist does not pick a bundle. Each question is decided separately, on the evidence, and the answer is taken from whichever side has it right. "Radical" means willing to ask for change at the root of a system. "Centrist" here does not mean moderate, lukewarm, or halfway between two sides. A radical centrist can hold a strong position on every question. What they do not hold is a side.',
+   'Seen from the left-to-right line, that produces choices that jump about: agreeing with the Greens on one vote and with One Nation on the next. It looks like someone with no principles. It is the reverse. The choices are scattered along the line everyone is watching, and perfectly straight along a line they are not: the rule.',
+   'Picture points that lie in a straight row. Look at them from the side and you see the row. Look at them end-on, along a different direction, and they seem to land anywhere. Nothing about the points changed. You were measuring along the wrong direction.',
+   'There is a test that tells the two apart. If the choices were random, nothing would predict the next one. Here, something does. Do not ask which party the author agreed with last. Ask what the rule says about the next question. That will tell you where the author lands, including the times it is uncomfortable. <a href="'+BASE+'changes/">The change record</a> shows it happening: the party placed first on one test was marked down the moment its vote failed the rule.',
+   'So the odd-looking actions are expected and consistent. A position like this will regularly put a person beside people they have opposed, and against people they usually agree with. That is what applying one standard looks like.']),
+ ('joyce', 'The author once stood for election against Barnaby Joyce, and now ranks him near the top. Is that not a contradiction?',
+  ['Someone pointed this out, and it is true. The author ran against Barnaby Joyce as the Science Party candidate at the 2017 New England by-election, which Joyce won. It is on the public record: <a href="https://results.aec.gov.au/21364/Website/HouseDivisionPage-21364-135.htm">Australian Electoral Commission results</a>, and <a href="https://en.wikipedia.org/wiki/2017_New_England_by-election">the by-election\'s Wikipedia page</a>. On this page Joyce sits in the top four.',
+   'They disagree on most things. The one thing they share is the thing this ranking rewards most in a person: voting against your own side when it matters. Joyce did it 28 times as a Nationals senator. The author\'s first instruction for this ranking was that acting against your own party for fairness should count above almost everything else.',
+   'A rule that ignores left and right will sometimes put you next to someone you campaigned against. That is the rule working. Joyce\'s credit for it is kept small, three-tenths of a point, because those votes were not about fairness between men and women.']),
+ ('onenation', 'Is this a One Nation page?',
+  ['No. The author prefers no party. One Nation scores well on two things, saying men can be victims and asking for an office for men, and badly on others. It lost points in version 3 for voting for the defence bill.',
+   'The page\'s own finding is that <a href="'+BASE+'#preference">no party passes every time</a>.']),
+ ('racist', 'Is Meow a dumb racist?',
+  ['No. But the page exists so that nobody has to take that on trust.',
+   'On racist: this ranking measures one thing, and race is not it. One Nation\'s record on immigration and on Muslim Australians is real. Nothing here scores it, and nothing here excuses it. The author does not share many of One Nation\'s views and has said so. Placing a party high on one test is not adopting the rest of its platform, any more than placing a Greens senator first makes the author a Green.',
+   'Racist policies harm people, and men are among the people they harm. The author recognises that. The decision to put this one issue first is, in the end, rooted in helping himself first, and the rule behind it is the one given on every flight: put on your own oxygen mask before attending to others. The author sees the cost of that choice and stands by it.',
+   'If One Nation\'s record on race rules the party out for you, that is a legitimate way to weigh things. It is a dimension this page does not have. You can <a href="'+BASE+'submit/">argue that it should</a>, and the answer will be posted either way.',
+   'The author\'s own view of whether One Nation deserves the label, and the challenge to that view, are set out in full under <a href="'+BASE+'positions/#one-nation-racist">how the author reasons about other things</a>.',
+   'On dumb: the working is all here. The sources, the weights, every revision, and the mistakes, including the ones the AI made and the ones that went against the author. Find the error and <a href="'+BASE+'submit/">send it in</a>.']),
+ ('women', 'Is this against women, or against feminism?',
+  ['No. The outcome the page is after is equality between men and women. It says in terms that women are the larger group harmed on every survey measure and that funding should reflect that, that nothing women have won should be rolled back, and that a threat against women is exactly as indefensible as a threat against men. See <a href="'+BASE+'#after">what this page is after</a>.',
+   'What it asks for is an office for men standing next to the Office for Women, not in place of it and not against it.']),
+ ('worse', 'Is it saying men have it worse?',
+  ['No. It says men are also harmed, in numbers the Bureau of Statistics has measured, and that almost nothing is built for them. Both things are true at once: women are harmed more often by partners, and about 1.5 million men have been harmed too. The rule asks for proportion with a floor for every group: neither equal nor nothing.']),
+ ('ai', 'The scores were drafted by an AI. Why should anyone trust them?',
+  ['You should not take them on trust. The page says <a href="'+BASE+'#record">where the AI leaned</a> while building it, with the evidence, and that <a href="'+BASE+'#calibration">its calibration has not been checked</a>.',
+   'Three things let you check instead of trust. Every score is tied to a cited source. <a href="'+BASE+'try/">You can change any weight or score</a> and see what happens to the order. And <a href="'+REPO+'">all the code and data are public</a>.']),
+ ('wrong', 'I think a score is wrong. What can I do?',
+  ['<a href="'+BASE+'submit/">Send it in</a>, with what should change and how it can be checked. The decision is posted on the <a href="'+BASE+'decisions/">decisions page</a> whichever way it goes, and a decision not to add something can be challenged by anyone.',
+   'Evidence is applied the same whichever party it raises or lowers.']),
+ ('reasons', 'Why might a decision be posted without reasons?',
+  ['The author reserves that right and says so up front. A decision without reasons is still listed, still dated, and can still be challenged.']),
+ ('vote', 'Is this telling me how to vote?',
+  ['No. It shows one person\'s working. If you care about the same thing and weigh it differently, <a href="'+BASE+'try/">set your own weights</a> and you will get your own order. A Senate ballot filled in below the line ranks people, not parties, which suits a position that cuts across them.']),
+ ('change', 'The scores have changed since I last looked. Why?',
+  ['They change when the evidence does. Every published version is kept, and <a href="'+BASE+'changes/">the change record</a> lists each change, the reason, and what was said at the time.']),
+]
+
+# Questions drawn from public comments on the author's posts. Reworded and grouped; nobody is named or quoted.
+FAQ_COMMENTS = [
+ ('stunt', 'One Nation is only doing this for votes. It is a stunt.',
+  ['That may be true. Motive cannot be measured, so this page does not try. It scores what was done: a One Nation senator asked for an office for men five times in 2026, on the record.',
+   'If nothing follows, the score falls. It already has once: the party lost points for <a href="'+BASE+'#laws">voting for the defence bill</a>. A party that is posing can still put a question on the table that the others then have to answer.']),
+ ('nopolicy', 'One Nation has no actual policy on men\'s mental health.',
+  ['This page could not confirm that an office for men is formal party policy and not one senator\'s campaign, and <a href="'+BASE+'#limits">says so</a>. That is why the party scores 7 on helping men in crisis and not higher. If you can show the policy exists, or that it does not, <a href="'+BASE+'submit/">send it in</a>.']),
+ ('already', 'Male suicide already has a national response. Why set it against women killed by partners?',
+  ['It does have one: a national suicide prevention office, a men\'s health strategy, and since 2025 an envoy for men\'s health. The page credits Labor for that; it is Labor\'s best score.',
+   'What does not exist is a body whose job is to look at family law, family violence policy, education and the rest for their effect on men, the way the Office for Women does for women. And the national framework on family violence leaves men out of its title and its targets.',
+   'The page does not set one group\'s deaths against another\'s. It asks that both be counted and both be answered, in proportion.']),
+ ('compare', 'A suicide is not the same as a murder. Why compare them?',
+  ['They are not the same, and the page does not say they are. A murder is done to someone. The point is narrower: both are deaths a well-run system could reduce, one gets a running count, vigils and a national plan, and the other gets far less attention for many times the number. Asking why is not ranking the tragedies.']),
+ ('patriarchy', 'Is the real cause not that men are taught never to ask for help?',
+  ['That may be part of it. It is one explanation among several, and it puts the whole cause inside men. Separation, losing contact with children, money, and how the system treats a man who does ask are others. Nobody has settled which matter most, and finding out is the kind of work an office for men would exist to do.']),
+ ('healthcare', 'Men already get priority in health care.',
+  ['The page makes no claim either way about health care in general. Its claims are specific: about 1.5 million men have experienced violence or abuse from a partner and almost no specialist services exist for them, and the national family violence plan does not count them. Those can be checked in <a href="'+BASE+'#rule">the section on what is measured</a>.']),
+ ('twoway', 'Hanson has said terrible things about violence against women. How can the party rank so high?',
+  ['Those remarks are on the page and they cost the party points. Calling paid domestic violence leave a "holiday" fails the same test the page applies to everyone: one standard for both sexes. It is why One Nation scores 6 on that measure and not higher. The party ranks where it does on the rest of its record, and the scores are all <a href="'+BASE+'#model">shown</a>.']),
+ ('whathappened', 'What happened to the author? He used to be on the left. Has he become a right-wing grifter, or been hacked?',
+  ['Neither. The method has not changed. Decide each question on its evidence and hold every side to one standard: that is the whole of it, and it is explained under <a href="#centrist">radical centrism</a>.',
+   'What changed is that on this one issue, the side he usually agrees with failed the test and a party he mostly disagrees with passed part of it. A grifter does not mark down the party he is supposed to be selling, credit its opponents where they earned it, and publish his own mistakes. <a href="'+BASE+'changes/">The record</a> shows all three.']),
+ ('speech', 'If you oppose the online safety law, are you in favour of revenge porn and children being bullied?',
+  ['No. The objection is narrow. The law fines platforms heavily for what they leave up and nothing for the lawful speech they take down, and nobody is required to count the removals. The fix the author proposes leaves every protection in place: say why something was removed, count it, and weigh wrongful removals. See <a href="'+BASE+'#laws">the two new laws</a>.']),
+ ('limits', 'Free speech has always had limits, and Australia has no constitutional right to it anyway.',
+  ['Both true. Australia has only an implied freedom of political communication, which is exactly why what Parliament writes into a law matters so much. The page does not argue for no limits. It argues that whoever sets the limits should be answerable: the decisions visible, the mistakes counted, and a way to contest them.']),
+ ('nobetter', 'One Nation and the Liberals will not protect free speech either.',
+  ['The page agrees. One Nation voted for the defence bill with its secret zones and no exception for journalists. The Liberals voted for that and for the hate speech laws. <a href="'+BASE+'#preference">No party passes every time</a>, and the table shows how each one voted.']),
+]
+
+fb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · questions</div><h1>Questions people ask</h1>',
+ '<p class="lede">Short answers to the things this page gets asked, starting with the obvious one: why the order looks the way it does.</p>',
+ f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}positions/">The author on other issues</a> · <a href="{BASE}try/">Try your own weights</a> · <a href="{BASE}submit/">Submit evidence or a correction</a></p>',
+ '<ul>'+''.join(f'<li><a href="#{i}">{E(q)}</a></li>' for i,q,_ in FAQ)+'</ul><p><b>Raised in the comments</b></p><ul>'+''.join(f'<li><a href="#{i}">{E(q)}</a></li>' for i,q,_ in FAQ_COMMENTS)+'</ul></section>']
+for i,q,ps_ in FAQ:
+    fb.append(f'<section id="{i}"><h2>{E(q)}</h2>'+''.join(f'<p>{x}</p>' for x in ps_)+'</section>')
+fb.append('<section id="from-comments"><h2>Raised in the comments</h2><p>The questions below come from public comments on the author\'s posts in November 2026: about 300 comments on four posts. They have been reworded and grouped by how often they came up. Nobody is named and nobody is quoted. Several of them are objections, stated as the objector would put them.</p></section>')
+for i,q,ps_ in FAQ_COMMENTS:
+    fb.append(f'<section id="{i}"><h2>{E(q)}</h2>'+''.join(f'<p>{x}</p>' for x in ps_)+'</section>')
+fb.append(f'<footer>Have a question that is not here? <a href="{BASE}submit/">Send it in</a>.</footer></div>')
+(HERE/'faq'/'index.html').write_text(page('Fairness Ticket questions','Questions and answers about the Fairness Ticket ranking, including what radical centrism is and why its choices look random.',BASE+'faq/','\n'.join(fb)))
+print('built faq/ with', len(FAQ)+len(FAQ_COMMENTS), 'questions')
+
+# ---------------------------------------------------------------- positions on other questions
+# Each entry: id, question, status, the author's position (close to the author's own words), reasoning steps,
+# and a list of challenges: (who, date, [paragraphs of HTML], outcome or None while the author has not replied).
+POSITIONS = [
+ {'id':'one-nation-racist', 'q':'Is One Nation a racist party?', 'status':'Changed after a challenge, 29 November 2026',
+  'now':['Racism is not acceptable.',
+         'On Pauline Hanson\'s own actions, the claim is supported. Two courts found that what she posted was unlawful racial vilification, and I accept that.',
+         'That finding is about one person\'s conduct. It does not show that the party is racist or that the people who vote for it are, and "Australian citizens first" is not in itself a claim about race.',
+         'The label is still used too easily, as a way to dismiss voters without answering what they are voting for. That part I keep.',
+         'Nothing here justifies what she said. It was wrong, and I accept the finding of the court. But let us not pretend it is that simple, and it is not something a court can fully decide. There are two ladders in that exchange. On where a person was born, the remark could only be aimed one way. On class, schooling and who stands behind each of them, Hanson is the one lower down: she left school early, was thrown out of a party, built her own and went to prison, while the senator she said it to holds a doctorate and was carried by a party\'s ticket. Which ladder a person looks at decides what they see, and in practice the two cannot be cleanly pulled apart: racism and class are complex to separate. So are class and gender, and that is talked about far less. What made this exchange unusual is that both people in it were women. Gender was the same on both sides, so race and class can be seen crossing each other with nothing else in the way. That does not happen often. Some Pakistani Australians would say the remark was fair, and nobody around them would find that strange.',
+         'Whether it was racist is one question. How racist is another, and that one has no single answer. Australia is a country where casual racism is also used to show that someone is included. This comment was used to exclude, and it is heard against that background, which takes some of its force away for some listeners and none of it for others. One Pakistani Australian might find it entirely racist. A miner in Ipswich of any background, Pakistani included, might laugh at it. A shift worker in Dubbo might hear a dog whistle. That cannot be put into an easy answer.',
+         'She expressed more than racism in that comment. She showed something her voters probably understood and may never have put into words: power is complex, and in frustration it can come out in ways that are hard to understand.',
+         'The one thing everyone agrees on is that the two of them are not in the same class and never could be. And one of them was born here. That is a strong thing to put in front of people, and it says a lot more than most are willing to examine. It is uncomfortable. It carries an anger Australians have about the promises of the great Australian dream that never arrived, and that anger was what was on show in that exchange.',
+         'You do not get to just say "they are racist". If that is all you say, they will end up in charge of the country, and at some point you will not even be correct.',
+         'The finding must not become permission to stop listening to her or to the people who vote for her. A court ruling on one post is not a ruling on them.'],
+  'position':['One Nation is labelled a racist party. That label is a very easy way to discredit it, and from my understanding it has not been earned as easily as people use it, or with the weight they give it.',
+              'They put Australian citizens first, and they represent a growing part of the population that is otherwise unrepresented, on issues that may be the same as the one I have chosen or different.',
+              'I am not saying they are not racist. I am saying the claim seems thinly supported to me, and may be unjustified even where it is made. If people want to challenge that, I welcome it.'],
+  'reasoning':['A label does the work of an argument without being one. Once a party is "the racist party", nothing it says has to be answered, and neither does anyone who votes for it.',
+               'Judge by actions, not by the label. The test is what the party and its people have actually done, held to the same standard as anyone else.',
+               'Racist policies harm people, and men are among them. I recognise that. My vote is rooted in helping myself first: put on your own oxygen mask before attending to others. I see the cost of that and stand by it.',
+               'Being wrong about this is possible, which is why it is posted here to be challenged.'],
+  'challenges':[('The AI that helps maintain this page, asked by the author to correct him', '29 November 2026',
+     ['<b>On the leader, the claim is better supported than the position allows.</b> In November 2024 the Federal Court found that Pauline Hanson\'s 2022 post telling Senator Mehreen Faruqi to "piss off back to Pakistan" was unlawful under section 18C of the Racial Discrimination Act, the law against racial vilification. On 27 July 2026 the Full Federal Court dismissed her appeal on every ground. That is a finding by two courts about what the party\'s leader did, reached on evidence. It is not a label. (<a href="https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2026/2026fcafc0096">Hanson v Faruqi [2026] FCAFC 96</a>; <a href="https://www.hrlc.org.au/case-summaries/2024-11-25-faruqi-v-hanson">summary of the first judgment</a>.)',
+      'It is also not a single incident. Her first speech to Parliament in 1996 said Australia was "in danger of being swamped by Asians". That quotation is from the public record and was not re-checked today.',
+      '<b>Where the position holds.</b> The court finding is about one person\'s conduct. It is not a finding that the party is racist, or that the people who vote for it are. "Australian citizens first" is not in itself a claim about race. And the label is used to dismiss voters without answering what they are voting for, which leaves them unrepresented.',
+      '<b>So the position needs splitting in two.</b> "The label is used too easily to dismiss people" stands. "The claim is thinly supported" does not stand as applied to the leader, by the author\'s own test of judging actions.'], 'Accepted. The author\'s reply: "I agree with your stance on Pauline Hanson\'s actions." The position was changed the same day and now reads as shown above. The original wording is kept below it.')]},
+]
+POSITIONS.append(
+ {'id':'respect-for-hanson', 'q':'How can the author respect Pauline Hanson without supporting her views?', 'status':'Position held; one fact corrected and accepted, 30 November 2026',
+  'position':['My stance on her is complicated. I have a lot of respect for Pauline Hanson without directly supporting her views.',
+              'Broadly, she represents a section of the population that is under-represented or not represented at all. The people she represents are not going to hold views the majority likes, almost by definition. It is important that they have representation.',
+              'She is challenging not only because of how her actions are viewed. The fact that she exists and has power is challenging in almost every way. The people who align with her are real people and real Australians, and that is not going to go away. Quite the opposite, and people need to see that.',
+              'Calling her a racist only adds to her support. It marginalises people who are poorer and less represented than the sanctimonious person making the attack, whether the attack is warranted or not.',
+              'When I ran for Flux, the party\'s leader, Max Kaye, put it like this, as I remember it: "We don\'t put down other candidates, no matter how different their views are. Running for election is not easy and nobody is required to do it, and it has a lot of personal cost. You only really know this when you have run. We respect other candidates because they represent the best qualities of people in a democracy: people who care enough to stand for something, and who know that doing so will expose them to harm. We might not agree with their message, but we stand with them as people everyone should celebrate for their bravery and their choice to act on it this way. People who do this are required for democracy to work."',
+              'She did something that is beyond my ability, and maybe beyond the ability of any other Australian. She began her career after working in and owning a take-away shop. Look at what her party did at the Victorian election on 28 November 2026: it took apart a party that had held the state for twelve years.',
+              'She is called stupid. A stupid person cannot do that. Smart people cannot do that. She needs to be respected for it.',
+              'The Aussie battler is Pauline Hanson. Forget her party and look at what she has done. How many people hold her up as a woman to respect? How many times has any other party honestly measured her by that? I do not agree with her. But people need to see it, because it is an achievement that cannot be ignored.'],
+  'reasoning':['Standing for election costs the person who does it, and a democracy cannot run without people willing to pay that cost. That earns respect whatever the candidate believes. People who have never run usually cannot see the scale of it.',
+               'The record, set down plainly. She left school at 15 and ran a fish and chip shop. In 1996 the Liberal Party dropped her in the middle of a campaign and she won the Labor seat of Oxley anyway, as an independent. She founded a party the next year and it won 11 seats in Queensland the year after. She lost her own seat, was convicted of electoral fraud in 2003 and sentenced to three years, and was released when the conviction was overturned about eleven weeks later. She spent eighteen years out of Parliament. In 2016 she returned to the Senate at the head of her own party with three other senators. In 2026 that party took about a fifth of the vote in Victoria. The author\'s view is that nobody in Australian politics, man or woman, has done this in a comparable way: started outside politics, without wealth or high office behind them, and built a party of their own to a fifth of the vote. The nearest comparisons are Bob Brown and the Greens, and Nick Xenophon in South Australia. Robert Menzies founded a far larger party, but as a former Prime Minister bringing existing organisations together. (The school-leaving age, the length of time in prison and these comparisons are from memory and were not re-checked. Anyone with a better comparison can send it in.)',
+               'Skill is a separate question from agreement. What One Nation has done electorally takes political skill of a very high order, and saying so is a statement of fact, not support.',
+               'Part of her power comes from people refusing her that respect. It may be that all of it does. Contempt for a politician lands on the people who vote for her, and it gives them a reason to stay.',
+               'A democracy has to represent people the majority dislikes, or it is only representing the majority. Unpopular voters who are given no one to vote for do not disappear. They wait for someone who will stand for them.',
+               'An accusation can be accurate and still backfire. When it is thrown from above at a politician, the people who voted for her hear it as aimed at them. That is the mechanism by which the label feeds the thing it attacks. It is her whole strategy, whether she knows it or not: every attack from above is turned into proof that the people below are held in contempt.',
+               'None of this changes the finding about her own conduct, which the author accepts. See the entry above. Respect for the person who stands and judgment of what she has done are held together.'],
+  'challenges':[('The AI that helps maintain this page, checking the facts before publishing', '30 November 2026',
+     ['<b>One fact needs adjusting.</b> The author first put it that her party won no seats. Counting was still under way when this was written and nothing had been declared. One Nation took about 20% of first-preference votes statewide. In the lower house it had won no seat, or possibly one. In the upper house it was projected to win at least four. The governing party did lose office, as he says. (<a href="https://www.abc.net.au/news/2026-11-29/vic-election-results-jess-wilson-liberal-victory-one-nation/107438988">ABC, 29 November 2026</a>.)',
+      'The wording of the position above has been kept to what the count supports. The point he was making, a fifth of the vote and a twelve-year government gone, does not depend on the seat total.'], 'Accepted. The author\'s reply: the seat figures can be updated as the count comes in, and the point does not need them. Seats are the wrong thing to be watching. His fuller answer is the next entry.')]})
+
+POSITIONS.append(
+ {'id':'why-seats-are-the-wrong-measure', 'q':'One Nation won few seats in Victoria. Why does the author say that is the wrong thing to look at?', 'status':'Position held',
+  'position':['Zero seats or ten seats is the wrong measure. One Nation did not just change the balance. It turned the party that had governed for twelve years, one that at some stage had the support of more than half the state, into a bystander: present, and no longer deciding anything. And the Greens are the opposition. I am stating that as how it stands now. The count is not finished and it may change, and if it does I will update this. But it is what people can see, and the public has largely accepted it, however uncertain. It matters because it is absurd.',
+              'People are celebrating and saying One Nation failed. They are not seeing the size of what happened. I need the people who oppose One Nation to take this seriously, and at the moment they are fixated on dumb tribal circle jerking instead.',
+              'This is politics polarising, and it is a response to the two centre parties failing to stay different enough from each other for a vote between them to mean anything. The Greens and One Nation exist to pull the centre parties away from each other.',
+              'Once the two centre parties are indistinguishable, the shift goes in a different direction: toward authority. Their shared position sits so close to the average that they can make decisions with confidence, to the point where they do not need public support for them.',
+              'That is bad for anyone who is in a minority, and it badly damages any chance of undoing what they decide.',
+              'One Nation is as complex as the Greens, and I do not want either of them ever to hold a majority. Their use is the pull they put on the centre, not government. Neither is one thing: poor Greens voters and rich Greens voters are very different people, and neither group really understands One Nation. It is complex, and most people know that.'],
+  'reasoning':['A vote only has force if the choices differ. When the two parties that can form government agree, the voter can change who governs and cannot change what is done.',
+               'Parties at the edges are how that pressure gets back in. They take votes from the centre party nearest them, and the centre party has to move to win those votes back. Seen this way a big vote share with few seats has still done its work, because the centre party it drew from has been broken.',
+               'This is not a new idea. In 1995 the political scientists Richard Katz and Peter Mair described the "cartel party": established parties that drift together, work as one bloc and use the resources of the state to keep themselves in place. They argued that the challenge to parties from outside is really a challenge to that cartel. Pauline Hanson\'s word for the same thing is the "uniparty": her claim that Labor and the Coalition differ very little. One comes from a journal and the other from a campaign, and they point at the same thing. (<a href="https://www.cambridge.org/core/product/458996C30EF168AF3A13A3134AA1ACCE">Katz and Mair, "Changing Models of Party Organization and Party Democracy", Party Politics, 1995</a>, read here through its abstract and summaries, not the full text.)',
+               'When the centre parties agree, a law can pass with a huge majority and almost no debate, and no third party can stop it. The ranking has two recent examples. The defence bill passed with Labor and the Coalition voting together, after an inquiry of three hours and debate cut to thirty minutes. The hate speech laws passed the same way, and an amendment to protect political speech was voted down 43 to 12.',
+               'Agreement of that kind looks like consensus and works like the absence of a check. People in a minority, of any kind, are the first to be on the wrong side of a decision nobody was able to contest, and a law passed by both sides has no opposition waiting to repeal it.',
+               'What would count against this: the two centre parties moving apart again without pressure from the edges, or laws passed by both of them together being routinely reviewed and wound back.'],
+  'challenges':[]})
+
+POSITIONS.append(
+ {'id':'calling-out-ford', 'q':'Should Clementine Ford be called out for "kill all men", and how strongly?', 'status':'Position held',
+  'position':['Yes. "Kill all men" is indefensible, exactly as "kill all women" would be. A call to kill any group of people is indefensible, whoever makes it and whatever they say they meant.',
+              'It is a real, published, repeated statement by a public figure with a large platform.',
+              'All I see is a party happy to stand next to one person, and not another.'],
+  'reasoning':['<b>What is established, in her own words.</b> In an interview with the ABC on 29 September 2016 she said there were collages online &quot;collating tweets where I say \'kill all men\'&quot;, and spoke of tweeting about sending &quot;all men to the bottom of the sea&quot; and &quot;firing all men into the sun with a cannon&quot;. It was said more than once, publicly, by a writer with a large following. (<a href="https://www.abc.net.au/triplej/programs/hack/clementine-ford-fights-like-a-girl/7890828">ABC triple j Hack</a>.)',
+               '<b>What is reported.</b> On 23 May 2020, during a pandemic that was killing more men than women, she tweeted that the coronavirus &quot;isn\'t killing men fast enough&quot;. In 2018 a suicide prevention charity cancelled an event she was to speak at after a petition of about 14,000 signatures. (<a href="https://www.pedestrian.tv/news/clementine-ford-coronavirus-tweet-apology/">Pedestrian</a>; <a href="https://www.3aw.com.au/clementine-ford-cancels-application-for-council-grant-in-wake-of-controversial-tweet/">3AW</a>.)',
+               '<b>What is not supported, and is not claimed here.</b> That she used it as a hashtag. That she wrote &quot;all men must die&quot;: this appears in headlines and no original was found. That she wrote a line about killing men inside a book at a signing: one unsourced article. Other conduct the author considers worse was not checked for this page and is left out.',
+               '<b>The test.</b> Swap the sexes. A man with a large following who tweeted &quot;kill all women&quot;, repeatedly, would not be asked what he really meant. He would be finished. Men die: about 45 a week by suicide in Australia. One standard means the same verdict for both.',
+               '<b>The people who chose her company.</b> On 8 April 2026 she stood at a media conference with David Shoebridge and another Greens parliamentarian. Six months later the same man, as leader, stood his own senator down within two days on a letter from people with no direct knowledge. Years of one thing cost nothing. Two weeks of the other cost a man his place.',
+               'What would change this: a party or public figure declining to share a platform with her over it, or sharing one with a man known for the reverse.'],
+  'challenges':[]})
+
+
+pb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · other questions</div><h1>How the author reasons about other things</h1>',
+ '<p class="lede">The ranking is about one issue. People ask about others, and criticise the answers. Each one is listed here with the position, the reasoning behind it, and every challenge to it, including the ones that land.</p>',
+ f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}exchange/">One exchange, read in layers</a> · <a href="{BASE}faq/">Questions people ask</a> · <a href="{BASE}submit/">Challenge a position</a></p>',
+ '<p class="how"><b>How to read this:</b> "Position" is the author\'s view, kept close to his own words. "Reasoning" opens when you click it. "Challenges" are listed in order with who made them. A position stays up while it is being challenged, and the outcome is recorded when the author replies: kept, changed, or withdrawn.</p></section>']
+for it in POSITIONS:
+    pb.append(f'<section id="{it["id"]}"><h2>{E(it["q"])}</h2><p><span class="pill">{E(it["status"])}</span></p>'+(('<h3>Position now</h3>'+''.join(f'<p>{E(x)}</p>' for x in it['now'])+'<h3>Position as first stated</h3>') if it.get('now') else '<h3>Position</h3>')+''.join(f'<p>{E(x)}</p>' for x in it['position'])
+      +'<details><summary>See the reasoning</summary><ol>'+''.join(f'<li>{x if x.count("<a href") else E(x)}</li>' for x in it['reasoning'])+'</ol></details>'
+      +'<h3>Challenges</h3>'+('' if it['challenges'] else '<p class="note">None yet.</p>')+''.join(f'<div class="party ind"><p class="note">From: {E(w)} · {E(dt)}</p>'+''.join(f'<p>{x}</p>' for x in ps_)+(f'<p><b>Outcome.</b> {E(o)}</p>' if o else '<p class="note">The author has not yet replied.</p>')+'</div>' for w,dt,ps_,o in it['challenges'])
+      +f'<p class="note"><a href="{BASE}submit/">Challenge this position</a></p></section>')
+COMING = ['Nuclear power and renewables', 'The housing crisis', 'The Reserve Bank raising interest rates', 'Immigration', 'Multiculturalism', 'Innovation']
+pb.append('<section id="coming"><h2>Still to be written up</h2><p>The author has named these as questions where his answer is long and took work to reach. Each will be added here with its reasoning as it is written, and each will be open to challenge like the one above.</p><ul>'+''.join(f'<li>{E(x)}</li>' for x in COMING)+'</ul><p>On nuclear power and renewables, the author\'s position today is the opposite of the one he started with. It changed as he understood more and was shown evidence. That entry will say what he used to think and what changed it.</p></section>')
+pb.append(f'<footer>Want the author\'s reasoning on something else? <a href="{BASE}submit/">Ask through the form</a>. If it is answered, it is added here.</footer></div>')
+pp=page('Fairness Ticket: other questions','How the author of the Fairness Ticket reasons about other issues, with each position open to challenge.',BASE+'positions/','\n'.join(pb))
+pp=pp.replace('</head>','<style>details{border:1px solid var(--line);background:var(--surface);padding:.6rem .9rem;max-width:68ch}summary{cursor:pointer;font-weight:600}details ol{margin:.7rem 0 .2rem;padding-left:1.3rem;display:flex;flex-direction:column;gap:.5rem}.pill{font-family:var(--mono);font-size:.78rem;padding:.1rem .5rem;border:1px solid var(--line)}summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}</style></head>',1)
+(HERE/'positions'/'index.html').write_text(pp)
+print('built positions/ with', len(POSITIONS), 'position(s)')
+
+
+# ---------------------------------------------------------------- one exchange, read in layers
+xb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · one exchange</div><h1>Two posts that hold the whole country</h1>',
+ '<p class="lede">In September 2022 two Australian senators exchanged a few sentences. Most people saw one thing in it and stopped. The author\'s view is that almost everything about where Australia is now can be read out of that exchange, if it is read in layers.</p>',
+ f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}positions/">The author on other issues</a> · <a href="{BASE}submit/">Challenge this reading</a></p></section>',
+
+ '<section id="what"><h2>What was said</h2><p>Queen Elizabeth II died on 8 September 2022. The next day Senator Mehreen Faruqi, of the Greens, posted this, and went on to call for a treaty with First Nations, reparations and a republic:</p>'
+ '<blockquote>Condolences to those who mourn the Queen. I cannot mourn the leader of a racist empire built on stolen lives, land and wealth of colonized people.</blockquote>'
+ '<p>Senator Pauline Hanson, of One Nation, replied:</p>'
+ '<blockquote>Your attitude appals and disgusts me. When you immigrated to Australia you took every advantage of this country. You took citizenship, bought multiple homes, and a job in a parliament. It\'s clear you\'re not happy, so pack your bags and piss off back to Pakistan.</blockquote>'
+ '<p>Faruqi took it to court. In November 2024 the Federal Court found the reply unlawful under section 18C of the Racial Discrimination Act, called it a racist attack, and ordered Hanson to delete it and pay costs. In July 2026 the Full Federal Court dismissed her appeal.</p>'
+ '<p class="note">Optional, before reading on: what did you see in it first? Race, class, power, a promise, or grief for a queen? The rest of this page goes through them one at a time.</p></section>',
+
+ '<section id="first"><h2>Two things first</h2><p>Racism is not acceptable. What Hanson said was wrong, and the author accepts the finding of the courts. Nothing below is offered to justify it.</p><p>It is also not that simple, and a ruling on one post must not become permission to stop listening to her or to the people who vote for her. A court can decide whether a line was crossed. It cannot decide what the exchange meant.</p></section>',
+
+ '<section id="layer1"><h2>Layer one: what the words did</h2><p>They excluded. "Go back where you came from" says that a person is not one of us and so has no say. The judge called it a racist trope and found it tells migrants they are second-class citizens.</p><p>It also cannot be returned. There is nowhere Faruqi could tell Hanson to go. Rough words between equals work because either one can throw them back. This one runs in a single direction, which is exactly why it showed power.</p></section>',
+
+ '<section id="layer2"><h2>Layer two: the two women</h2><p class="how"><b>How to read this:</b> each row is one fact about each senator. Rows marked "from memory" were not re-checked for this page.</p><div class="tw"><table>'
+ '<tr><th></th><th>Mehreen Faruqi</th><th>Pauline Hanson</th></tr>'
+ '<tr><td class="t">Born</td><td>1963, Lahore, Pakistan</td><td>1954, Brisbane</td></tr>'
+ '<tr><td class="t">Schooling</td><td>Engineering degree, then a master\'s and a doctorate in Sydney</td><td>Left school at 15 (from memory)</td></tr>'
+ '<tr><td class="t">Work before politics</td><td>Engineer, university academic, consultant</td><td>Ran a fish and chip shop in Ipswich</td></tr>'
+ '<tr><td class="t">First seat</td><td>Chosen by the Greens to fill a vacancy in the New South Wales upper house, 2013</td><td>Dropped by the Liberals mid-campaign in 1996; won the Labor seat of Oxley anyway, as an independent</td></tr>'
+ '<tr><td class="t">Into the Senate</td><td>Won her party\'s preselection, appointed to a vacancy in 2018, elected on its ticket since (from memory)</td><td>Elected in 2016 at the head of a party she founded, bringing three senators with her</td></tr>'
+ '<tr><td class="t">Setbacks</td><td>Lost her party\'s leadership ballot in 2026</td><td>Lost her seat; convicted in 2003, sentenced to three years, freed on appeal; eighteen years out of Parliament</td></tr>'
+ '<tr><td class="t">Who is behind her</td><td>Greens voters: inner-city, younger, with degrees</td><td>A party on about a fifth of the vote: outer-suburban and regional, lower-income, without degrees</td></tr>'
+ '</table></div><p>The one thing everyone agrees on is that these two are not in the same class and never could be. And one of them was born here.</p></section>',
+
+ '<section id="layer3"><h2>Layer three: two ladders, and one thing held still</h2><p>On where a person was born, the remark could only be aimed one way. On class, schooling and who stands behind each of them, Hanson is the one lower down. Which ladder a person looks at decides whether they see a punch down or a punch up, and in practice the two cannot be cleanly pulled apart. Racism and class are complex to separate. So are class and gender, and that is talked about far less.</p><p>What makes this exchange unusual is that both people in it were women. Gender was the same on both sides, so race and class can be seen crossing each other with nothing else in the way. That does not happen often. And the public argument flattened it to one ladder anyway.</p></section>',
+
+ '<section id="layer4"><h2>Layer four: read her reply again</h2><p>Before the last sentence, Hanson lists three things: citizenship, multiple homes, and a job in a parliament. That is a list of what the country gave. It is the content of the Australian dream, and she is saying it to someone who arrived as an adult and got all of it.</p><p>For the people Hanson speaks for, that is the broken promise in a single picture. The dream was supposed to be theirs by being here. It went to someone who came with the credentials they never had a way to get, and who then, as they heard it, said the country was built on theft. The last sentence is the ugly form that took. The anger underneath it is about class, and about who the country kept its word to.</p><p>That is what the author means when he says she expressed more than racism: power is complex, and in frustration it comes out in ways that are hard to understand. Her voters understood it perfectly.</p></section>',
+
+ '<section id="layer5"><h2>Layer five: how racist, and to whom</h2><p>Whether it was racist is one question. How racist is another, and it has no single answer. Australia is a country where rough talk about where someone is from is also used to show they belong. This comment was used to exclude, and it is heard against that background.</p><ul><li>One Pakistani Australian finds it entirely racist.</li><li>A miner in Ipswich of any background, Pakistani included, laughs at it.</li><li>A shift worker in Dubbo hears a dog whistle.</li></ul><p>All three are hearing the same sentence correctly from where they stand. A court picks one listener and returns yes or no. That is a fair test for a court, and it is not the whole of what happened.</p></section>',
+
+ '<section id="layer6"><h2>Layer six: the machine</h2><p>What happened next is a loop, and it is the reason this matters beyond two people.</p><ol><li>There is a real grievance that nobody with power is answering.</li><li>Someone voices it, roughly, in the language of the people who hold it.</li><li>The response goes to the roughness and to the person: stupid, racist, low intelligence.</li><li>Her voters hear that as aimed at them, because it is. It confirms what they already believed, that they are held in contempt.</li><li>Loyalty hardens. The attack has made her stronger, and the next one does it again.</li></ol><p>Commentators can see this. One called it "grievance as a political resource". What they do not see is that they are the ones supplying it. The same loop elected Donald Trump, and that is not a coincidence.</p><p>It has an off switch, and it is not hard to find: answer the grievance. No one has tried it.</p></section>',
+
+ '<section id="layer7"><h2>Layer seven: the numbers</h2><p class="how"><b>How to read this:</b> these come from different surveys taken at different times, so they are indications, not one measurement.</p><ul><li>In mid-2026, 47% of Australians were satisfied with Hanson\'s performance and 47% were not. Almost nobody was undecided. In one poll her net rating was the best of any leader.</li><li>Published commentary about her is close to uniformly hostile. So it is written almost entirely by one of two camps of equal size.</li><li>84% of Australians say multiculturalism has been good for the country. Add that to her 47% and the total passes 100, which means at least 31% of Australians are in both groups. At least two in three of the people satisfied with her also think multiculturalism has been good.</li><li>At the Victorian election on 28 November 2026 her party took about a fifth of the vote, and a government of twelve years was reduced to a bystander. The Greens won the inner city, including Footscray, Labor\'s working-class heartland for a century. One Nation\'s strongest results were on the city\'s outer edge.</li></ul><p>"Her supporters are racists" cannot describe most of them, on those numbers. Whatever they are responding to, for most it is not opposition to a multicultural Australia.</p></section>',
+
+ '<section id="whole"><h2>What it adds up to</h2><p>The author\'s words:</p><blockquote>Pauline Hanson is Australia. You cannot deny that any more than you can fight a storm. She is a phenomenon that is powered by the opposition.</blockquote><p>She left school at 15, was thrown out of a party, built her own, went to prison, lost for eighteen years and came back with a fifth of a state. The author does not agree with her. He holds that the achievement cannot be ignored, that she is the Aussie battler, and that no other party has ever honestly measured her by what she has done.</p><p>The warning follows from the machine. You do not get to just say "they are racist". If that is all you say, they will end up in charge of the country, and at some point you will not even be correct.</p></section>',
+
+ '<section id="limits"><h2>What this reading rests on</h2><ul><li>The two posts are quoted from a published summary of the first judgment. The court\'s own pages could not be opened; the appeal outcome is from news reports of it.</li><li>The reading of Hanson\'s list as the Australian dream is the author\'s interpretation. The court made no finding about that part of her reply.</li><li>School-leaving age and parts of both careers are from memory.</li><li>The poll and survey figures are from different sources and dates. The 31% is a floor from arithmetic, not a measured overlap.</li><li>No analysis of One Nation\'s Victorian vote by income or education had been published when this was written. "Outer edge" rests on two seats.</li><li>Everything here can be challenged, and the people best placed to do it are other Australians who read that exchange differently.</li></ul></section>',
+
+ f'<footer>Sources: <a href="https://www.hrlc.org.au/case-summaries/2024-11-25-faruqi-v-hanson">summary of Faruqi v Hanson [2024] FCA 1264</a>; <a href="https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2026/2026fcafc0096">Hanson v Faruqi [2026] FCAFC 96</a>; <a href="https://scanloninstitute.org.au/mapping-social-cohesion-2025/">Mapping Social Cohesion 2025</a>; <a href="https://www.abc.net.au/news/2026-11-29/greens-celebrate-historic-victorian-success/107438624">ABC on the Victorian result</a>. More of the author\'s reasoning is under <a href="{BASE}positions/">other questions</a>.</footer></div>']
+xp=page('Fairness Ticket: one exchange','The 2022 exchange between Pauline Hanson and Mehreen Faruqi, read in layers: race, class, power, the Australian dream and what came after.',BASE+'exchange/','\n'.join(xb))
+xp=xp.replace('</head>','<style>blockquote{margin:0;padding:.7rem 1rem;border-left:4px solid var(--muted);background:var(--surface);max-width:68ch;font-style:italic}ol{margin:0;padding-left:1.3rem;max-width:68ch;display:flex;flex-direction:column;gap:.45rem}</style></head>',1)
+(HERE/'exchange'/'index.html').write_text(xp)
+print('built exchange/')
+
+
+# ---------------------------------------------------------------- the Steele-John affair
+SJ_TIME = [
+ ('2016', 'The Western Australian Greens respond to allegations about Steele-John. Their co-convenors later say the allegations "were not substantiated and the named persons have never lodged a formal complaint". The branch keeps a 47-page document on how to answer the rumours.', 'Established'),
+ ('2025', 'He has a brief relationship. He later says the woman was abusive toward him, that she made a complaint of sexual assault, and that police closed it with no charges.', 'His account'),
+ ('30 September 2026', 'The Greens elect a new leader, David Shoebridge. Steele-John stands for deputy and receives two of eleven votes.', 'Established'),
+ ('13 October 2026', 'Seven current and former party staff and officials send the leader a letter of allegations about his conduct around women, covering 2017 to 2025. None of the seven is a direct complainant.', 'Reported'),
+ ('15 October 2026', 'The matter becomes public. The leader says Steele-John has taken leave and that the Western Australian branch will commission an independent inquiry.', 'Established'),
+ ('16 October 2026', 'A newspaper reports the 47-page document.', 'Reported'),
+ ('18 October 2026', 'Steele-John publishes a six-page statement. He denies wrongdoing, says he is not on leave, says the leader pressured him to take leave and told the media without his agreement, and blames a faction in his state branch.', 'Established that he said it'),
+ ('23 October 2026', 'After trying to attend Senate estimates remotely, he says he will stay away from Parliament until the investigation is complete.', 'Reported'),
+ ('4 November 2026', 'Detectives from the Western Australian police family violence investigation squad charge a 40-year-old Perth woman, whom police allege is his former partner, with aggravated stalking with intent to intimidate and with demanding property by written threats. She is due in Perth Magistrates Court the next day. She is charged, not convicted. No outcome of that hearing was found.', 'Reported by several outlets'),
+ ('30 November 2026', 'No outcome of the inquiry has been reported.', 'As far as could be found'),
+]
+SJ_CLAIMS = [
+ ('The letter came from inside the Greens.', 'Seven current and former staff and party officials signed it.', 'Established'),
+ ('None of the seven was a direct complainant.', 'Two outlets.', 'Reported'),
+ ('The party had already examined earlier allegations and found them not substantiated.', 'The branch\'s own statement.', 'Established'),
+ ('He was put on leave before any specific allegation was put to him.', 'He says so. The leader\'s office says it understood he had agreed.', 'Disputed'),
+ ('The complaint of sexual assault was investigated by police and closed.', 'He says so. Not independently confirmed.', 'His account'),
+ ('His former partner has been charged with stalking and attempted extortion.', 'Several outlets, citing the police. The charges were laid by family violence detectives.', 'Reported'),
+ ('The charged woman is connected to the allegations in the letter.', 'He says the allegations trace in part to that relationship. No news report makes the connection; they set the two matters side by side.', 'His account'),
+ ('The motive for the letter was factional.', 'He says so, pointing to a contest in the Western Australian branch over a Senate preselection.', 'His claim'),
+ ('Who was behind the letter, and why.', 'Nothing.', 'Not known'),
+ ('Whether the allegations in the letter are true.', 'An inquiry was commissioned. It has not reported.', 'Not known'),
+]
+sb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · one case</div><h1>The Steele-John affair, claim by claim</h1>',
+ '<p class="lede">Senator Jordon Steele-John is first in the ranking, and his place is provisional. This page sets out what happened, and gives every claim exactly the support it has and no more.</p>',
+ f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}submit/">Send evidence or a correction</a></p></section>',
+ '<section><h2>What happened, in order</h2><p class="how"><b>How to read this:</b> the last column says how well each line is supported. "Established" means on the public record and not disputed. "Reported" means published by a news outlet. "His account" means he says it and nobody has confirmed it.</p><div class="tw"><table><tr><th>When</th><th>What</th><th>Support</th></tr>'
+ +''.join(f'<tr><td class="t">{E(a)}</td><td>{E(b)}</td><td>{E(c_)}</td></tr>' for a,b,c_ in SJ_TIME)+'</table></div></section>',
+ '<section><h2>Each claim, and how far it is supported</h2><div class="tw"><table><tr><th>Claim</th><th>What supports it</th><th>Level</th></tr>'
+ +''.join(f'<tr><td>{E(a)}</td><td>{E(b)}</td><td class="t">{E(c_)}</td></tr>' for a,b,c_ in SJ_CLAIMS)+'</table></div>'
+ '<p>So this much can be said: the letter came from inside the party, from people without direct knowledge, about matters the party had looked at before. Everything about who and why is unknown.</p></section>',
+ '<section><h2>Looked for and not found</h2><p>The author had read a suggestion that the letter was connected to the party\'s leadership ballot two weeks earlier. An earlier version of the ranking listed that as circumstantial. It was then checked properly:</p><ul><li>Five published accounts of the affair were read. None makes the connection.</li><li>The commentary the author remembered was looked for. What was found does not mention the ballot.</li><li>The only person with a stated view of the motive, Steele-John, points to his own state branch.</li></ul><p>The claim has been withdrawn. This page does not say, and does not suggest, that any candidate in that ballot or anyone acting for one had anything to do with the letter. To name anyone as responsible without direct knowledge would be the same act the letter is criticised for.</p></section>',
+ '<section><h2>What he said</h2><ul><li>"It took people close to me to make me realise that I was experiencing domestic violence."</li><li>"When processes meant to protect victims are turned into weapons in preselection contests, everyone loses. Survivors become less likely to be believed. Real complaints are treated with suspicion."</li><li>"People accused of unacceptable behaviour often proclaim themselves to be the victim."</li><li>He asked for the allegations to be investigated "fairly and thoroughly" and said he would take part.</li></ul></section>',
+ '<section><h2>An argument made by women who want him heard</h2><p>Some of the strongest objections to how this was handled have come from women, including disabled women and women who have themselves survived violence. They are not named or quoted here. The argument, in this page\'s words, runs like this:</p><ul><li>The allegations must be investigated and complainants protected. Nobody is above scrutiny.</li><li>Being accountable does not automatically mean being removed from the job voters gave him. If his presence in Parliament puts anyone at risk, name the risk and guard against it.</li><li>Women\'s vulnerability is being used as the reason for a political consequence, without anyone showing the consequence protects a single woman. Being championed without being asked is its own kind of condescension.</li><li>The letter came from people whose own interests have not been tested. The useful question is who gains if he is absent, and who loses.</li><li>Those who lose include disabled women who depend on the scrutiny of disability funding he was carrying out in Parliament.</li></ul><p>None of this says he is innocent. It says that protection which leaves more women worse off is not protection.</p></section>',
+ '<section id="shows"><h2>What the affair shows, if his account is right</h2><p><b>The power of the attack came from protections that exist for women. Here they were used to attack and not to protect.</b> That is the one thing the author most wants people to see.</p><p>Those protections are right to exist: that a complaint is taken seriously, that a person can be stood aside while it is looked at, that the one complaining is shielded. Each of them is also a source of force, and whoever holds it can point it. Steele-John said the same thing in his own words: processes meant to protect victims, turned into weapons.</p><p>The author is not arguing for making anything more dangerous for women. Nobody is. The answer is not to take these protections away, and not to punish people for using them. But they are being misused, and that cannot be ignored. Ignoring it has hurt at least one person, and it is certain there are more.</p><p>Silence and obfuscation are a form of support for the misuse. They show that it worked, and that nobody will talk about it. The same goes for the company a party keeps. A party that stands beside someone who has said &quot;kill all men&quot; so often that it has become a catchphrase is taking a stance, exactly as it would be if the words were &quot;kill all women&quot;. If Pauline Hanson stood beside Andrew Tate on an issue about immigration, it would be called out for what it was, and rightly. The test is whether the same is done in the other direction.</p><p>It has been done in one direction. The writer Clementine Ford has, in her own words, tweeted &quot;kill all men&quot;, more than once. On 8 April 2026 she appeared at a media conference in Sydney. David Shoebridge, then the Greens\' foreign affairs spokesperson and now their leader, and Sue Higginson, a Greens member of the New South Wales upper house, stood there with her (<a href="https://www.greenleft.org.au/2026/1451/news/australians-join-biggest-ever-global-sumud-flotilla-gaza">Green Left, 2026</a>). The record is set out under <a href="'+BASE+'positions/#calling-out-ford">other questions</a>.</p><p>Years of saying it did not cost her their company. A party was happy to stand next to one person, and not another. No Australian politician would stand at a microphone beside a man known for &quot;kill all women&quot;. And the same David Shoebridge, six months later, stood a colleague down within two days on a letter from people with no direct knowledge.</p><p>That is not established. If it is right, it shows that an accusation about conduct toward women can be used as a weapon by people who hold power against someone else who holds power. The cost falls on him if he is innocent, and on every woman whose real complaint is then met with suspicion.</p><p>Put plainly, it is not unreasonable to say that he may have been punished for political action, and that the punishment took the form of a gendered personal attack: one that used the fact that he is a man as the weapon. That is a possibility and not a finding. It rests on his own account of the motive, and it will stay a possibility unless someone with direct knowledge says otherwise.</p><p>Whatever the motive turns out to be, the outcome is settled, and it is a kind of punishment that in practice is carried by men. An accusation about conduct toward women gets its force from who it is aimed at. There is no equivalent that could be sent about a woman\'s conduct toward men and have her stood down within two days. The mark it leaves does not wait for a finding and does not lift with one.</p><p>Attacks that use a woman\'s sex against her still happen in public life. The difference is that they are recognised. There is a word for them, people call them out, and the person who makes one usually pays for it. That recognition was hard won, and it is why the cruder versions have mostly gone. An attack that uses a man\'s sex against him has no name yet, and it costs the person who makes it nothing.</p><p>One comparison makes the gap plain. In 2007 a senator called Julia Gillard "deliberately barren". It was a named man, saying it in public. He was condemned and he apologised, she went on to be Prime Minister, and nobody today thinks less of her for it. No one had to keep a 47-page file to protect her from that remark, and no file existed whose leaking could end her career. Steele-John needed one, and it did.</p><p>It also shows what such a letter does to the people it lands on. A leader thirteen days into the job was handed untested claims about a colleague and had two choices: act before anything was established, or be accused of protecting a man. Steele-John had to choose between stepping aside for something not yet put to him and defying his own party. Neither position was fair to the person in it. The ranking marks the leader down for what he did with his choice, and that judgment is open to challenge like any other.</p></section>',
+ '<section id="judgment"><h2>The author\'s judgment of what the leader did</h2><p>This section is the author\'s view, stated as his own.</p><p>David Shoebridge did what he thought was right, and he may have followed an accepted process. It was wrong, and it was dishonourable. Steele-John says it was wrong, and the author is listening to the person who says he was the victim.</p><p>Standing a man down is not a neutral act, even when it is described as one. On Steele-John\'s account, the allegations trace in part to a former partner who was abusing him. The charges since laid against her are consistent with that account and do not prove it; she is charged, not convicted. If his account is right, then removing him from his party room and from Parliament handed the person abusing him the power she was reaching for, and the outcome she wanted. A leader can call that caution. It still chose a side.</p><p>We are told that false accusations are rare. Here was a man with a file that existed to give exactly that context. It was not small, and it was not easily made. It held information from many people, and it was meant to be private. It recorded where the party stood on the claims, and the party stood with him. It was made so that he would be protected from harm to the degree that fairness required.</p><p>On "rare": that is what we are told, and the author cannot confirm it. Rare is not impossible. Rare may also be an artefact of what gets counted and what does not. And it is possible that finding the true number and making it public would not be the best action, if the goal is less harm overall. That is a real difficulty, and it needs to be understood rather than settled by assertion in either direction.</p><p>A disabled man then became the target of an attack that used that same document. To do the opposite of what he asked, when the party\'s own finding was what it was, and to let the document work against the purpose it was made for in order to save political face: that is the dishonourable act.</p><p>The party cannot have it both ways about what it knew. It looked at the earlier allegations in 2016, found them not substantiated, and kept him as its senator for ten years. If it believed that finding, it owed him its support when the same matters came back. If it had doubts, it had no business keeping him in place all that time and saying nothing until a newspaper found the file.</p><p>The author expected the leader to stand on his integrity. He had just become leader of a party that had already made its decision about a man in a matter of exactly this kind, the kind this whole site exists to make equal. He made the wrong decision. He did not act with the integrity the author expects from a man in that position of power toward another man being treated unfairly.</p><p>A One Nation senator arguably gave Steele-John more support than his own leader did. Sean Bell, asked about it, said that people deserve due process. People think the author is crazy for where his ranking lands, and it is right there in that contrast: a man standing up for another man, across every line of party, for the right reason. Fairness.</p><p>This is a judgment about an act, and it is why the leader is last in the ranking. It is open to challenge like everything else here, including by him.</p></section>',
+ '<section id="character"><h2>Claims about character are not weighed evenly</h2><p>This is how the attack was able to have the effect it had.</p><p>Much of what was put about him was not an act with a date and a witness. It was a description of what kind of man he is: a nickname, a warning said to pass between women, a pattern said to occur in their presence. He said so himself. He called it a "characterisation of me, which tries to assert I am someone I am not", and wrote that "the existence of the nickname itself is the allegation".</p><p>The author holds that those two sentences are at the heart of almost everything that causes inequality for men. A man is described as a kind of person, and the description does the work of an accusation. It is the same move when men are called the problem, when a man who objects is filed under backlash or the manosphere, and when a man who rings for help is handled as a perpetrator. In each case nothing he did is being judged. The label is the allegation.</p><p>A claim about an act can be answered. It happened or it did not, on that day, in front of those people. A claim about character cannot be answered that way. There is no event to disprove, and every denial can be read as what such a man would say.</p><p>Now look at how much weight each claim about character was given.</p><ul><li><b>Against him:</b> a description from seven people with no direct knowledge. He was out of his party room in two days.</li><li><b>For him:</b> the party\'s own finding that earlier allegations were not substantiated, ten years of work as its senator, and a police charge against the person he says abused him. None of it changed what was done.</li><li><b>Against a woman, for comparison:</b> her own words, on the record and repeated, about killing men. They cost her nothing with the people standing beside her.</li></ul><p>The same kind of evidence is being given a different weight depending on who it is about. Said of a man, a secondhand description is treated as close to proof. Said by a woman in her own voice, the words are set aside in favour of an assumption about what she is really like. Until those are weighed on one scale, an accusation of this kind does not need to be true to work.</p></section>',
+ '<section id="cost"><h2>What it costs to answer</h2><p>The letter was three pages long. It came from seven people, none of whom had direct knowledge of what it described.</p><p>Answering it has so far taken a six-page public statement, an independent inquiry, a police case, and his absence from Parliament since October.</p><p>And this is the second time. In 2016 the party looked at the earlier allegations and found them not substantiated. Ten years later the same matters came back as though nothing had been found. A finding in his favour did not close the question then, and there is no reason to expect the next one to close it now. Whatever the inquiry decides, he will carry a question mark for the rest of his life.</p><p>That is the point he was making, and it is hard to imagine a clearer case of it. Passing on an accusation you did not witness takes very little. Settling one takes a great deal, and it may not be possible at all. If this is what happens to a senator with a party finding and a police charge on his side, it is worse for a man with neither.</p><p>The author wants truth and fairness, and a safe and equal society. A system in which the effort to raise something and the effort to answer it are this far apart cannot deliver those, even if false accusations are rare.</p></section>',
+ '<section id="silence"><h2>What the silence means</h2><p>Nothing on this page shows who was behind the letter. That absence should not be read as showing that nobody was, or that there is nothing to find. It has to be weighed together with why it is absent.</p><p>In this affair, the people who would know cannot speak. The seven signatories are not named. The party\'s process is confidential. The inquiry has not reported, and it is not certain its findings will be published in full. Anyone who named a person without proof would risk a defamation claim. So the public record has a hole in it, and the hole is made by rules. It is not made by there being nothing there.</p><p>That is why a woman who wants him heard could only ask the question, who benefits if he is absent, and could not answer it. The author cannot answer it either, and this page does not try. Nobody can say. That is the point being made, and it is the only one.</p><p>A hole carries information about its edges. It shows exactly where speech stops. It does not show what is inside, and this page does not claim to know.</p><p>The silence hides things in both directions. The letter itself says there were others too afraid of backlash to sign it. A process in which the accused, the people accusing and the people watching are all unable to speak cannot do justice to any of them. The harm that results is not aimed by anyone, and it does not fall evenly.</p><p>This is one reason the author puts so much weight on free speech, and why he sees the two subjects as linked. He does not feel safe or free writing criticism of this kind: a page like this one risks being given a label that has nothing to do with what it says. The ranking sets out the mechanism he is worried about, in <a href="'+BASE+'#criticism">what happens to criticism</a> and <a href="'+BASE+'#laws">the two new laws</a>: criticism of a framework built around one sex is filed as backlash, and the law then penalises what is left up and not what is taken down. That mechanism would fall harder on one sex. Whether anyone intends that is not something this page has shown.</p></section>',
+ '<section><h2>What would change this page</h2><ul><li>The findings of the inquiry, whichever way they go.</li><li>The outcome of the charges against his former partner.</li><li>Any evidence of who wrote or leaked the letter, from someone with direct knowledge.</li></ul></section>',
+ f'<footer>Sources: ABC, 15, 16 and 18 October 2026; SBS, 19 October 2026; Guardian Australia, 18 October 2026; Crikey, 19 October 2026; News24; reports of the charges in early November 2026. Links are with the <a href="{BASE}#sources">ranking\'s sources</a>.</footer></div>']
+(HERE/'steele-john'/'index.html').write_text(page('Fairness Ticket: the Steele-John affair','What happened to Senator Jordon Steele-John in October 2026, with each claim given exactly the support it has.',BASE+'steele-john/','\n'.join(sb)))
+print('built steele-john/')

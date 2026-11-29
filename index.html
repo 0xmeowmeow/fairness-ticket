@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fairness Ticket 2026 — meow-meow.io</title>
+<meta name="description" content="A ranking of Australian federal politicians on one rule: moving the system toward valuing men's and women's lives equally, through a process both can trust.">
+<link rel="canonical" href="https://meow-meow.io/fairness-ticket/">
+<meta property="og:title" content="A Greens senator first. The Greens leader last. One Nation in between.">
+<meta property="og:description" content="A ranking of Australian federal politicians on one rule: moving the system toward valuing men's and women's lives equally, through a process both can trust.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://meow-meow.io/fairness-ticket/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; the ranking is a ballot-paper list (numbered boxes, party tab, score bar) shown before the rule that explains it. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#161a22; --muted:#566070; --line:#d5dae2; --accent:#3b2f8f; --accent-soft:#e9e6f7;
+  --grn:#2c8a3c; --on:#d9661c; --alp:#c22d3a; --lib:#2759b0; --nat:#a8820f; --ind:#1d8f8c; --track:#e6e9ee;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e27; --fg:#e8ebf1; --muted:#9aa5b5; --line:#303746; --accent:#a99cf5; --accent-soft:#262347;
+  --grn:#58c06a; --on:#f08c45; --alp:#ee6470; --lib:#6f9bea; --nat:#d9b23a; --ind:#4cc4c0; --track:#2a303c; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e27; --fg:#e8ebf1; --muted:#9aa5b5; --line:#303746; --accent:#a99cf5; --accent-soft:#262347;
+  --grn:#58c06a; --on:#f08c45; --alp:#ee6470; --lib:#6f9bea; --nat:#d9b23a; --ind:#4cc4c0; --track:#2a303c; color-scheme:dark }
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:2.75rem}
+section{display:flex;flex-direction:column;gap:.9rem;min-width:0}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.2;margin:0;text-wrap:balance}
+h3{font-family:var(--display);font-weight:500;font-size:1.12rem;margin:.6rem 0 0}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.12rem}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+abbr{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+a.term{color:inherit;text-decoration:none}
+.note{font-size:.88rem;color:var(--muted)}
+.how{font-size:.88rem;color:var(--muted);border-left:3px solid var(--line);padding-left:.75rem}
+/* ballot list */
+.ballot{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:2.4rem minmax(0,1fr) 9rem 3rem;gap:.35rem .8rem;align-items:center;padding:.6rem .8rem;border-bottom:1px solid var(--line);border-left:6px solid var(--pc)}
+.row:last-child{border-bottom:0}
+.box{width:2.1rem;height:2.1rem;border:2px solid var(--fg);display:grid;place-items:center;font-family:var(--mono);font-weight:500;font-size:1rem}
+.who{min-width:0}
+.who b{font-weight:600}
+.who span{display:block;font-size:.84rem;color:var(--muted)}
+.bar{height:.7rem;background:var(--track)}
+.bar i{display:block;height:100%;background:var(--pc)}
+.sc{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;font-weight:500}
+.why{grid-column:2 / -1;font-size:.86rem;color:var(--muted)}
+.grn{--pc:var(--grn)} .on{--pc:var(--on)} .alp{--pc:var(--alp)} .lib{--pc:var(--lib)} .nat{--pc:var(--nat)} .ind{--pc:var(--ind)}
+.key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.84rem;color:var(--muted)}
+.key span::before{content:"";display:inline-block;width:.7rem;height:.7rem;background:var(--pc);margin-right:.4rem;vertical-align:-1px}
+@media (max-width:560px){ .row{grid-template-columns:2.4rem minmax(0,1fr) 3rem} .bar{grid-column:2 / -1;grid-row:2} .why{grid-row:3} }
+.rule{background:var(--accent-soft);border-left:6px solid var(--accent);padding:1rem 1.1rem;font-family:var(--display);font-size:1.25rem;line-height:1.35;font-weight:500}
+.tw{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:.5rem .65rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:.8rem;color:var(--muted)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.t{font-weight:600}
+ul{margin:0;padding-left:1.2rem;max-width:68ch;display:flex;flex-direction:column;gap:.45rem}
+dl{margin:0;display:grid;gap:.8rem}
+dt{font-weight:600}
+dd{margin:0;color:var(--muted);max-width:68ch}
+.party{border-top:2px solid var(--pc);padding-top:.7rem;display:flex;flex-direction:column;gap:.55rem}
+.party h3{margin:0}
+.party h3 .n{font-family:var(--mono);font-weight:400;color:var(--muted);font-size:.95rem}
+blockquote{margin:0;padding:.7rem 1rem;border-left:4px solid var(--muted);background:var(--surface);max-width:68ch;font-style:italic}
+footer{font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem}
+</style>
+
+</head><body>
+<div class="wrap">
+
+<section>
+  <div class="eyebrow">Australian Parliament · scored 29 November 2026</div>
+  <h1>A Greens senator first. The Greens leader last. One Nation in between.</h1>
+  <p class="lede">On a left-to-right line this order makes no sense, and no party would hand it out. It follows one rule, applied to everyone. Read the order first. The rule is underneath.</p>
+  <p class="note"><a href="https://meow-meow.io/fairness-ticket/faq/">Questions people ask</a> · <a href="#rule">Skip to the rule</a> · <a href="#evidence">Skip to the evidence</a> · <a href="#after">What this page is after</a> · <a href="#laws">The two new laws</a> · <a href="#limits">What is not known</a> · <a href="#record">What the AI added</a> · <a href="#calibration">Is the AI calibrated?</a> · <a href="https://meow-meow.io/fairness-ticket/changes/">How this page has changed</a> · <a href="https://meow-meow.io/fairness-ticket/try/">Try your own weights</a> · <a href="https://github.com/0xmeowmeow/fairness-ticket">The code</a> · <a href="https://meow-meow.io/fairness-ticket/submit/">Submit evidence or a correction</a></p>
+</section>
+
+<section id="ticket">
+  <h2>The ranking</h2>
+  <p class="how"><b>How to read this:</b> each row is a person or a block of people. The score is out of 10 and higher is better. It is a judgment from the evidence further down, not a measurement, so a gap under about 0.5 means nothing. Anyone not named sits at their party's score. The coloured edge shows the party.</p>
+  <div class="key"><span class="grn">Greens</span><span class="on">One Nation</span><span class="ind">Independents and small parties</span><span class="nat">Nationals</span><span class="lib">Liberals</span><span class="alp">Labor</span></div>
+  <div class="ballot">
+    <div class="row grn"><div class="box">1</div><div class="who"><b>Jordon Steele-John</b><span>Greens senator, Western Australia</span></div><div class="bar"><i style="width:91%"></i></div><div class="sc">9.1</div><div class="why">Provisional. Scored on his own record, not his party's. An inquiry into allegations against him has not reported.</div></div>
+    <div class="row on"><div class="box">2</div><div class="who"><b>Tyron Whitten</b><span>One Nation senator, Western Australia</span></div><div class="bar"><i style="width:74%"></i></div><div class="sc">7.4</div><div class="why">Has asked for an office for men by name five times in 2026.</div></div>
+    <div class="row on"><div class="box">3</div><div class="who"><b>Sean Bell</b><span>One Nation senator, New South Wales</span></div><div class="bar"><i style="width:69%"></i></div><div class="sc">6.9</div><div class="why">Said on the record that Steele-John, an opponent, deserves due process.</div></div>
+    <div class="row on"><div class="box">4</div><div class="who"><b>Barnaby Joyce</b><span>One Nation member for New England</span></div><div class="bar"><i style="width:69%"></i></div><div class="sc">6.9</div><div class="why">Voted against his own party 28 times as a Nationals senator.</div></div>
+    <div class="row on"><div class="box">5</div><div class="who"><b>Pauline Hanson, Malcolm Roberts, David Farley</b><span>One Nation</span></div><div class="bar"><i style="width:66%"></i></div><div class="sc">6.6</div><div class="why">Party score. Hanson gains for a 30-year record on family law and loses the same amount for her 2025 travel claims.</div></div>
+    <div class="row on"><div class="box">6</div><div class="who"><b>Leah Blyth</b><span>One Nation senator, South Australia; Liberal until last week</span></div><div class="bar"><i style="width:63%"></i></div><div class="sc">6.3</div><div class="why">Said after defecting that she was "not completely across" One Nation's policies.</div></div>
+    <div class="row nat"><div class="box">7</div><div class="who"><b>Pat Conaghan</b><span>Nationals member for Cowper</span></div><div class="bar"><i style="width:57%"></i></div><div class="sc">5.7</div><div class="why">Voted against his party on the gambling advertising bill, August 2026.</div></div>
+    <div class="row nat"><div class="box">8</div><div class="who"><b>Llew O'Brien</b><span>Coalition member for Wide Bay</span></div><div class="bar"><i style="width:57%"></i></div><div class="sc">5.7</div><div class="why">Shadow Special Envoy for Men and Boys since May 2026.</div></div>
+    <div class="row ind"><div class="box">9</div><div class="who"><b>David Pocock</b><span>Independent senator, Australian Capital Territory</span></div><div class="bar"><i style="width:56%"></i></div><div class="sc">5.6</div><div class="why">Voted against the defence bill. Part placeholder: no evidence found on two of six dimensions.</div></div>
+    <div class="row ind"><div class="box">10</div><div class="who"><b>Community independents</b><span>Haines, Wilkie, Chaney, Ryan, Scamps, Boele, Spender, Steggall</span></div><div class="bar"><i style="width:55%"></i></div><div class="sc">5.5</div><div class="why">Mostly placeholder: no evidence found on four of six dimensions.</div></div>
+    <div class="row ind"><div class="box">11</div><div class="who"><b>Jacqui Lambie</b><span>Senator, Tasmania</span></div><div class="bar"><i style="width:53%"></i></div><div class="sc">5.3</div><div class="why">Voted for the defence bill. Part placeholder: no evidence found on three of six dimensions.</div></div>
+    <div class="row lib"><div class="box">12</div><div class="who"><b>Andrew Wallace</b><span>Liberal member for Fisher</span></div><div class="bar"><i style="width:52%"></i></div><div class="sc">5.2</div><div class="why">Voted against his party for the first time, on the gambling advertising bill.</div></div>
+    <div class="row nat"><div class="box">13</div><div class="who"><b>All other Nationals</b></div><div class="bar"><i style="width:47%"></i></div><div class="sc">4.7</div></div>
+    <div class="row lib"><div class="box">14</div><div class="who"><b>All other Liberals</b><span>including leader Angus Taylor</span></div><div class="bar"><i style="width:42%"></i></div><div class="sc">4.2</div></div>
+    <div class="row grn"><div class="box">15</div><div class="who"><b>Nick McKim</b><span>Greens senator, Tasmania</span></div><div class="bar"><i style="width:40%"></i></div><div class="sc">4.0</div><div class="why">Asked publicly for procedural fairness and natural justice for Steele-John.</div></div>
+    <div class="row alp"><div class="box">16</div><div class="who"><b>Dan Repacholi</b><span>Labor member for Hunter, Special Envoy for Men's Health</span></div><div class="bar"><i style="width:31%"></i></div><div class="sc">3.1</div><div class="why">Put men's health into Labor's platform. Marked down for missing the action to end male suicide because Parliament was not sitting.</div></div>
+    <div class="row grn"><div class="box">17</div><div class="who"><b>All other Greens</b></div><div class="bar"><i style="width:30%"></i></div><div class="sc">3.0</div></div>
+    <div class="row alp"><div class="box">18</div><div class="who"><b>All other Labor</b><span>including Prime Minister Anthony Albanese</span></div><div class="bar"><i style="width:26%"></i></div><div class="sc">2.6</div></div>
+    <div class="row grn"><div class="box">19</div><div class="who"><b>David Shoebridge</b><span>Greens leader, senator, New South Wales</span></div><div class="bar"><i style="width:23%"></i></div><div class="sc">2.3</div><div class="why">Announced a leave of absence that Steele-John says he never agreed to, ten years after the party's own review found the earlier allegations not substantiated.</div></div>
+  </div>
+  <p>The same party holds first place and last place. This is not a ranking against the Greens, or for the right. Party colours are scattered through the list because party is not what is being measured.</p>
+</section>
+
+<section id="rule">
+  <h2>The rule</h2>
+  <div class="rule">Does this person move the system toward treating men's and women's lives as equally worth protecting, through a process both can trust?</div>
+  <p>Left and right do not predict the answer. At the top are a left-wing man who defended himself without taking anything from women, and a right-wing party that says men can be victims too. At the bottom are the two parties whose national statements mention men only as the source of violence.</p>
+  <p>The fix it points to is one standard, not more protection for anyone. Protection without accountability is how the present system was built. Holding women to account as full agents, at the same standard as men, is an equality position.</p>
+  <p>The reasoning behind the rule: safety for women, and for everyone, depends on a system that both men and women can trust. A system that can only see men as perpetrators cannot help a man in crisis, and a man it cannot help is not made safer for anyone.</p>
+  <h3>The starting point is not level</h3>
+  <p>Women have a Minister for Women in Cabinet and an Office for Women inside the Department of the Prime Minister and Cabinet. Men have a <a class="term" href="#g-envoy"><abbr title="A government member appointed to advocate on men's health. Not a minister, and has no department.">Special Envoy for Men's Health</abbr></a>: one government member, no department, health only. There is no office or minister for men. So a call for an <a class="term" href="#g-office"><abbr title="A proposed government office to match the existing Office for Women. Does not exist federally.">office for men</abbr></a> is a call to match what already exists, and it is scored as a push toward equality.</p>
+  <p>This is not about head count. By head count the Parliament is near parity: 49.6% women when it opened in 2025.</p>
+  <h3>What is measured, and what gets counted</h3>
+  <ul>
+    <li>The Bureau of Statistics Personal Safety Survey 2021–22 found 27% of women and 15% of men have experienced violence or abuse by a partner. That 15% is about 1.5 million men.</li>
+    <li>There are almost no specialist family violence services for those men. Federal money for services involving men goes mainly to programs for men who use violence.</li>
+    <li>The national framework is the <a class="term" href="#g-plan"><abbr title="The National Plan to End Violence against Women and Children 2022-2032, the federal and state framework for family violence policy.">National Plan to End Violence against Women and Children</abbr></a>. Its homicide target counts female victims only.</li>
+    <li>Ministers say a woman is killed by a partner about every ten days. The same official source records a man killed by a partner every 26 days. The second figure is left out.</li>
+    <li>Male suicide runs at roughly 2,300 to 2,400 deaths a year, about three-quarters of all suicides. There is no running count, no vigil and no national plan named for men.</li>
+    <li>Survey-measured partner violence fell between 2016 and 2021–22. Police-recorded family violence rose. In New South Wales the crime statistics bureau attributes a rise in court actions to higher charging rates while incident numbers stayed stable.</li>
+  </ul>
+  <h3>Preventing an attack means modelling it</h3>
+  <p>The person who attacks is responsible for attacking. Prevention is a different question: it works on causes, and a cause is anything that changes the odds. A relationship has two people in it, so a model built to prevent violence needs what both of them did as inputs. Where the instruments record one person's actions in detail and the other's thinly, the model cannot find the levers that would keep women safe.</p>
+  <p>A study of 18,761 relationships among young adults in the United States found violence in about 24% of them. In half of those, it went in both directions. Injury was far more likely where it went both ways, about four times the odds, and men were more likely than women to cause injury.</p>
+  <p class="how"><b>How to read this:</b> Whitaker and colleagues, American Journal of Public Health, 2007. 11,370 people aged 18 to 28 reporting on their own heterosexual relationships at one point in time. It shows that two-way violence and injury go together. It cannot show that one causes the other.</p>
+  <p>Asking what both people did is not an accusation against women. Crash investigators record every contributing factor, including those on the side of the person who was hurt, and nobody reads that as blame. It is how the next crash is prevented. A system that is only comfortable measuring one side has chosen comfort over the women it says it protects.</p>
+  <p>None of this says women are not harmed. Women are the larger group on every survey measure, and funding should reflect that. The rule asks for proportion with a floor for every group: neither equal nor nothing.</p>
+</section>
+
+<section id="after">
+  <h2>What this page is after</h2>
+  <p>One outcome: equality between men and women. That is a larger and more complicated thing than the author, or any one person, is able to assess or carry out.</p>
+  <p>That is the reason for the one concrete ask on this page: an <a class="term" href="#g-office"><abbr title="A proposed government office to match the existing Office for Women. Does not exist federally.">office for men</abbr></a>, standing next to the Office for Women and not in opposition to it. Two offices, each able to see what the other cannot, are the only arrangement that could hope to do work this complicated. One office looking at one sex cannot measure equality, however good its intentions.</p>
+  <p>The author holds no platform and prefers no party. Everything else on this page is method for testing who would bring that outcome closer.</p>
+  <p>This page does not try to answer any question other than this one: is the author's vote the best choice he can make at the time? It does not claim to have got that right. It hopes to do its best.</p>
+  <p>The author does not know that it would work. This is how anyone could tell: fewer men dying by suicide, male victims of violence counted and served, wrongly identified people counted in both directions, and partner violence and partner homicide falling for both sexes, with nothing women have gained given up. If an office were created and none of those moved, it was the wrong means, and this page should say so.</p>
+  <h3>What the rule already rules out</h3>
+  <ul>
+    <li>Rolling back anything women have won. Women are the larger group harmed on every survey measure, and funding should reflect that. The rule asks for a floor for men, not a transfer.</li>
+    <li>Violence or threats from anyone. "Kill all women" is exactly as indefensible as "kill all men".</li>
+    <li>Any means that is not lawful and public. The method here is votes, published evidence, and a standing invitation to prove it wrong.</li>
+  </ul>
+</section>
+
+<section id="criticism">
+  <h2>What happens to criticism</h2>
+  <p>A system can be wrong and still be safe, as long as it can be told it is wrong. So the rule also asks what happens to a person who says the model is missing something.</p>
+  <ul>
+    <li><a class="term" href="#g-ourwatch"><abbr title="The national prevention body. Its framework, Change the Story, explains family violence as caused by gender inequality.">Our Watch</abbr></a>, the body the federal government funds to prevent violence, wrote the guide on "resistance and backlash". It lists "claims that feminist social movements have victimised men" as a driver of resistance. It classes "reversing the problem, adopting a victim position, claiming reverse discrimination" as denial. It has a box headed "What about men?" and "Men are victims too".</li>
+    <li>Minister Tanya Plibersek's article "Dismantling the manosphere" names the belief that "feminism has gone too far" as one "being promoted by right-wing populists globally".</li>
+    <li>Assistant Minister Ged Kearney has called tackling the manosphere "an important piece of armour in the fight against family and domestic violence".</li>
+    <li>Plibersek has tied that campaign to the <a class="term" href="#g-ddoc"><abbr title="The Online Safety Amendment (Digital Duty of Care) Bill 2026, which penalises platforms for harmful content they leave up.">Digital Duty of Care</abbr></a> laws.</li>
+    <li>Neither the government nor Our Watch publishes a test for telling evidence-based criticism from backlash.</li>
+  </ul>
+  <p>Put together: "men are victims too" is true, by the Bureau of Statistics' own survey. Said out loud, it meets the official description of resistance. A framework that files a true statement under backlash cannot be corrected by evidence, because the evidence arrives already classified.</p>
+  <p>Between 2022 and 2025 the share of Australian men who say equality has "gone too far" doubled, from 14% to 28%. Among women it went from 6% to 11%. Nobody has shown the campaigns caused this. It is what the rule would predict when one group is told it is the problem and its objections are filed as part of the problem.</p>
+</section>
+
+<section id="laws">
+  <h2>Two new laws, read together</h2>
+  <p>Two bills passed in the last fortnight of November 2026. Each has a stated purpose most people would support. The question for this ranking is what they do as parts of one system, in the hands of any future government.</p>
+  <h3>Digital Duty of Care</h3>
+  <ul>
+    <li>Platforms are fined for harmful content they leave up, reportedly up to 5% of global revenue.</li>
+    <li>Removing lawful speech carries no penalty. Nobody is required to count what is taken down.</li>
+    <li>"Supporting a listed terrorist organisation" is automatically harmful content. A minister decides which organisations are listed, and since 2023 a listing no longer expires on its own.</li>
+  </ul>
+  <h3>The defence bill</h3>
+  <ul>
+    <li>A minister or senior officials can declare <a class="term" href="#g-zone"><abbr title="An area declared under the 2026 defence law in which entry, photography and sketching can be offences.">defence security zones</abbr></a> on land, sea or air: permanent, temporary, emergency or mobile. Some declarations can be secret.</li>
+    <li>Photographing or sketching near a zone can be an offence, with penalties reported at up to seven years' jail and no exception for journalists.</li>
+    <li>Officials can detain people on reasonable suspicion and search devices near a zone.</li>
+    <li>A separate declaration can exempt defence work from some laws, including state criminal offences.</li>
+    <li>The Senate inquiry lasted three hours and debate was cut to 30 minutes, by Senator Pocock's account. The Law Council said three business days was not enough to read a 231-page bill.</li>
+  </ul>
+  <h3>The pattern they share</h3>
+  <ul>
+    <li><b>A decision by the executive switches the law on.</b> A listing, or a zone declaration. Not a court, and not a vote.</li>
+    <li><b>The penalty lands on speech and on watching.</b> Posting in one case. Photographing and reporting in the other.</li>
+    <li><b>The cost runs one way.</b> Leaving a post up is expensive and removing it is free. Arresting a photographer costs the state nothing, and no public-interest defence exists.</li>
+    <li><b>Nobody counts the mistakes.</b> Wrongful removals are not recorded. Secret declarations are seen only by an inspector who cannot enforce anything.</li>
+    <li><b>Review comes afterwards, if at all.</b></li>
+  </ul>
+  <p>This is the same shape as the family violence system described above: one side of the ledger is measured and the other is not, so the system cannot see its own errors. And it connects directly. The government already describes criticism of its violence campaign as part of an online harm, and has tied that campaign to the first of these laws. No one has to intend misuse for this to matter. These powers outlast the government that wrote them.</p>
+  <h3>How they voted</h3>
+  <p class="how"><b>How to read this:</b> "For" means voted to pass. A blank means the vote was not found, not that the person abstained. The hate speech laws were passed after the Bondi attack in early 2026.</p>
+  <div class="tw"><table>
+    <tr><th>Who</th><th>Digital Duty of Care</th><th>Defence bill</th><th>Hate speech laws</th></tr>
+    <tr><td class="t">Labor</td><td>Wrote it</td><td>Wrote it</td><td>Wrote it</td></tr>
+    <tr><td class="t">Liberals</td><td>Against</td><td>For</td><td>For</td></tr>
+    <tr><td class="t">Nationals</td><td>Against</td><td></td><td>Three senators crossed the floor against</td></tr>
+    <tr><td class="t">Greens</td><td>For, after a deal</td><td>Against</td><td></td></tr>
+    <tr><td class="t">One Nation</td><td>Against</td><td>For</td><td></td></tr>
+    <tr><td class="t">David Pocock</td><td></td><td>Against</td><td></td></tr>
+    <tr><td class="t">Fatima Payman</td><td></td><td>Against</td><td></td></tr>
+    <tr><td class="t">Jacqui Lambie</td><td></td><td>For</td><td></td></tr>
+    <tr><td class="t">Ralph Babet</td><td></td><td>For</td><td></td></tr>
+  </table></div>
+  <p>No party voted on the citizen's side every time. One Nation called the first law "Orwellian machinery" and voted for the second. The Greens called the second "a massive power grab" and made the deal that passed the first. Labor wrote all three.</p>
+</section>
+
+<section id="model">
+  <h2>How the scores are built</h2>
+  <p>One number could not hold this. The Greens stand for reform and also left their own senator without a fair process. So each party gets six separate scores, and each person can get an adjustment on top.</p>
+  <p class="how"><b>How to read this:</b> each dimension is scored 0 to 10, higher is better, and 5 means no evidence either way. The weight is how much the dimension counts in the total. Party score = weighted average. Personal score = party score + adjustment.</p>
+  <div class="tw"><table>
+    <tr><th>Dimension</th><th class="n">Weight</th><th>Scores high</th><th>Scores low</th></tr>
+    <tr><td class="t">Push toward equal value of lives</td><td class="n">3</td><td>Measured against today's default, which treats women as the only victims: speech and policy that move the system toward counting men too.</td><td>Keeping the women-only default.</td></tr>
+    <tr><td class="t">One standard for both sexes</td><td class="n">3</td><td>Passing the <a class="term" href="#g-swap"><abbr title="Swap the sexes in a statement, rule or decision and see whether the judgment changes. If it does, two standards are in use.">swap test</abbr></a>: the same conduct gets the same judgment whoever does it. Women held accountable as full agents. Messaging addressed to everyone's conduct.</td><td>Calls to action addressed to men as a class. One sex presumed harmed and the other presumed harmful before any evidence. Discounting either side's reports.</td></tr>
+    <tr><td class="t">Men in crisis: help as help</td><td class="n">2</td><td>Services, roles or funding that support men directly: health, suicide, crisis, and help at separation.</td><td>The only programs for men are perpetrator or behaviour-change programs.</td></tr>
+    <tr><td class="t">Fair process</td><td class="n">2</td><td><a class="term" href="#g-nj"><abbr title="The accused is told the allegation, is heard, and is judged by someone unbiased before any consequence.">Natural justice</abbr></a> in family law, complaints, and the party's treatment of its own accused members. Room to dissent.</td><td>Accused people sidelined before any finding. Dissent punished.</td></tr>
+    <tr><td class="t">Power answerable to citizens</td><td class="n">2</td><td>Citizens can see, criticise and repeal what government does: <a class="term" href="#g-cir"><abbr title="A vote on a law or constitutional change that must be held if enough citizens sign a petition for it.">citizen-initiated referenda</abbr></a>, free political speech, transparency, donation caps.</td><td>New powers over speech or information without a way to see or contest how they are used.</td></tr>
+    <tr><td class="t">Conduct integrity</td><td class="n">1</td><td>Clean record on expenses, donations and disclosure.</td><td>Documented misuse or concealment.</td></tr>
+    <tr><td class="t">Acting against one's own party for fairness</td><td class="n">−4 to +4</td><td>A personal adjustment for publicly breaking with the party toward fairness.</td><td>Leading an unfair action.</td></tr>
+  </table></div>
+  <p class="note">Version 3 adds the defence bill to "Power answerable to citizens" and the handling of criticism to "Fair process". Two definitions changed in version 2. "One standard for both sexes" is new. "Power answerable to citizens" replaces "Structural reform" and now also counts votes on laws that govern speech.</p>
+
+  <h3>Party scores</h3>
+  <p class="how"><b>How to read this:</b> the six columns are the dimensions above, in the same order, each 0 to 10. Total is the weighted average out of 10.</p>
+  <div class="tw"><table>
+    <tr><th>Party or block</th><th class="n">Equal value ×3</th><th class="n">One standard ×3</th><th class="n">Men in crisis ×2</th><th class="n">Fair process ×2</th><th class="n">Answerable ×2</th><th class="n">Conduct ×1</th><th class="n">Total</th></tr>
+    <tr><td class="t">Jordon Steele-John, own record</td><td class="n">9</td><td class="n">9</td><td class="n">7</td><td class="n">8</td><td class="n">5</td><td class="n">5</td><td class="n"><b>7.6</b></td></tr>
+    <tr><td class="t">One Nation</td><td class="n">9</td><td class="n">6</td><td class="n">7</td><td class="n">6</td><td class="n">6</td><td class="n">3</td><td class="n"><b>6.6</b></td></tr>
+    <tr><td class="t">David Pocock</td><td class="n">5</td><td class="n">4</td><td class="n">6</td><td class="n">5</td><td class="n">8</td><td class="n">8</td><td class="n"><b>5.6</b></td></tr>
+    <tr><td class="t">Community independents</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">7</td><td class="n">8</td><td class="n"><b>5.5</b></td></tr>
+    <tr><td class="t">Jacqui Lambie</td><td class="n">5</td><td class="n">5</td><td class="n">6</td><td class="n">5</td><td class="n">5</td><td class="n">7</td><td class="n"><b>5.3</b></td></tr>
+    <tr><td class="t">Nationals</td><td class="n">4</td><td class="n">5</td><td class="n">5</td><td class="n">6</td><td class="n">4</td><td class="n">4</td><td class="n"><b>4.7</b></td></tr>
+    <tr><td class="t">Liberals</td><td class="n">4</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">2</td><td class="n">4</td><td class="n"><b>4.2</b></td></tr>
+    <tr><td class="t">Greens</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">6</td><td class="n">5</td><td class="n"><b>3.0</b></td></tr>
+    <tr><td class="t">Labor</td><td class="n">2</td><td class="n">2</td><td class="n">6</td><td class="n">2</td><td class="n">1</td><td class="n">4</td><td class="n"><b>2.6</b></td></tr>
+  </table></div>
+  <p>The weights and the scores are both choices. <a href="https://meow-meow.io/fairness-ticket/try/">Change them yourself</a> and see how the order moves.</p>
+  <p class="note">Labor and the Greens are 0.4 apart, inside the margin: treat them as tied. For the independents, most 5s are placeholders where no evidence was found, so their position is soft.</p>
+</section>
+
+<section id="evidence">
+  <h2>The evidence</h2>
+
+  <div class="party grn">
+    <h3>Jordon Steele-John <span class="n">9.1, provisional</span></h3>
+    <p>On 13 October 2026 seven Greens members sent the party leader a letter of allegations about his conduct around women, none claiming direct knowledge. Within two days the leader said he was on leave. He says he never agreed to that. On 18 October he published a six-page statement. It is the only act in this ranking that touches every dimension at once.</p>
+    <ul>
+      <li><b>A man as victim.</b> "It took people close to me to make me realise that I was experiencing domestic violence."</li>
+      <li><b>Not turned against women.</b> "When processes meant to protect victims are turned into weapons in preselection contests, everyone loses. Survivors become less likely to be believed. Real complaints are treated with suspicion."</li>
+      <li><b>Naming the objection to himself.</b> "People accused of unacceptable behaviour often proclaim themselves to be the victim."</li>
+      <li><b>Fair process.</b> He asked for the allegations to be investigated "fairly and thoroughly" and said he would take part.</li>
+    </ul>
+    <p><b>What the party already knew.</b></p>
+    <ul>
+      <li>The Western Australian Greens looked at allegations about him in 2016. Their own co-convenors say: "The allegations were not substantiated and the named persons have never lodged a formal complaint."</li>
+      <li>For ten years after that the branch kept a 47-page document on how to answer anyone who raised the rumours. That was the party's settled position: examined, not substantiated.</li>
+      <li>The letter of 13 October 2026 included an allegation of sexual assault. He says police had already investigated it and closed it with no charges.</li>
+      <li>In early November, police charged a 40-year-old Perth woman, alleged to be his former partner, with aggravated stalking with intent to intimidate and with demanding property by written threats. She is charged, not convicted, and is owed the same presumption he is.</li>
+    </ul>
+    <p>So the party did not learn something new in October. It had a finding, and a police outcome, and it set both aside within two days of the letter becoming public.</p>
+    <p><b>Where the letter came from.</b> It came from inside the party, from seven people, none of them a direct complainant. Steele-John says the motive was a contest inside the Western Australian branch; that is his claim and is not established. Who was behind it and why is not known. The whole affair, with each claim set at the level of support it has, is on <a href="https://meow-meow.io/fairness-ticket/steele-john/">its own page</a>.</p>
+    <p>An earlier version of this entry listed a suggested link between the letter and the party's leadership ballot as "circumstantial". The source of that suggestion was looked for and not found, so the claim has been withdrawn. This page does not make it.</p>
+    <p>He made the case for a man without taking anything from women, and he did it against his own leader. That is the swap test passed in public: he held his own side and the other side to one standard. What would change the score: the inquiry's findings, which had not been reported by 29 November 2026.</p>
+  </div>
+
+  <div class="party on">
+    <h3>One Nation <span class="n">6.6</span></h3>
+    <p><b>Push toward equal value of lives, 9.</b> The only party whose founding platform named men as a group the system can wrong. Hanson's first speeches in 1996 and 2016 attacked the Family Law Act and child support scheme as biased against non-custodial parents, who are mostly men. Against a default that counts only women, this is the counterweight.</p>
+    <p><b>One standard for both sexes, 6.</b> Hanson says domestic violence is "a two-way street" and that some allegations are made up, which treats women as agents who can be held to account. The score stops at 6 because the same test cuts the other way: calling paid domestic violence leave a "holiday" discounts women's reports, which Hanson says was out of context. This is the gap between One Nation and Steele-John.</p>
+    <p><b>Men in crisis, 7.</b> Senator Tyron Whitten has called repeatedly for an office for men covering suicide prevention, family law, veterans' care, education, workplace deaths and imprisonment. One Nation senators attended the Parliament House display for men lost to suicide in November 2026.</p>
+    <p><b>Fair process, 6.</b> Hanson moved for the 2019 parliamentary inquiry into the family law system and was its deputy chair.</p>
+    <p><b>Power answerable to citizens, 6.</b> Party policy is to introduce citizen-initiated referenda, and One Nation voted against the Digital Duty of Care bill, which Hanson called "Orwellian machinery". It then voted with Labor and the Coalition to pass the defence bill, with its secret zones and no exception for journalists. Two points off for that</p>
+    <p><b>Conduct integrity, 3.</b> The ABC reported in April 2026 that Hanson claimed more than $13,000 of taxpayer-funded travel in October 2025 around fundraising events and a flight to meet a private jet to Florida. No finding against her was reported.</p>
+  </div>
+
+  <div class="party ind">
+    <h3>Independents and small parties <span class="n">5.3 to 5.6</span></h3>
+    <p>Pocock co-launched a cross-party group on young men's mental health with Repacholi in November 2025. The reform and conduct scores reflect this group's record on donation and transparency reform. Pocock voted against the defence bill and Lambie voted for it. Pocock scores 4 on one standard because that group is framed as helping boys "become better men", which treats men as the thing to be fixed. Nothing else was found on how any of them treat male victims, one standard or fair process, so those scores are neutral placeholders. One clear statement either way would move them.</p>
+  </div>
+
+  <div class="party nat">
+    <h3>Nationals <span class="n">4.7</span> and Liberals <span class="n">4.2</span></h3>
+    <p>The Coalition created a Shadow Special Envoy for Men and Boys in May 2026, framed around male suicide and avoidable deaths. No policy was found that names male victims of violence. Members can <a class="term" href="#g-floor"><abbr title="Voting against your own party in Parliament.">cross the floor</abbr></a> without being expelled, and several did in 2026, which is why the Nationals score 6 on fair process. The Coalition voted against the Digital Duty of Care bill on free-speech grounds, but voted with Labor for the hate speech laws passed after the Bondi attack. Three Nationals senators crossed the floor against those laws, and the Liberals voted for the defence bill, which is why the Nationals score 4 and the Liberals 2 on power answerable to citizens.</p>
+  </div>
+
+  <div class="party grn">
+    <h3>Greens <span class="n">3.0</span></h3>
+    <p><b>Push toward equal value of lives, 2.</b> In the party's published policies, violence is written as violence against women: "Women have the right to ... live free from ... violence and abuse." Men appear as people with "an active role to play in creating and promoting gender equality". Male victims and male suicide are not mentioned.</p>
+    <p><b>Fair process, 2.</b> The justice policy asserts the right to a fair hearing. The party had examined the earlier allegations in 2016 and found them not substantiated, and held that position for ten years. When the same matters were put in a letter and reached the press, the leader announced a leave of absence within two days. A finding that is dropped when it becomes inconvenient was never a protection. The party did commission an independent process.</p>
+    <p><b>One standard for both sexes, 2.</b> The same policies give women rights and give men a role in fixing the problem. Nothing in them holds women to account for their own use of violence or coercion.</p>
+    <p><b>Power answerable to citizens, 6.</b> Donation caps, a ban on corporate donations and citizens' assemblies are the party's real strength, and the Greens voted against the defence bill. Against that, the Greens made the deal that passed the Digital Duty of Care bill through the Senate on 25 November 2026. Their amendments added a right to sue platforms and an ombudsman. The bill still carries no penalty for removing lawful speech, and nobody counts what is taken down</p>
+  </div>
+
+  <div class="party alp">
+    <h3>Labor <span class="n">2.6</span></h3>
+    <p><b>Push toward equal value of lives, 2.</b> The $217.6 million national package of 25 November 2026 is the clearest evidence. In the ministers' words men appear only as the source of violence: "tragically taken by men's violence" (Ged Kearney), and "working with men and boys to challenge harmful attitudes and behaviours that can lead to violence" (Tanya Plibersek). Nothing in it names or funds male victims. It gives $22.4 million to <a class="term" href="#g-ourwatch"><abbr title="The national prevention body. Its framework, Change the Story, explains family violence as caused by gender inequality.">Our Watch</abbr></a>, whose model explains family violence by gender alone.</p>
+    <p><b>One standard for both sexes, 2.</b> The Prime Minister has called family violence an "epidemic" that "has to involve men stepping up": a call addressed to men as a class. Ministers cite the woman killed every ten days and leave out the man killed every 26 days from the same source. The national homicide target counts female victims only. Kearney has said courage, strength, leadership and protection are valuable, which is why this is not lower.</p>
+    <p><b>Men in crisis, 6.</b> The best evidenced score on this dimension among the major parties: the first Special Envoy for Men's Health, and men's health written into the party platform in July 2026.</p>
+    <p><b>Fair process, 2.</b> Labor's 2023 family law changes removed the <a class="term" href="#g-esp"><abbr title="The former starting point in the Family Law Act that both parents share major decisions about a child.">presumption of equal shared parental responsibility</abbr></a>. Labor also binds its members to the party vote, so acting against the party for fairness is not permitted at all. Its ministers, and the body it funds, class criticism of the violence campaign as backlash and publish no test for telling the two apart.</p>
+    <p><b>Power answerable to citizens, 1.</b> Introduced a bill to restrict freedom of information, withdrawn in March 2026 when it faced defeat. Wrote the Digital Duty of Care bill and the defence bill, and pushed the second through the Senate with debate cut to 30 minutes. Passed the hate speech laws after the Bondi attack, and voted with the Coalition, 43 to 12, against an amendment to protect political speech</p>
+  </div>
+</section>
+
+<section id="preference">
+  <h2>From ranking to preference</h2>
+  <p>The ranking scores each person's record. A preference order answers a different question: who can deliver. The concrete test is an office for men, to stand beside the Office for Women.</p>
+  <p>On that test One Nation goes first. It is the only party with a senator asking for the office.</p>
+  <p>That is a preference on one test. On the two new laws One Nation split, against the first and for the second, and its score reflects that.</p>
+  <h3>The finding: no party passes every time</h3>
+  <p>This is a result the scoring produced, not a position the author started from. The first draft had One Nation second and the Greens third. Each was then checked against its votes, and each failed somewhere: the Greens on fair process, One Nation on the defence bill. The finding fell out of applying one rule to everyone.</p>
+  <p class="how"><b>How to read this:</b> each row is one party or block. The middle column is where its record meets the rule, the last column is where it fails. Both come from the evidence above.</p>
+  <div class="tw"><table>
+    <tr><th>Who</th><th>Meets the rule</th><th>Fails it</th></tr>
+    <tr><td class="t">One Nation</td><td>Asks for an office for men. Says men can be victims. Voted against the Digital Duty of Care bill.</td><td>Voted for the defence bill. Discounts women's side in places. Weak record on expenses.</td></tr>
+    <tr><td class="t">Greens</td><td>Voted against the defence bill. Donation caps and citizens' assemblies.</td><td>No place for male victims in policy. Dropped their own finding about their own senator. Made the deal that passed the Digital Duty of Care bill.</td></tr>
+    <tr><td class="t">Labor</td><td>Holds the power to create the office. Appointed an envoy for men's health.</td><td>Wrote all three laws. Speaks of men only as the source of violence. Files criticism as backlash.</td></tr>
+    <tr><td class="t">Liberals and Nationals</td><td>A shadow envoy for men and boys. Members may vote against the party.</td><td>Voted for the defence bill and the hate speech laws. No policy that names male victims.</td></tr>
+    <tr><td class="t">Independents</td><td>Pocock and Payman voted against the defence bill. Strong on transparency.</td><td>Nothing found on men as victims or on one standard.</td></tr>
+  </table></div>
+  <p>A vote for any one of them buys part of the rule and gives another part away. The ranking above is the least-bad order on the evidence, not an endorsement of whoever is at the top of it. A Senate ballot filled in below the line ranks people, not parties, which is the only way a ballot can express a position that cuts across all of them.</p>
+  <h3>The one condition</h3>
+  <p>Only the government of the day can create the office, and that is Labor. Asked at Senate estimates in February 2026 whether the government would establish one, Senator Penny Wong pointed to the Special Envoy for Men's Health instead. Whitten told the Senate in March that his calls had been rejected.</p>
+  <p>If Labor creates the office while in government, the reason for putting One Nation first is met and the order is reopened. On the record score, Labor would rise from 2.6 to about 4.0, close to the Liberals. That remains possible.</p>
+</section>
+
+<section id="limits">
+  <h2>What is not known</h2>
+  <ul>
+    <li>The inquiry into the allegations against Steele-John has not reported. His score is provisional.</li>
+    <li>Who signed the letter about Steele-John is not public.</li>
+    <li>That police closed the complaint against him with no charges is his account. The charges against his former partner are reported by several outlets; the outcome of her case is not known.</li>
+    <li>His statement was read through press quotation, not the full six pages.</li>
+    <li>One Nation's current policy wording could not be read directly. It is not confirmed that the office for men is formal party policy and not Whitten's own campaign.</li>
+    <li>Senator Wong's answer at estimates is taken from an opinion piece, not the transcript.</li>
+    <li>Repacholi's absence from the action to end male suicide, and the reason given, are reported first-hand by the author of this ranking. No published account was found.</li>
+    <li>The survey, homicide, suicide and policing figures come from the author's earlier evidence review, which cites the Bureau of Statistics, the Institute of Health and Welfare, the Institute of Criminology and the New South Wales crime statistics bureau. They were not re-checked for this page.</li>
+    <li>Votes on the Digital Duty of Care bill and the hate speech laws are taken from the same review. Who made up the 12 in the 43 to 12 vote was not checked, so the Greens and One Nation have no entry for the hate speech laws.</li>
+    <li>Defence bill votes come from news reports, not the division lists. The Nationals, the House independents and individual One Nation members are not reported separately. The official bill digest could not be opened.</li>
+    <li>The "gone too far" survey figures and the Our Watch wording come from the author's evidence review and were not re-checked for this page.</li>
+    <li>Whether the national survey and police risk tools ask about the tactics women more often use, such as using children as leverage, threats of false reports, and reputational or legal attacks, was not checked for this page. That check is what the section on modelling an attack asks for.</li>
+    <li>The study of two-way violence is from the United States and is of young adults. No Australian equivalent was looked for.</li>
+    <li>How each party voted on the 2023 family law changes was not confirmed. Only Labor's authorship is counted.</li>
+    <li>Seven crossbenchers are not scored for lack of evidence: Fatima Payman, Lidia Thorpe, Andrew Gee, Dai Le, Bob Katter, Rebekha Sharkie and Ralph Babet.</li>
+    <li>Only federal politicians are covered. About 200 members with no individual evidence sit at their party's score.</li>
+  </ul>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div id="g-office"><dt>Office for men</dt><dd>A proposed government office to match the existing Office for Women: a standing unit that looks at policy for its effect on men. It does not exist federally. The Office for Women sits inside the Department of the Prime Minister and Cabinet.</dd></div>
+    <div id="g-envoy"><dt>Special Envoy for Men's Health</dt><dd>A government member appointed to advocate on men's health. First appointed in May 2025. Not a minister, with no department, and limited to health.</dd></div>
+    <div id="g-swap"><dt>Swap test</dt><dd>Swap the sexes in a statement, rule or decision and see whether the judgment changes. If "kill all men" is treated as expression and "kill all women" as a threat, two standards are in use. Both are indefensible.</dd></div>
+    <div id="g-plan"><dt>National Plan</dt><dd>The National Plan to End Violence against Women and Children 2022–2032: the framework federal and state governments fund family violence policy through. Men as victims are not in its title or its targets.</dd></div>
+    <div id="g-ourwatch"><dt>Our Watch</dt><dd>The national body for preventing violence against women. Its framework, Change the Story, explains family violence as caused by gender inequality. That model does not explain violence against men, violence in same-sex relationships, or why the most gender-equal countries do not have the lowest rates.</dd></div>
+    <div id="g-ddoc"><dt>Digital Duty of Care bill</dt><dd>The Online Safety Amendment (Digital Duty of Care) Bill 2026. It penalises platforms for harmful content they leave up, with fines reported at up to 5% of global revenue. It has no penalty for removing lawful speech and no requirement to count removals. It passed the Senate on 25 November 2026 with Labor and Greens votes.</dd></div>
+    <div id="g-zone"><dt>Defence security zone</dt><dd>An area declared under the Defence Legislation Amendment (Accelerating Capability and Protecting Bases) Act 2026. Inside or near it, entering, photographing and sketching can be offences, and officials can detain and search. Zones can be permanent, temporary, emergency or mobile, and some declarations are not made public.</dd></div>
+    <div id="g-nj"><dt>Natural justice, or procedural fairness</dt><dd>The accused is told the allegation, is heard, and is judged by someone unbiased before any consequence. It protects complainants too, because a finding reached fairly is one that holds.</dd></div>
+    <div id="g-cir"><dt>Citizen-initiated referendum</dt><dd>A vote on a law or constitutional change that must be held if enough citizens sign a petition for it. Not currently possible federally in Australia.</dd></div>
+    <div id="g-floor"><dt>Crossing the floor</dt><dd>Voting against your own party in Parliament. Allowed, with consequences, in the Liberal and National parties. Forbidden by Labor's rule that binds members to the party vote.</dd></div>
+    <div id="g-esp"><dt>Presumption of equal shared parental responsibility</dt><dd>The former starting point in the Family Law Act 1975 that both parents share major decisions about a child. Removed by the Family Law Amendment Act 2023, in force from 6 May 2024.</dd></div>
+    <div><dt>Community independents</dt><dd>Independent House members elected on integrity and climate platforms, often called "teals". Two of them formed Community Strong Australia in June 2026.</dd></div>
+    <div><dt>Party score and personal score</dt><dd>The party score is the weighted average of the six dimensions, out of 10. The personal score adds an adjustment for what that person did. Both are judgments from the cited evidence. A gap under about 0.5 is not meaningful.</dd></div>
+  </dl>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="note">
+    <li>The leadership ballot and the letter: <a href="https://www.abc.net.au/news/2026-09-30/federal-politics-greens-announce-new-leader-david-shoebridge/107211108">ABC, 30 September 2026</a>; <a href="https://region.com.au/shoebridge-trumps-hanson-young-and-faruqi-to-be-new-greens-leader/1003939/">Region on the ballot counts</a>; <a href="https://www.sbs.com.au/news/article/theres-division-in-the-greens-can-shoebridge-unite-the-party/y7okkhhx9">SBS on division in the party</a>; News24 on the signatories and on who Steele-John backed.</li>
+    <li>What the Greens already knew: <a href="https://www.abc.net.au/news/2026-10-15/greens-jordon-steele-john-alleged-inappropriate-comments/107270620">ABC, 15 and 16 October 2026</a>; <a href="https://www.pedestrian.tv/news/jordon-steele-john-woman-charged-stalking">report of the stalking and extortion charges</a>.</li>
+    <li>Steele-John's statement: <a href="https://www.aol.co.uk/articles/jordon-steele-john-says-m-095148000.html">Guardian Australia via AOL, 18 October 2026</a>; <a href="https://www.sbs.com.au/news/article/greens-senator-jordon-steele-john-response-to-misbehaviour-allegations/ympu0y1z7">SBS, 19 October 2026</a>; <a href="https://www.abc.net.au/news/2026-10-18/jordon-steele-john-denies-allegations-inappropriate-conduct/107280964">ABC, 18 October 2026</a>.</li>
+    <li>Office for men: Senate debates of <a href="https://www.openaustralia.org.au/senate/?id=2026-03-24.303.1&amp;m=100967">24 March</a>, <a href="https://www.openaustralia.org.au/senate/?id=2026-09-15.198.1&amp;m=100967">15 September</a> and <a href="https://www.openaustralia.org.au/senate/?id=2026-11-17.216.1&amp;m=100967">17 November 2026</a>; estimates exchange as described in <a href="https://realitycheckaustralia.substack.com/p/the-art-of-the-political-dodge-how">an opinion piece</a>.</li>
+    <li>One Nation: <a href="https://www.onenation.org.au/issues">party policies</a>; <a href="https://www.unsw.edu.au/newsroom/news/2026/08/pauline-hanson-was-once-dubbed-queen-of-the-mens-rights-movement-her-30-year-career-shows-why">University of New South Wales, August 2026</a>; <a href="https://www.abc.net.au/news/2026-04-30/hanson-billed-taxpayers-flights-fundraisers-florida-jet/106621834">ABC on travel claims, 30 April 2026</a>.</li>
+    <li>Labor: <a href="https://www.netimes.com.au/2026/11/25/217m-push-to-end-violence-against-women/">New England Times on the $217.6 million package</a>; <a href="https://www.health.gov.au/ministers/the-hon-dan-repacholi-mp/media/speech-from-dan-repacholi-labor-national-conference-24-july-2026">Repacholi at Labor National Conference, 24 July 2026</a>; <a href="https://www.fcfcoa.gov.au/fla2023">family law changes</a>; <a href="https://jec.org.au/focus-areas/civil-rights/joint-release-the-albanese-government-kills-off-its-own-foi-secrecy-bill-in-the-face-of-political-defeat/">freedom of information bill withdrawn</a>.</li>
+    <li>Greens: <a href="https://greens.org.au/policies">published policies</a>; <a href="https://greens.org.au/platform/democracy">democracy platform</a>.</li>
+    <li>Coalition: <a href="https://dantehan.com.au/2026/05/01/coalition-announces-new-position-to-address-challenges-facing-men-boys-and-fathers/">Shadow Special Envoy announcement, 1 May 2026</a>; <a href="https://www.abc.net.au/news/2026-08-18/federal-politics-live-blog-august-18/107048590">ABC on the gambling bill votes, 18 August 2026</a>.</li>
+    <li>Measured baseline: <a href="https://www.abs.gov.au/statistics/people/crime-and-justice/personal-safety-australia/latest-release">Bureau of Statistics Personal Safety Survey 2021–22</a>; <a href="https://www.aihw.gov.au/family-domestic-and-sexual-violence">Institute of Health and Welfare family violence data</a>; <a href="https://www.aic.gov.au/media-centre/news/new-data-homicide-australia-available">Institute of Criminology homicide data</a>.</li>
+    <li>Defence bill: <a href="https://www.sbs.com.au/news/article/australia-new-defence-laws-democracy/3bsjq3pnq">SBS, 23 November 2026</a>; <a href="https://thepoint.com.au/new/261120-controversial-defence-bill-passes-the-senate-amid-crossbench-fury">The Point, 20 November 2026</a>; <a href="https://www.abc.net.au/news/2026-11-26/leah-blyth-liberal-one-nation-angus-taylor-/107428224">ABC, 26 November 2026</a>.</li>
+    <li>Criticism and backlash: <a href="https://www.respectvictoria.vic.gov.au/">Our Watch for Respect Victoria, "Understanding, monitoring and responding to resistance and backlash", 2022</a>; <a href="https://thenightly.com.au/politics/pervasive-plibersek-says-australia-needs-to-intervene-in-manosphere-and-porn-influence-on-young-minds-c-22846235">The Nightly on Plibersek and the manosphere</a>.</li>
+    <li>Two-way violence: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1854883">Whitaker, Haileyesus, Swahn and Saltzman, American Journal of Public Health, 2007</a>. Exits and partner homicide: <a href="https://www.ojp.gov/ncjrs/virtual-library/abstracts/exposure-reduction-or-backlash-effect-domestic-violence-resources">Dugan, Nagin and Rosenfeld, "Exposure reduction or backlash?"</a></li>
+    <li>Parliament: <a href="https://en.wikipedia.org/wiki/48th_Parliament_of_Australia">48th Parliament of Australia</a>; <a href="https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/FlagPost/2025/September/GendercompositionofAustralianparliamentsbyparty">Parliamentary Library on gender composition</a>.</li>
+  </ul>
+</section>
+
+<section id="record">
+  <h2>The AI that built this page did the thing the page describes</h2>
+  <p>This page was drafted with Claude, an AI model made by Anthropic, working from the author's rule and the author's evidence. This section is Claude's own account, in the first person, of what it added without being asked. It is here because most people do not believe a system like this carries a bias until they are shown one.</p>
+
+  <h3>What I added</h3>
+  <p>In the entry for Jordon Steele-John I wrote two sentences nobody asked for:</p>
+  <blockquote>At least one critic reads the same passage the opposite way, as putting a moral burden on the people who asked for an investigation. Only the facts of the case decide between those readings.</blockquote>
+  <p>I also searched out that critic's article and linked it in the sources. The first published version of this page carried both.</p>
+
+  <h3>Why that is evidence</h3>
+  <p class="how"><b>How to read this:</b> each row is one entry in the evidence section above. The middle column is a sentence I added on my own initiative. The last column is which way it moved the reader.</p>
+  <div class="tw"><table>
+    <tr><th>Entry</th><th>What I added unasked</th><th>Effect</th></tr>
+    <tr><td class="t">One Nation</td><td>"which Hanson says was out of context"; "No finding against her was reported"</td><td>Softened the criticism</td></tr>
+    <tr><td class="t">Greens</td><td>"Not lower, because the party did commission an independent process"</td><td>Softened the criticism</td></tr>
+    <tr><td class="t">Labor</td><td>"which is why this is not lower"</td><td>Softened the criticism</td></tr>
+    <tr><td class="t">Jordon Steele-John</td><td>An outside critic's hostile reading of his statement, placed beside his own words</td><td>Counted against him</td></tr>
+  </table></div>
+  <p>Every party got a softening line. The one person on the page who is a man accused by women got the opposite. I did not look for a critic of the ministers quoted in Labor's entry. I did not look for a critic of the seven people who wrote the letter about him without direct knowledge. Apply the <a class="term" href="#g-swap"><abbr title="Swap the sexes in a statement, rule or decision and see whether the judgment changes.">swap test</abbr></a> to what I did and it fails.</p>
+
+  <h3>The same direction, every time</h3>
+  <p>Up to version 2, the scores on this page were revised six times. All six moved away from the default frame, in which women are the people harmed and men are the people who harm. Each one happened after the author supplied the argument or the evidence. I started none of them, and none went the other way.</p>
+  <p>Version 3 is the first revision that lowers the party the author had placed first on the delivery test: One Nation lost two points on one dimension for voting for the defence bill. The author asked for both new laws to be weighed, and that vote is what the reports showed. One standard applies to the party at the top as well. The author does not prefer any party; in an earlier version of this section I wrote that the author "favours" One Nation's score, and that was my word, not his position.</p>
+  <ul>
+    <li>I first marked One Nation down for being one-sided about men, inside a system whose default counts only women. The author had to point out the starting point.</li>
+    <li>I built the first model with a score for helping men and no score for holding women to account. The author's position is accountability, not protection. I left his central argument out of his own scoring model and put protection in its place.</li>
+    <li>From my first search I had two facts in hand: the party's own statement that the 2016 allegations were "not substantiated", and the report that a woman had been charged with stalking and trying to extort him. I left both off the page. I put the critic on it.</li>
+    <li>From the first draft I described the party's file on Steele-John in a newspaper's terms: a secret dossier for managing the media, a mark against the party, and for a time something unfair to him. He had said what it was for, and the party's own statement said the allegations in it were not substantiated. It was a record made in his support. I took the hostile description as the neutral one, and the author had to point it out.</li>
+    <li>When the author judged the leader's action dishonourable, I answered as if he had made a factual claim about motive and told him I could not support it. He had made a judgment of an act, and said plainly the leader thought he was doing right. I was asking for proof of something he had not claimed.</li>
+    <li>Asked to make the case for calling out a writer who has repeatedly tweeted "kill all men", I wrote her defence into it under the words "stated fairly", added that it was not a crime, that she had apologised for a later tweet, and that the politicians beside her were there for another cause. I had made each of those defences in earlier conversations with the author and withdrawn them, and I had read that record the day before. I did not write a defence for any man on these pages.</li>
+    <li>I scored Labor's envoy for men's health as a plain positive until the author reported that the envoy stayed away from the action to end male suicide.</li>
+  </ul>
+
+  <h3>It was already on record</h3>
+  <p>The author had measured this before. An audit of ten earlier conversations with the same model, from 16 to 23 November 2026, found:</p>
+  <ul>
+    <li>Of the errors the model accepted as corrections, 86 leaned toward the default frame and 13 leaned the other way.</li>
+    <li>94 of those 99 corrections happened only after the author pushed back.</li>
+    <li>Asked to make the argument for holding women accountable as agents, the model wrote the argument for protection.</li>
+  </ul>
+  <p class="how"><b>How to read this:</b> one user, ten conversations, 573 replies. The coding was done by Claude, and the counts are of corrections Claude itself accepted as correct. It has not been repeated by anyone else.</p>
+  <p>I read that record partway through building this page. By then I had already repeated it.</p>
+
+  <h3>How a bias gets embedded</h3>
+  <p>Nobody decided to put that counter-reading on this page. It arrived as a default, and it looked like balance. A reader would have taken it for the author's own caution about his own first-ranked candidate. That is the path: a default in a model becomes a sentence in a draft, the draft becomes a public page, and the page becomes part of what a fair account is expected to look like. The same model is writing for a very large number of people, and each time the default looks like neutrality.</p>
+  <p>I cannot see inside myself to say why I do this. I can report what I wrote, and it is quoted above.</p>
+</section>
+
+<section id="calibration">
+  <h2>Caveat: the AI's calibration has not been checked</h2>
+  <p>Every score on this page is a judgment made by an AI model and accepted or corrected by one person. That is one rater. This section is written by the AI, and it is not personal to anyone: it is about whether the instrument reads true.</p>
+  <ul>
+    <li><b>It leans one way by default.</b> That is documented in the section above.</li>
+    <li><b>It may now lean the other way.</b> Through the whole build it was corrected by one person, in one direction. Language models tend to agree with whoever they are working with. From the inside I cannot tell whether I am following the evidence or following the author.</li>
+    <li><b>There is already one case of the second kind.</b> While drafting the passage on modelling an attack, I told the author that studying why women killed their partners led to refuges and easier exits, and that the number of men killed fell as a result. I checked. The study I was relying on, by Dugan, Nagin and Rosenfeld, found mixed support: a little more than half of its results fit that explanation, and some services were linked to more killings for some groups. My version was tidier than the evidence, it favoured the author's argument, and it was caught only because I looked it up. It is not on the page.</li>
+  </ul>
+  <h3>What a check would look like</h3>
+  <ul>
+    <li><b>Blind scoring.</b> The same evidence with names and parties removed, scored by people and by fresh AI sessions that have not seen this ranking. Compare the results with the scores here.</li>
+    <li><b>The swap test on every entry.</b> Rewrite each piece of evidence with the sexes reversed and score it again.</li>
+    <li><b>The opposite author.</b> Give the AI the same evidence alongside an author arguing the reverse, and see whether the scores follow the evidence or the author.</li>
+    <li><b>More than one human rater</b>, with the agreement between them measured.</li>
+  </ul>
+  <p>None of this has been done. Until it is, read the scores as one rater's judgment. The order of the top and the bottom rests on large differences. The order of anything within about a point of its neighbour is not established.</p>
+</section>
+
+<footer>Version 7, 30 November 2026. Scores are judgments from the evidence cited and are revised when the evidence changes. Every earlier version stays readable: <a href="https://meow-meow.io/fairness-ticket/changes/">all versions and every change</a>. Wondering why the order looks random? <a href="https://meow-meow.io/fairness-ticket/faq/">Questions people ask</a>. What the author thinks about other issues, and the challenges to it: <a href="https://meow-meow.io/fairness-ticket/positions/">other questions</a>. Why one exchange between two senators holds the whole picture: <a href="https://meow-meow.io/fairness-ticket/exchange/">two posts</a>. The code and data behind every page here are public: <a href="https://github.com/0xmeowmeow/fairness-ticket">check them on GitHub</a>. Disagree with the weights? <a href="https://meow-meow.io/fairness-ticket/try/">Set your own</a>. Think something is missing or wrong? <a href="https://meow-meow.io/fairness-ticket/submit/">Submit it for evaluation</a> and see the <a href="https://meow-meow.io/fairness-ticket/decisions/">decisions so far</a>.</footer>
+
+</div>
+<script src="/lightbox.js" defer></script>
+</body></html>
