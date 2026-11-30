@@ -29,9 +29,16 @@ VERSIONS = [
     ('18', 'v18/index.html', '30 November 2026', 'A claim nobody has sent a correction for is treated as unchallenged. Adds a one-page record of what was done to be fair.'),
     ('19', 'v19/index.html', '30 November 2026', 'Restores one act on the author\'s own first-hand account, marked as his and on his responsibility.'),
     ('20', 'v20/index.html', '30 November 2026', 'Adds a count of what eleven of the thirteen people posted on Facebook, and one act for each who marked International Men\'s Day.'),
-    ('21', 'index.html', '30 November 2026', 'The envoy\'s absence now rests on his own published words, not the author\'s account.'),
+    ('21', 'v21/index.html', '30 November 2026', 'The envoy\'s absence now rests on his own published words, not the author\'s account.'),
+    ('22', 'index.html', '30 November 2026', 'Sets a start date: only acts on or after 15 October 2026 are counted.'),
 ]
 NOTES = {
+ '22': [
+  ('Only acts on or after 15 October 2026 are counted. That is the day the allegations against Senator Steele-John became public.', 'The author\'s decision, to bound the page in a way people can understand. He accepted in advance that it would remove acts he had asked for.'),
+  ('No longer counted, because they happened before the start date: the media conference of 8 April 2026; the Prime Minister\'s speech of February 2024; the estimates answer of February 2026; the three acts recorded for Pauline Hanson; the shadow envoy appointment of May 2026; the envoy\'s role, the platform change and the young men\'s group.', 'The same rule applied to every act, whichever way it counted.'),
+  ('Four people leave the blocks because all their counted acts were before the start date: Anthony Albanese, Pauline Hanson, David Pocock and Penny Wong. They move to the list of members with nothing counted.', 'A consequence of the start date.'),
+  ('Whitten\'s act now quotes his speech of 17 November 2026 from the Senate\'s own record.', 'The earlier wording, "five times in 2026", covered speeches before the start date.'),
+ ],
  '21': [
   ('The act against Dan Repacholi now quotes his own reply, "no. Parliament isn\'t sitting.", and links to the post it sits under. His number is unchanged.', 'The reply was found in the comments under his own post of 18 November 2026. The author had said it was there.'),
   ('Removed: the section "The author\'s own account", and the exception in the method that allowed an act on the author\'s word.', 'No act needs it now. Every act on the page again links to a published source.'),
@@ -235,6 +242,10 @@ SAID = [
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
  ]),
+ ('Version 22', [
+  ('Author', 'Set a date: the day the allegations against the senator were made public. If that removes the media conference, so be it. The page needs a bound people can understand.'),
+  ('AI', 'The date is 15 October 2026. Applying it removes eleven acts, five that counted against people and six that counted for them, and takes four people out of the blocks. One of the acts it removes is the one the author asked me to add four versions ago.'),
+ ]),
  ('Version 21', [
   ('Author', 'Said the envoy had reported the absence in a Facebook post or comment, and to look harder.'),
   ('AI', 'It was there. My first search had failed because I gave the reader shortened post addresses, and I had reported that search as done when it had captured the wrong pages. Searched properly, his reply is under his own post from the day before the event.'),
@@ -373,7 +384,9 @@ E=html.escape
 # ---------------------------------------------------------------- the count: blocks and each person's record
 # count.json is the source: [name, role, [[+1 or -1, act, source as HTML], ...]]. Every act must carry a link.
 import json, html, re
-COUNT=json.loads((HERE/'count.json').read_text())
+START='2026-10-15'   # the day the allegations against Senator Steele-John became public; earlier acts are kept in count.json and not counted
+COUNT_ALL=json.loads((HERE/'count.json').read_text())
+COUNT=[[n,r,[a[:3] for a in acts if a[3]>=START]] for n,r,acts in COUNT_ALL]; COUNT=[c for c in COUNT if c[2]]
 _tot=lambda acts: sum(a[0] for a in acts)
 _fmt=lambda n: ('+' if n>0 else '−' if n<0 else '')+str(abs(n))
 _nums=sorted({_tot(a) for _,_,a in COUNT},reverse=True); _let={n:'ABCDEFGHIJ'[i] for i,n in enumerate(_nums)}
@@ -1042,6 +1055,7 @@ pg=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
  '<li><b>About men:</b> a post counts if it contains any of: International Men\'s Day, Movember, men\'s health, men\'s mental health, male suicide, suicide, men\'s shed, prostate, "men and boys", or fathers together with mental health or depression.</li>'
  '<li><b>About violence:</b> a post counts if it contains any of: violence against women, 16 Days of Activism, domestic violence, family violence, gender-based violence, sexual violence, elimination of violence, coercive control.</li>'
  '<li><b>A word for men:</b> among the posts about violence, the number that contain the word men, man, male, boy, boys, father or dad. The sentences are quoted so the reader can see how the word is used.</li>'
+ '<li>The dates of the posts were not captured. Some may be from before 15 October 2026, the start date used for the count.</li>'
  '<li>The matching was done by computer, the same way for everyone. It is a sample and not a full search. Reactions and comment numbers were not captured.</li></ul></section>',
  '<section id="table"><h2>The count</h2><p class="how"><b>How to read this:</b> each row is one person. "Read" is how many posts were looked at. The other columns are how many of those posts fit each rule above. A zero means none of the posts read fit the rule, not that the person has never posted on it.</p>'
  '<div class="tw"><table><tr><th>Person</th><th>Read</th><th>About men</th><th>About violence</th><th>Of those, with a word for men</th></tr>'+''.join(f'<tr><td class="t"><a href="#q{i}">{E(o["name"])}</a></td><td>{o["read"]}</td><td>{len(o["men"])}</td><td>{len(o["violence"])}</td><td>{sum(1 for x in o["violence"] if x["men"])}</td></tr>' for i,o in enumerate(_pj['people']))+'</table></div></section>']
@@ -1074,6 +1088,7 @@ fr=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
  f'<li><b>Every version is kept public.</b> {len(VERSIONS)} versions, each readable, with a record of every change, the reason for it, and what the author and the AI said at the time, including where they disagreed.</li>'
  f'<li><b>A way to correct the page has been open since 29 November 2026</b> to anyone, including the people counted. Each decision is published, and a decision not to make a change can be challenged. Decisions published so far: {len(_dec)}.</li>'
  '<li><b>The method is stated and unweighted.</b> Every act counts the same, +1 or −1, and the rule for what counts is on the page.</li>'
+ '<li><b>The count has a start date</b>, 15 October 2026, applied to every act whichever way it counts. Applying it removed acts the author had asked to be added.</li>'
  '<li><b>No party is named</b> in the count. People are grouped only by their number.</li>'
  f'<li><b>The code and data are public</b>, with a dated history of every change: <a href="{REPO}">{REPO}</a>.</li>'
  '<li><b>The AI that drafted the page published an account of its own bias</b>, and a note that its calibration has not been checked.</li></ol></section>',

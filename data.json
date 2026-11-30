@@ -1,5 +1,5 @@
 {
- "version": "21",
+ "version": "22",
  "date": "30 November 2026",
  "source": "https://meow-meow.io/fairness-ticket/",
  "method": "Each kind of act on the public record that moves toward the point counts +1; each that moves away counts -1. The number is the total. People with the same number share a block. People with nothing on the record about the point are not listed.",
@@ -34,33 +34,9 @@
   {
    "name": "Dan Repacholi",
    "role": "Member for Hunter",
-   "number": 2,
-   "block": "B",
+   "number": 0,
+   "block": "D",
    "acts": [
-    {
-     "value": 1,
-     "act": "Serves as Special Envoy for Men's Health.",
-     "source": "transcript, 6 May 2026",
-     "link": "https://www.health.gov.au/ministers/the-hon-dan-repacholi-mp/media/doorstop-with-dan-repacholi-mp-melbourne-6-may-2026"
-    },
-    {
-     "value": 1,
-     "act": "Had men's health written into his party's platform, July 2026.",
-     "source": "his speech of 24 July 2026",
-     "link": "https://www.health.gov.au/ministers/the-hon-dan-repacholi-mp/media/speech-from-dan-repacholi-labor-national-conference-24-july-2026"
-    },
-    {
-     "value": 1,
-     "act": "Co-launched the Parliamentary Friends of Healthy Masculinities, a group on young men's mental health, November 2025.",
-     "source": "ABC Radio National, November 2025",
-     "link": "https://www.abc.net.au/listen/programs/radionational-breakfast/parliamentary-group-launched-to-tackle-mens-mental-health/106025068"
-    },
-    {
-     "value": -1,
-     "act": "The same report describes the group's aim as encouraging boys to grow into better men.",
-     "source": "ABC Radio National, November 2025",
-     "link": "https://www.abc.net.au/listen/programs/radionational-breakfast/parliamentary-group-launched-to-tackle-mens-mental-health/106025068"
-    },
     {
      "value": -1,
      "act": "On 18 November 2026 a member of the public asked him, under his own post, whether he would be at the lawn of Parliament House the next day for the display for men lost to suicide. He replied: \"no. Parliament isn't sitting.\"",
@@ -83,9 +59,9 @@
    "acts": [
     {
      "value": 1,
-     "act": "Asked the Senate for an office for men, five times in 2026.",
-     "source": "Senate, 17 November 2026",
-     "link": "https://www.openaustralia.org.au/senate/?id=2026-11-17.216.1&m=100967"
+     "act": "Told the Senate: \"I would like to see an office for men established to address the challenges that men face.\"",
+     "source": "Senate Hansard, 17 November 2026",
+     "link": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29249%2F0308%22"
     }
    ]
   },
@@ -126,66 +102,14 @@
   {
    "name": "Llew O'Brien",
    "role": "Member for Wide Bay",
-   "number": 2,
-   "block": "B",
-   "acts": [
-    {
-     "value": 1,
-     "act": "Took the role of Shadow Special Envoy for Men and Boys, May 2026.",
-     "source": "announcement, 1 May 2026",
-     "link": "https://dantehan.com.au/2026/05/01/coalition-announces-new-position-to-address-challenges-facing-men-boys-and-fathers/"
-    },
-    {
-     "value": 1,
-     "act": "Posted publicly to mark International Men's Day, 19 November 2026.",
-     "source": "their own post, Facebook",
-     "link": "https://www.facebook.com/llewobrienLNP/posts/pfbid0RjhWj4WKhBhpou7BfXgmPFqua45wcxDLfh7XqievWfW7ow76RiSNrX7MEwp2QNDEl"
-    }
-   ]
-  },
-  {
-   "name": "Pauline Hanson",
-   "role": "Senator, Queensland",
    "number": 1,
    "block": "C",
    "acts": [
     {
      "value": 1,
-     "act": "Moved for the 2019 parliamentary inquiry into the family law system.",
-     "source": "University of New South Wales, August 2026",
-     "link": "https://www.unsw.edu.au/newsroom/news/2026/08/pauline-hanson-was-once-dubbed-queen-of-the-mens-rights-movement-her-30-year-career-shows-why"
-    },
-    {
-     "value": 1,
-     "act": "Said domestic violence is \"a two-way street\".",
-     "source": "University of New South Wales, August 2026",
-     "link": "https://www.unsw.edu.au/newsroom/news/2026/08/pauline-hanson-was-once-dubbed-queen-of-the-mens-rights-movement-her-30-year-career-shows-why"
-    },
-    {
-     "value": -1,
-     "act": "Called paid domestic violence leave a \"holiday\". She says this was out of context.",
-     "source": "University of New South Wales, August 2026",
-     "link": "https://www.unsw.edu.au/newsroom/news/2026/08/pauline-hanson-was-once-dubbed-queen-of-the-mens-rights-movement-her-30-year-career-shows-why"
-    }
-   ]
-  },
-  {
-   "name": "David Pocock",
-   "role": "Senator, Australian Capital Territory",
-   "number": 0,
-   "block": "D",
-   "acts": [
-    {
-     "value": 1,
-     "act": "Co-launched the Parliamentary Friends of Healthy Masculinities, a group on young men's mental health, November 2025.",
-     "source": "ABC Radio National, November 2025",
-     "link": "https://www.abc.net.au/listen/programs/radionational-breakfast/parliamentary-group-launched-to-tackle-mens-mental-health/106025068"
-    },
-    {
-     "value": -1,
-     "act": "The same report describes the group's aim as encouraging boys to grow into better men.",
-     "source": "ABC Radio National, November 2025",
-     "link": "https://www.abc.net.au/listen/programs/radionational-breakfast/parliamentary-group-launched-to-tackle-mens-mental-health/106025068"
+     "act": "Posted publicly to mark International Men's Day, 19 November 2026.",
+     "source": "their own post, Facebook",
+     "link": "https://www.facebook.com/llewobrienLNP/posts/pfbid0RjhWj4WKhBhpou7BfXgmPFqua45wcxDLfh7XqievWfW7ow76RiSNrX7MEwp2QNDEl"
     }
    ]
   },
@@ -224,50 +148,16 @@
    ]
   },
   {
-   "name": "Anthony Albanese",
-   "role": "Prime Minister",
-   "number": -1,
-   "block": "E",
-   "acts": [
-    {
-     "value": -1,
-     "act": "Said \"ending this epidemic of violence has to involve men stepping up\", addressed to men as a class.",
-     "source": "speech, 7 February 2024",
-     "link": "https://pmtranscripts.pmc.gov.au/node/41327"
-    }
-   ]
-  },
-  {
-   "name": "Penny Wong",
-   "role": "Senator, South Australia",
-   "number": -1,
-   "block": "E",
-   "acts": [
-    {
-     "value": -1,
-     "act": "Asked at Senate estimates in February 2026 whether the government would create an office for men, pointed to the health envoy instead.",
-     "source": "an opinion piece describing the exchange",
-     "link": "https://realitycheckaustralia.substack.com/p/the-art-of-the-political-dodge-how"
-    }
-   ]
-  },
-  {
    "name": "David Shoebridge",
    "role": "Senator, New South Wales",
-   "number": -2,
-   "block": "F",
+   "number": -1,
+   "block": "E",
    "acts": [
     {
      "value": -1,
      "act": "As party leader, announced Steele-John's leave within two days of a letter becoming public, on matters his party had examined in 2016 and found not substantiated.",
      "source": "ABC, 15 October 2026",
      "link": "https://www.abc.net.au/news/2026-10-15/greens-jordon-steele-john-alleged-inappropriate-comments/107270620"
-    },
-    {
-     "value": -1,
-     "act": "On 8 April 2026 stood at a media conference beside a writer who has said, in her own words, that she tweeted \"kill all men\" (her words, ABC, 29 September 2016). No federal politician was found to have criticised this. Anyone who has can send the source and will have it counted.",
-     "source": "Green Left, April 2026",
-     "link": "https://www.greenleft.org.au/2026/1451/news/australians-join-biggest-ever-global-sumud-flotilla-gaza"
     }
    ]
   }
