@@ -1,0 +1,47 @@
+[
+ {
+  "id": "office-for-men",
+  "title": "Is the government working on an office for men?",
+  "opened": "30 November 2026",
+  "status": "Open. Not confirmed.",
+  "statements": [
+   {
+    "date": "February 2026",
+    "who": "Penny Wong, Leader of the Government in the Senate",
+    "what": "Asked at Senate estimates whether the government would establish an office for men, pointed to the Special Envoy for Men's Health instead.",
+    "source": "<a href=\"https://realitycheckaustralia.substack.com/p/the-art-of-the-political-dodge-how\">an opinion piece describing the exchange</a>; the transcript has not been checked"
+   },
+   {
+    "date": "24 March 2026",
+    "who": "Tyron Whitten, senator",
+    "what": "Told the Senate he had repeatedly called for an office for men and had written to the Prime Minister, and that the calls had not been taken up.",
+    "source": "<a href=\"https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22office%20for%20men%22%20Dataset%3Ahansardr,hansards%20ParliamentNumber%3A%2248%22;resCount=Default\">Senate Hansard</a>"
+   },
+   {
+    "date": "18 November 2026",
+    "who": "Dan Repacholi, Special Envoy for Men's Health",
+    "what": "Asked under his own Facebook post whether there will ever be an office for men and whether he could push for one, replied: \"yes. Working on that\".",
+    "source": "<a href=\"https://www.facebook.com/DanRepacholi/posts/pfbid02rJZai3dihfywGSAknANi2vj2tASSvsN66u3VRH5HF4cZn34hxuasz9pGMiFttcx3l\">his reply in the comments under his own post</a>"
+   }
+  ],
+  "known": [
+   "Between 15 October and 30 November 2026, one member used the phrase \"office for men\" in either house of Parliament: Tyron Whitten, on 17 November. No member of the government did.",
+   "No announcement, budget line, bill or government document about an office for men was found."
+  ],
+  "confirm": [
+   "A statement by a minister, in Parliament or in a media release, that an office for men is being considered or created.",
+   "Funding for it in a budget paper.",
+   "The envoy saying in Parliament what he said on Facebook."
+  ],
+  "contradict": [
+   "A minister repeating that the envoy's role is the government's answer.",
+   "The envoy withdrawing or qualifying the reply, or the reply being deleted."
+  ],
+  "log": [
+   {
+    "date": "30 November 2026",
+    "note": "Opened. The author does not accept the envoy's reply as settled, because the Leader of the Government in the Senate said the opposite earlier in the year. The reply is counted as an act because he said it. Whether it is true is tracked here."
+   }
+  ]
+ }
+]

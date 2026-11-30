@@ -34,9 +34,13 @@ VERSIONS = [
     ('23', 'v23/index.html', '30 November 2026', 'Shows the acts from before the start date, marked as not counted.'),
     ('24', 'v24/index.html', '30 November 2026', 'Adds data from the Parliament\'s own record of speeches: a grid for each person, and ten new acts.'),
     ('25', 'v25/index.html', '30 November 2026', 'States a rule: speaking about one sex without mentioning the other is not counted against anyone.'),
-    ('26', 'index.html', '30 November 2026', 'Adds one act: the men\'s health envoy replying that he is working on an office for men.'),
+    ('26', 'v26/index.html', '30 November 2026', 'Adds one act: the men\'s health envoy replying that he is working on an office for men.'),
+    ('27', 'index.html', '30 November 2026', 'Adds a page that tracks open questions, starting with whether the government is working on an office for men.'),
 ]
 NOTES = {
+ '27': [
+  ('New page: "Being tracked". Its first entry sets the envoy\'s reply, "yes. Working on that", beside what a senior minister said earlier in the year, and lists what would confirm it and what would contradict it.', 'The author does not believe the reply and asked for it to be tracked. The act stays counted, because it records what was said. Whether it is true is a separate question and now has its own page.'),
+ ],
  '26': [
   ('New act for Dan Repacholi, +1: asked under his own post whether there will ever be an office for men and whether he could push for one, he replied "yes. Working on that". His number goes from +2 to +3.', 'Found in the same comment thread as his reply about Parliament not sitting, while testing ways to read reactions on comments. It bears directly on the one ask this page makes.'),
  ],
@@ -260,6 +264,10 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 27', [
+  ('Author', 'Does not believe the envoy, because a senior minister said the opposite. Asked for it to be tracked somewhere, and asked how a party can act like that. The envoy can be emailed if the question has not been answered.'),
+  ('AI', 'The count records that he said it. It cannot record whether it is true, so that goes on a tracking page with the earlier statement beside it and a list of what would settle it either way. I drafted an email for the author to send; it has not been sent.'),
  ]),
  ('Version 26', [
   ('Author', 'Asked for ways to get Facebook data, and said the only usable numbers are the reactions on a specific comment and what type they are.'),
@@ -1098,6 +1106,23 @@ gb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
 (HERE/'bias').mkdir(exist_ok=True)
 (HERE/'bias'/'index.html').write_text(page('Fairness Ticket: the bias, and the job','Gamma bias: the pattern the Fairness Ticket documents, what the public record shows, and the narrow job of an office for men.',BASE+'bias/','\n'.join(gb)).replace('</head>','<style>blockquote{margin:.5rem 0;padding:.6rem 1rem;border-left:4px solid var(--muted);background:var(--surface);max-width:68ch}</style></head>',1))
 print('built bias/')
+
+# ---------------------------------------------------------------- being tracked
+_wj=json.loads((HERE/'watch.json').read_text())
+wb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · open questions</div><h1>Being tracked</h1>',
+ '<p class="lede">The count records what people said and did. It cannot record whether what they said is true. Questions like that are tracked here until they are settled.</p>',
+ f'<p class="note"><a href="{BASE}">Back to the count</a> · <a href="{BASE}submit/">Send evidence on any of these</a></p></section>']
+for w in _wj:
+    wb.append(f'<section id="{w["id"]}"><h2>{E(w["title"])}</h2><p><b>Status:</b> {E(w["status"])} Opened {E(w["opened"])}.</p>'
+     '<h3>What has been said</h3><p class="how"><b>How to read this:</b> each row is one statement, oldest first, with who made it and where it can be checked.</p><div class="tw"><table><tr><th>When</th><th>Who</th><th>What</th><th>Source</th></tr>'+''.join(f'<tr><td>{E(x["date"])}</td><td>{E(x["who"])}</td><td>{E(x["what"])}</td><td>{x["source"]}</td></tr>' for x in w['statements'])+'</table></div>'
+     '<h3>What is known</h3><ul>'+''.join(f'<li>{E(x)}</li>' for x in w['known'])+'</ul>'
+     '<h3>What would confirm it</h3><ul>'+''.join(f'<li>{E(x)}</li>' for x in w['confirm'])+'</ul>'
+     '<h3>What would contradict it</h3><ul>'+''.join(f'<li>{E(x)}</li>' for x in w['contradict'])+'</ul>'
+     '<h3>Log</h3><ul>'+''.join(f'<li><b>{E(x["date"])}.</b> {E(x["note"])}</li>' for x in w['log'])+'</ul></section>')
+wb.append(f'<footer>Know something that settles one of these? <a href="{BASE}submit/">Send it in</a> with a source.</footer></div>')
+(HERE/'watch').mkdir(exist_ok=True)
+(HERE/'watch'/'index.html').write_text(page('Fairness Ticket: being tracked','Open questions the Fairness Ticket is tracking, starting with whether the government is working on an office for men.',BASE+'watch/','\n'.join(wb)))
+print('built watch/ with', len(_wj), 'open question(s)')
 
 # ---------------------------------------------------------------- what they said in Parliament
 _HL=lambda i,t: f'<a href="https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22{i.replace("/","%2F")}%22">{E(t)}</a>'
