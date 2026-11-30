@@ -20,9 +20,17 @@ VERSIONS = [
     ('9', 'v9/index.html', '30 November 2026', 'Says who the argument includes: trans men and trans women.'),
     ('10', 'v10/index.html', '30 November 2026', 'Opens with the one point, the evidence for it and the one ask. Everything that does not address the point is archived.'),
     ('11', 'v11/index.html', '30 November 2026', 'Names the pattern the evidence shows, gamma bias, and makes removing it the job of the office for men.'),
-    ('12', 'index.html', '30 November 2026', 'Removes party from the page. People are grouped in lettered blocks by a count of recorded acts.'),
+    ('12', 'v12/index.html', '30 November 2026', 'Removes party from the page. People are grouped in lettered blocks by a count of recorded acts.'),
+    ('13', 'index.html', '30 November 2026', 'Every act now links to a source. One act was wrongly attributed and is removed; one had no published source and is removed.'),
 ]
 NOTES = {
+ '13': [
+  ('Every act in the count now carries a link to a source. The build fails if one does not.', 'The author\'s instruction: every act is linked to a source.'),
+  ('Removed from Ged Kearney: "Has said courage, strength, leadership and protection are valuable." Her number goes from 0 to −1.', 'The AI\'s error. The words were spoken by the head of a charity at a media event she attended on 6 May 2026, not by her. Every version from 3 to 12 carried the wrong attribution.'),
+  ('Removed from Dan Repacholi: not attending the action to end male suicide. His number goes from +1 to +2.', 'It was reported first-hand by the author and no published account exists to link to.'),
+  ('Reworded: Nick McKim\'s act, Sean Bell\'s act, and the description of the young men\'s group.', 'Each now uses the words in its source. McKim said the investigation would ensure procedural fairness "for everyone"; earlier versions said he asked for it for Steele-John.'),
+  ('The Prime Minister\'s statement is dated: 7 February 2024.', 'Found in the official transcript.'),
+ ],
  '12': [
   ('Party names, party colours, the party score table and the party-by-party evidence are removed.', 'The author\'s decision: party is what drives the tribal reading of the page and has no bearing on the point.'),
   ('The score out of 10 on six dimensions is replaced by a count: +1 for each kind of recorded act toward the point, −1 for each away from it. People with the same number share a lettered block.', 'Proposed by the AI when party scores had nothing left to stand on. The author accepted it as fair to the purpose while saying it strips nuance that matters to him.'),
@@ -185,6 +193,11 @@ SAID = [
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
  ]),
+ ('Version 13', [
+  ('Author', 'Every act has to be linked to a source.'),
+  ('AI', 'I found the sources for the six acts that had none. Checking them turned up an error of mine: the sentence about courage, strength, leadership and protection, which I had credited to a minister since version 3, was said by someone else at the same event. I removed it, and her number fell by one.'),
+  ('AI', 'One act had no published source at all, the envoy\'s absence from the action to end male suicide, which the author witnessed. Under the rule it comes off, and that person\'s number rises by one.'),
+ ]),
  ('Version 12', [
   ('Author', 'Remove anything that claims anything about any party. Put people in blocks with names in a drop-down, call each block by a name with no connection to a party, and mix everyone who shares a number. The point is to reject what drives the tribalism: a group that does the same thing is not the same party.'),
   ('AI', 'I agreed, and suggested naming each block by what its members did, because a neutral letter is decoded in seconds and then looks like hiding.'),
@@ -276,6 +289,31 @@ def scores(path):
     t=(HERE/path).read_text()
     return [(html.unescape(n), float(sc)) for n,sc in re.findall(r'<div class="who"><b>(.*?)</b>.*?<div class="sc">([\d.]+)</div>', t)]
 E=html.escape
+# ---------------------------------------------------------------- the count: blocks and each person's record
+# count.json is the source: [name, role, [[+1 or -1, act, source as HTML], ...]]. Every act must carry a link.
+import json, html, re
+COUNT=json.loads((HERE/'count.json').read_text())
+_tot=lambda acts: sum(a[0] for a in acts)
+_fmt=lambda n: ('+' if n>0 else '−' if n<0 else '')+str(abs(n))
+_nums=sorted({_tot(a) for _,_,a in COUNT},reverse=True); _let={n:'ABCDEFGHIJ'[i] for i,n in enumerate(_nums)}
+for nm,_,acts in COUNT:
+    for v,t,src in acts: assert v in (1,-1) and '<a href="http' in src, ('every act needs a linked source', nm, t)
+_bl=''
+for n in _nums:
+    mem=[(i,p) for i,p in enumerate(COUNT) if _tot(p[2])==n]
+    _bl+=f'<details class="blk"><summary><b>Block {_let[n]}</b><span class="num">{_fmt(n)}</span><span class="cnt">{len(mem)} {"person" if len(mem)==1 else "people"}</span></summary><ul>'+''.join(f'<li><b>{E(p[0])}</b>, {E(p[1])}. <a href="#p{i}">Record</a></li>' for i,p in mem)+'</ul></details>\n'
+_rc=''.join(f'<div id="p{i}" class="person"><h3>{E(nm)} <span class="n">{_fmt(_tot(acts))}</span></h3><ul>'+''.join(f'<li><b>{"+1" if v>0 else "−1"}</b> {t} <span class="src">Source: {src}.</span></li>' for v,t,src in acts)+'</ul></div>\n' for i,(nm,role,acts) in enumerate(COUNT))
+_ix=(HERE/'index.html').read_text()
+_ix=re.sub(r'(<div class="blocks">\n).*?(  </div>)', lambda m: m.group(1)+_bl+m.group(2), _ix, count=1, flags=re.S)
+_ix=re.sub(r'(<section id="people">.*?</p>\n)(?:<div id="p\d+".*?</div>\n)+(</section>)', lambda m: m.group(1)+_rc+m.group(2), _ix, count=1, flags=re.S)
+(HERE/'index.html').write_text(_ix)
+_strip=lambda x: html.unescape(re.sub(r'<[^>]+>','',x))
+(HERE/'data.json').write_text(json.dumps({'version':VERSIONS[-1][0],'date':VERSIONS[-1][2],'source':BASE,
+ 'method':'Each kind of act on the public record that moves toward the point counts +1; each that moves away counts -1. The number is the total. People with the same number share a block. People with nothing on the record about the point are not listed.',
+ 'point':"Men's and women's lives should be valued equally.",
+ 'people':[{'name':nm,'role':role,'number':_tot(a),'block':_let[_tot(a)],'acts':[{'value':v,'act':_strip(t),'source':_strip(src),'link':re.search(r'href="([^"]+)"',src).group(1).replace('&amp;','&')} for v,t,src in a]} for nm,role,a in COUNT]},indent=1,ensure_ascii=False))
+print('built the count:', len(COUNT), 'people in', len(_nums), 'blocks; every act has a linked source')
+
 cur=(HERE/'index.html').read_text(); cur11=(HERE/'v11'/'index.html').read_text()
 style=cur[cur.index('<style>'):cur.index('</style>')+8]
 fonts=re.search(r'<link rel="stylesheet" href="https://fonts[^>]+>',cur).group(0)
@@ -888,7 +926,7 @@ gb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
  '<p class="how"><b>How to read this:</b> each row is a pair of matching phrases. The numbers are how many times the phrase appears in the National Plan and in Change the story. No row is scored. Doing good was not run, because no pair of phrases was found that tests it fairly.</p>'
  '<table><tr><th>Situation</th><th>Phrase about women</th><th>Plan</th><th>Change the story</th><th>Phrase about men</th><th>Plan</th><th>Change the story</th></tr><tr><td>Receiving harm</td><td>violence against women</td><td>193</td><td>725</td><td>violence against men</td><td>0</td><td>0</td></tr><tr><td>Receiving harm</td><td>female victim(s)</td><td>1</td><td>2</td><td>male victim(s)</td><td>0</td><td>0</td></tr><tr><td>Doing harm</td><td>women\'s violence</td><td>0</td><td>1</td><td>men\'s violence</td><td>10</td><td>38</td></tr><tr><td>Doing harm</td><td>perpetrated by women</td><td>0</td><td>0</td><td>perpetrated by men</td><td>3</td><td>11</td></tr><tr><td>Doing harm</td><td>female perpetrator or perpetration</td><td>0</td><td>0</td><td>male perpetrator or perpetration</td><td>5</td><td>6</td></tr><tr><td>Doing harm</td><td>women who use violence</td><td>0</td><td>1</td><td>men who use violence</td><td>0</td><td>5</td></tr><tr><td>Receiving good</td><td>female privilege</td><td>0</td><td>0</td><td>male privilege</td><td>0</td><td>5</td></tr><tr><td>General</td><td>women</td><td>678</td><td>1419</td><td>men</td><td>110</td><td>477</td></tr><tr><td>General</td><td>girls</td><td>42</td><td>106</td><td>boys</td><td>24</td><td>50</td></tr><tr><td>General</td><td>femininity, femininities</td><td>0</td><td>11</td><td>masculinity, masculinities</td><td>21</td><td>176</td></tr></table></section>',
  '<section id="passages"><h2>What each document says about men who are harmed, and women who use violence</h2><p>These are the sentences found by searching each document for men experiencing violence and for women using it. They are quoted whole.</p><h3>National Plan</h3><blockquote>While men can also be victim-survivors of family, sexual and domestic violence, they are more likely to experience violence perpetrated by a male stranger.</blockquote><blockquote>While men can also be victim-survivors of family, domestic and sexual violence, men\'s violence against women, including intimate partner violence, is more prevalent, more often used repeatedly and more likely to lead to serious injury, disability or death.</blockquote><blockquote>In instances where women do use violent behaviours, research shows that it is usually motivated by fear, and is used in self-defence to protect them against violence that their male partners are already perpetrating.</blockquote><blockquote>Aboriginal and Torres Strait Islander men also experience extremely high rates of violence, as both children and adults.</blockquote><blockquote>Although boys and men, as a group, tend to hold privilege and power based on their gender, they can also experience discrimination and violence, including sexual violence and disproportionately harsh discipline as children.</blockquote><h3>Change the story</h3><blockquote>The great majority of both male and female victims experience violence at the hands of a male perpetrator.</blockquote><blockquote>Men\'s experience of violence is more likely to be at the hands of other men.</blockquote><blockquote>While there are women who use violence in their relationships with men, the dynamics and drivers of this violence are different from the violence that men use in their relationships with women.</blockquote><blockquote>Women who use relationship violence often do so to assert their personal autonomy from a partner, rather than to exercise personal authority or coercive control over a partner, and often use force in self-defence or retaliation.</blockquote><blockquote>Australian and international research shows strong links between dominant forms of masculinity and negative health outcomes for men, including depression, suicidal ideation and experiences of violence from other men.</blockquote></section>',
- '<section id="statements"><h2>Targets and statements</h2><p>From the government\'s own targets and announcements. Sources are in <a href="'+SRC+'">the ranking\'s source list</a>.</p><ul><li>The national homicide target counts female victims.</li><li>Ministers cite a woman killed by a partner about every ten days. The same official source records a man killed by a partner every 26 days.</li><li>The Bureau of Statistics found 27% of women and 15% of men have experienced violence or abuse by a partner. That 15% is about 1.5 million men.</li><li>In the $217.6 million package of 25 November 2026, men are named as the source of violence. Male victims are not named.</li><li>One minister has said courage, strength, leadership and protection are valuable.</li></ul></section>',
+ '<section id="statements"><h2>Targets and statements</h2><p>From the government\'s own targets and announcements. Sources are in <a href="'+SRC+'">the ranking\'s source list</a>.</p><ul><li>The national homicide target counts female victims.</li><li>Ministers cite a woman killed by a partner about every ten days. The same official source records a man killed by a partner every 26 days.</li><li>The Bureau of Statistics found 27% of women and 15% of men have experienced violence or abuse by a partner. That 15% is about 1.5 million men.</li><li>In the $217.6 million package of 25 November 2026, men are named as the source of violence. Male victims are not named.</li></ul></section>',
  '<section id="limits"><h2>Limits of the run</h2><ul><li>Both documents are, by their titles, about violence against women. The counts show what is inside that scope.</li><li>Counting phrases misses other wordings. "Both male and female victims" contains no count for "male victim", and the one count for "female victim" in the National Plan is the title of a cited paper.</li><li>A count says how often something is said. It does not say whether it is true.</li><li>The documents were read by computer from their published files. The text of the National Plan came from an archived copy of the government\'s file.</li><li>Anyone can repeat this. The method is three lines above, and both documents are public.</li></ul></section>',
  '<section id="job"><h2>The job</h2><p>The <a href="'+BASE+'#point">one ask</a> on this site is an office for men, standing next to the Office for Women. Its job is narrow: measure this bias, publish the measurements, and remove it. Until it is gone, that is the sole job.</p><p>It is done when these are true:</p><ul>'
  '<li>National targets count victims of both sexes.</li>'
