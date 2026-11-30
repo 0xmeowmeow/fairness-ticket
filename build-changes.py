@@ -175,6 +175,7 @@ SAID = [
   ('Author', 'There is too much drift. Pick a single point and reject anything that does not address it directly: a strong coherent stance backed by evidence, with one suggested ask as a solution. Everything else gets archived.'),
   ('Author', 'The more the site drifts, the more people can pull it away through the submission form. Rejecting something as not relevant is a strong defence, and he has to hold to it too.'),
   ('Author', 'The rule covers the questions page too. The question about him can be answered "it is not relevant": even if nothing had happened to him the issue would still exist, and anything that aims to take away from that is not relevant.'),
+  ('Author', 'Any question that is not relevant gets the same answer, "It\'s not relevant", with no variation and nothing added.'),
   ('AI', 'I archived the exchange page and ten questions, and put the point, the evidence and the ask at the top. Two of the six scoring dimensions, power answerable to citizens and conduct integrity, do not address the point directly either. Removing them changes the order, so I have not done it without the author seeing the result first.'),
  ]),
  ('Version 7', [
@@ -659,10 +660,6 @@ FAQ = [
  ('ai', 'The scores were drafted by an AI. Why should anyone trust them?',
   ['You should not take them on trust. The page says <a href="'+BASE+'#record">where the AI leaned</a> while building it, with the evidence, and that <a href="'+BASE+'#calibration">its calibration has not been checked</a>.',
    'Three things let you check instead of trust. Every score is tied to a cited source. <a href="'+BASE+'try/">You can change any weight or score</a> and see what happens to the order. And <a href="'+REPO+'">all the code and data are public</a>.']),
- ('author', 'What happened to the author? Why won\'t he say?',
-  ['It is not relevant. The issue exists whatever did or did not happen to the author, and the evidence for it is public. Anything that aims to take attention away from the issue is not relevant.']),
- ('relevance', 'Why is my question not answered here?',
-  ['This site makes one point: men\'s and women\'s lives should be valued equally, and an office for men, next to the Office for Women, is the ask. A question that does not address that point is not relevant, and the answer to it is the same every time. The same rule applies to <a href="'+BASE+'submit/">submissions</a>, and to the author.']),
  ('wrong', 'I think a score is wrong. What can I do?',
   ['<a href="'+BASE+'submit/">Send it in</a>, with what should change and how it can be checked. The decision is posted on the <a href="'+BASE+'decisions/">decisions page</a> whichever way it goes, and a decision not to add something can be challenged by anyone.',
    'Evidence is applied the same whichever party it raises or lowers.']),
@@ -722,6 +719,8 @@ FAQ_COMMENTS = [
 FAQ_OFF = {'centrist','joyce','racist','whathappened','whysay','whynotgreens','sides','speech','limits','nobetter'}
 FAQ_OLD = [x for x in FAQ+FAQ_COMMENTS if x[0] in FAQ_OFF]
 FAQ = [x for x in FAQ if x[0] not in FAQ_OFF]; FAQ_COMMENTS = [x for x in FAQ_COMMENTS if x[0] not in FAQ_OFF]
+NR = ["It's not relevant."]
+FAQ_COMMENTS += [('author', "What happened to the author? Why won't he say?", NR)] + [(i,q,NR) for i,q,_ in FAQ_OLD if i in ('centrist','joyce','racist','whynotgreens','speech','limits','nobetter')]
 ob=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · questions · archived</div><h1>Archived questions</h1><p class="lede">Questions and answers that were on the questions page until 30 November 2026. They do not address the point of the ranking directly.</p></section>']
 for i,q,ps_ in FAQ_OLD:
     ob.append(f'<section id="{i}"><h2>{E(q)}</h2>'+''.join(f'<p>{x}</p>' for x in ps_)+'</section>')
