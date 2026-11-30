@@ -32,9 +32,13 @@ VERSIONS = [
     ('21', 'v21/index.html', '30 November 2026', 'The envoy\'s absence now rests on his own published words, not the author\'s account.'),
     ('22', 'v22/index.html', '30 November 2026', 'Sets a start date: only acts on or after 15 October 2026 are counted.'),
     ('23', 'v23/index.html', '30 November 2026', 'Shows the acts from before the start date, marked as not counted.'),
-    ('24', 'index.html', '30 November 2026', 'Adds data from the Parliament\'s own record of speeches: a grid for each person, and ten new acts.'),
+    ('24', 'v24/index.html', '30 November 2026', 'Adds data from the Parliament\'s own record of speeches: a grid for each person, and ten new acts.'),
+    ('25', 'index.html', '30 November 2026', 'States a rule: speaking about one sex without mentioning the other is not counted against anyone.'),
 ]
 NOTES = {
+ '25': [
+  ('Added to the method: a speech or post about women\'s experience that does not mention men is not counted against the person, and the same holds for one about men that does not mention women.', 'The author confirmed the AI\'s decision not to count such a speech, and said he hopes the same room is given when people speak about male victims. No number changed.'),
+ ],
  '24': [
   ('New page: "What they said in Parliament". Every speech in either house from 15 October to 30 November 2026 that uses one of 24 phrases, with its speaker, date and a link to the official record.', 'The author asked for a way to get more data. The Parliament\'s speech search covers every member, needs no login, and gives a permanent link to each speech.'),
   ('Each person in the blocks now has a grid: how many of their speeches used phrases about women and about men in four situations.', 'The author\'s point: a number on its own needs something beside it to show what it means. The four situations are those of the gamma bias matrix.'),
@@ -252,6 +256,10 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 25', [
+  ('Author', 'Leaving that speech uncounted is correct. It is about women\'s experience, and if it never mentioned men, that is fine. He hopes the same privilege is given when talking about male victims.'),
+  ('AI', 'I wrote it into the method so it binds the count in both directions. I checked the acts already counted against people: each one names men, as the source of violence or as a class told to act. None is a speech that simply did not mention them.'),
  ]),
  ('Version 24', [
   ('Author', 'Work out a way to get more data. Each person needs a score that generates a gamma bias quadrant, because a very high score now needs the bias shown beside it to say what the score means.'),
