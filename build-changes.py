@@ -24,9 +24,13 @@ VERSIONS = [
     ('13', 'v13/index.html', '30 November 2026', 'Every act now links to a source. One act was wrongly attributed and is removed; one had no published source and is removed.'),
     ('14', 'v14/index.html', '30 November 2026', 'Lists by name every member of Parliament with nothing counted, under a title the author chose.'),
     ('15', 'v15/index.html', '30 November 2026', 'Adds one act: a senator standing at a media conference beside a writer who has said "kill all men".'),
-    ('16', 'index.html', '30 November 2026', 'Adds a disclaimer to the method: the page is not correct, takes a side, and is open to challenge.'),
+    ('16', 'v16/index.html', '30 November 2026', 'Adds a disclaimer to the method: the page is not correct, takes a side, and is open to challenge.'),
+    ('17', 'index.html', '30 November 2026', 'States that choosing legal action over the open challenge process will be counted as an act.'),
 ]
 NOTES = {
+ '17': [
+  ('Added to the disclaimer: using legal action to silence the page, in place of the challenge process, is counted as an act against the point.', 'The author\'s rule. His reasoning: silencing criticism is a deliberate act, and rejecting an open mechanism for critique in favour of litigation works against the objective.'),
+ ],
  '16': [
   ('New disclaimer under "How the number is built".', 'The author\'s wording, at his request: the page is not correct, it is the best that can be done with published information, it takes a biased stance, it never aimed to be neutral, and it does not aim to misrepresent anyone.'),
  ],
@@ -207,6 +211,10 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 17', [
+  ('Author', 'Silencing criticism is a deliberate act. If the mechanisms for critique are rejected as viable and litigation is preferred, that is an action against the objective.'),
+  ('AI', 'It is consistent with the rest of the page, and unlike silence it has a source: a legal letter or a filing is a document. I added it on that condition, that the act is counted only when there is a document to point to.'),
  ]),
  ('Version 16', [
   ('Author', 'Add a disclaimer in the method. This page is not correct. It is the best we can do with published information and takes a biased stance. It does not aim to misrepresent people and never aimed to be neutral. It aimed to be as honest as possible given the stance and how people have acted. Anyone can verify or challenge it.'),
