@@ -33,9 +33,13 @@ VERSIONS = [
     ('22', 'v22/index.html', '30 November 2026', 'Sets a start date: only acts on or after 15 October 2026 are counted.'),
     ('23', 'v23/index.html', '30 November 2026', 'Shows the acts from before the start date, marked as not counted.'),
     ('24', 'v24/index.html', '30 November 2026', 'Adds data from the Parliament\'s own record of speeches: a grid for each person, and ten new acts.'),
-    ('25', 'index.html', '30 November 2026', 'States a rule: speaking about one sex without mentioning the other is not counted against anyone.'),
+    ('25', 'v25/index.html', '30 November 2026', 'States a rule: speaking about one sex without mentioning the other is not counted against anyone.'),
+    ('26', 'index.html', '30 November 2026', 'Adds one act: the men\'s health envoy replying that he is working on an office for men.'),
 ]
 NOTES = {
+ '26': [
+  ('New act for Dan Repacholi, +1: asked under his own post whether there will ever be an office for men and whether he could push for one, he replied "yes. Working on that". His number goes from +2 to +3.', 'Found in the same comment thread as his reply about Parliament not sitting, while testing ways to read reactions on comments. It bears directly on the one ask this page makes.'),
+ ],
  '25': [
   ('Added to the method: a speech or post about women\'s experience that does not mention men is not counted against the person, and the same holds for one about men that does not mention women.', 'The author confirmed the AI\'s decision not to count such a speech, and said he hopes the same room is given when people speak about male victims. No number changed.'),
  ],
@@ -256,6 +260,11 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 26', [
+  ('Author', 'Asked for ways to get Facebook data, and said the only usable numbers are the reactions on a specific comment and what type they are.'),
+  ('AI', 'A public post can be read without logging in, including its top comments and the type of reaction on each. Replies cannot, so the politician\'s own replies still need the logged-in reader.'),
+  ('AI', 'Going back through the thread already captured, I found a reply I had not reported. The envoy was asked whether there will ever be an office for men and whether he could push for it, and answered "yes. Working on that". It is the page\'s one ask, answered by the government\'s own envoy, and it is counted for him.'),
  ]),
  ('Version 25', [
   ('Author', 'Leaving that speech uncounted is correct. It is about women\'s experience, and if it never mentioned men, that is fine. He hopes the same privilege is given when talking about male victims.'),
