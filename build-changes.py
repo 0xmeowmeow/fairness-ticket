@@ -47,7 +47,7 @@ NOTES = {
  '15': [
   ('New act against David Shoebridge: on 8 April 2026 he stood at a media conference beside a writer who has said, in her own words, that she tweeted "kill all men". His number goes from −1 to −2.', 'The author asked for it to be counted as an act. Two sources: a report of the media conference, and her own words in a 2016 interview.'),
   ('A line under that act says no federal politician was found to have criticised it.', 'The author asked whether silence could be counted. The AI advised against scoring individuals for silence, because silence has no source, and suggested stating what was found instead. One search was made.'),
-  ('Not restored: the envoy\'s absence from the action to end male suicide.', 'The author said it was reported in a Facebook post. The AI read the envoy\'s public page and the comments on his four Men\'s Day posts and did not find it. It goes back when the post is located.'),
+  ('Not restored: the envoy\'s absence from the action to end male suicide.', 'The author said it was reported in a Facebook post. The AI read the posts on the envoy\'s public page and did not find it. Correction, made later the same day: the AI also said it had read the comments under his four Men\'s Day posts. It had not. The reader had captured comments from a different page, and the AI reported the result without checking what it had captured.'),
  ],
  '14': [
   ('New section: "Blind, Avoidant, Inactive, or Ignorant", listing every current member of both houses who has no act counted.', 'The author\'s decision and the author\'s title. His reasoning: the count concedes as much as it can, since any single act of any size gives a person a number, so those with none can be named as a group and the name can be a judgment.'),
