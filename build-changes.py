@@ -21,9 +21,14 @@ VERSIONS = [
     ('10', 'v10/index.html', '30 November 2026', 'Opens with the one point, the evidence for it and the one ask. Everything that does not address the point is archived.'),
     ('11', 'v11/index.html', '30 November 2026', 'Names the pattern the evidence shows, gamma bias, and makes removing it the job of the office for men.'),
     ('12', 'v12/index.html', '30 November 2026', 'Removes party from the page. People are grouped in lettered blocks by a count of recorded acts.'),
-    ('13', 'index.html', '30 November 2026', 'Every act now links to a source. One act was wrongly attributed and is removed; one had no published source and is removed.'),
+    ('13', 'v13/index.html', '30 November 2026', 'Every act now links to a source. One act was wrongly attributed and is removed; one had no published source and is removed.'),
+    ('14', 'index.html', '30 November 2026', 'Lists by name every member of Parliament with nothing counted, under a title the author chose.'),
 ]
 NOTES = {
+ '14': [
+  ('New section: "Blind, Avoidant, Inactive, or Ignorant", listing every current member of both houses who has no act counted.', 'The author\'s decision and the author\'s title. His reasoning: the count concedes as much as it can, since any single act of any size gives a person a number, so those with none can be named as a group and the name can be a judgment.'),
+  ('The title carries a link asking "Are we wrong? Tell us here".', 'The author\'s wording. He holds that he is not required to search each member\'s record, because the submission form exists for that.'),
+ ],
  '13': [
   ('Every act in the count now carries a link to a source. The build fails if one does not.', 'The author\'s instruction: every act is linked to a source.'),
   ('Removed from Ged Kearney: "Has said courage, strength, leadership and protection are valuable." Her number goes from 0 to −1.', 'The AI\'s error. The words were spoken by the head of a charity at a media event she attended on 6 May 2026, not by her. Every version from 3 to 12 carried the wrong attribution.'),
@@ -193,6 +198,13 @@ SAID = [
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
  ]),
+ ('Version 14', [
+  ('Author', 'The method shows what people do and counts any action. It makes the case for the other side with the greatest concessions and generosity. That allows one ace card: list every person who did not get a number, and choose what that group is called. It is a judgment, not an abstract letter. All it takes to move is any single thing, no matter how small.'),
+  ('AI', 'I said once that nobody has searched each member\'s record, so for about 210 named people the judgment would rest on our not having looked, and suggested a name that judges the record and not the person.'),
+  ('Author', 'He is not required to find that politicians have done anything; there is a place where people can do that. The title: "Blind, Avoidant, Inactive, or Ignorant. (Are we wrong? Tell us here)".'),
+  ('Author', 'The judgment is not about people who took a stance against. That is perfectly fine, and better in fact.'),
+  ('AI', 'The names come from the public membership lists of both houses as they stood on 30 November 2026. The Senate list showed 75 current senators for 76 seats.'),
+ ]),
  ('Version 13', [
   ('Author', 'Every act has to be linked to a source.'),
   ('AI', 'I found the sources for the six acts that had none. Checking them turned up an error of mine: the sentence about courage, strength, leadership and protection, which I had credited to a minister since version 3, was said by someone else at the same event. I removed it, and her number fell by one.'),
@@ -306,7 +318,15 @@ _rc=''.join(f'<div id="p{i}" class="person"><h3>{E(nm)} <span class="n">{_fmt(_t
 _ix=(HERE/'index.html').read_text()
 _ix=re.sub(r'(<div class="blocks">\n).*?(  </div>)', lambda m: m.group(1)+_bl+m.group(2), _ix, count=1, flags=re.S)
 _ix=re.sub(r'(<section id="people">.*?</p>\n)(?:<div id="p\d+".*?</div>\n)+(</section>)', lambda m: m.group(1)+_rc+m.group(2), _ix, count=1, flags=re.S)
+_mem=json.loads((HERE/'members.json').read_text()); _in={nm for nm,_,_ in COUNT}
+_all=[(f,l,'Member') for f,l in _mem['house']]+[(f,l,'Senator') for f,l in _mem['senate']]
+_miss=[n for n in _in if n not in {f+' '+l for f,l,_ in _all}]; assert not _miss, ('counted person not in the membership list', _miss)
+_rest=sorted([(l,f,k) for f,l,k in _all if f+' '+l not in _in], key=lambda x:(x[0].lower(),x[1].lower()))
+_rs=f'<details class="blk"><summary><b>{len(_rest)} people</b><span class="cnt">open to see every name</span></summary><ul class="cols">'+''.join(f'<li>{E(f)} {E(l)}, {k}</li>' for l,f,k in _rest)+'</ul></details>'
+_ix=re.sub(r'(<!--rest-->).*?(<!--/rest-->)', lambda m: m.group(1)+_rs+m.group(2), _ix, count=1, flags=re.S)
+_ix=re.sub(r'<span id="restn">\d*</span>', f'<span id="restn">{len(_rest)}</span>', _ix)
 (HERE/'index.html').write_text(_ix)
+print('listed', len(_rest), 'members with nothing counted')
 _strip=lambda x: html.unescape(re.sub(r'<[^>]+>','',x))
 (HERE/'data.json').write_text(json.dumps({'version':VERSIONS[-1][0],'date':VERSIONS[-1][2],'source':BASE,
  'method':'Each kind of act on the public record that moves toward the point counts +1; each that moves away counts -1. The number is the total. People with the same number share a block. People with nothing on the record about the point are not listed.',
