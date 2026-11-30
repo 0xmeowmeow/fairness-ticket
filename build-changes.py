@@ -23,9 +23,13 @@ VERSIONS = [
     ('12', 'v12/index.html', '30 November 2026', 'Removes party from the page. People are grouped in lettered blocks by a count of recorded acts.'),
     ('13', 'v13/index.html', '30 November 2026', 'Every act now links to a source. One act was wrongly attributed and is removed; one had no published source and is removed.'),
     ('14', 'v14/index.html', '30 November 2026', 'Lists by name every member of Parliament with nothing counted, under a title the author chose.'),
-    ('15', 'index.html', '30 November 2026', 'Adds one act: a senator standing at a media conference beside a writer who has said "kill all men".'),
+    ('15', 'v15/index.html', '30 November 2026', 'Adds one act: a senator standing at a media conference beside a writer who has said "kill all men".'),
+    ('16', 'index.html', '30 November 2026', 'Adds a disclaimer to the method: the page is not correct, takes a side, and is open to challenge.'),
 ]
 NOTES = {
+ '16': [
+  ('New disclaimer under "How the number is built".', 'The author\'s wording, at his request: the page is not correct, it is the best that can be done with published information, it takes a biased stance, it never aimed to be neutral, and it does not aim to misrepresent anyone.'),
+ ],
  '15': [
   ('New act against David Shoebridge: on 8 April 2026 he stood at a media conference beside a writer who has said, in her own words, that she tweeted "kill all men". His number goes from −1 to −2.', 'The author asked for it to be counted as an act. Two sources: a report of the media conference, and her own words in a 2016 interview.'),
   ('A line under that act says no federal politician was found to have criticised it.', 'The author asked whether silence could be counted. The AI advised against scoring individuals for silence, because silence has no source, and suggested stating what was found instead. One search was made.'),
@@ -203,6 +207,10 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 16', [
+  ('Author', 'Add a disclaimer in the method. This page is not correct. It is the best we can do with published information and takes a biased stance. It does not aim to misrepresent people and never aimed to be neutral. It aimed to be as honest as possible given the stance and how people have acted. Anyone can verify or challenge it.'),
+  ('AI', 'Added as written. One clause of his instruction, about what happens when a correction is not made, could be read two ways, so I left it off and asked him which he meant.'),
  ]),
  ('Version 15', [
   ('Author', 'The event where certain members stood beside the writer is an act, and has to be added. A politician\'s Facebook page is an official channel and should be treated as a source.'),
