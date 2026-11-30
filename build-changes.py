@@ -36,9 +36,15 @@ VERSIONS = [
     ('25', 'v25/index.html', '30 November 2026', 'States a rule: speaking about one sex without mentioning the other is not counted against anyone.'),
     ('26', 'v26/index.html', '30 November 2026', 'Adds one act: the men\'s health envoy replying that he is working on an office for men.'),
     ('27', 'v27/index.html', '30 November 2026', 'Adds a page that tracks open questions, starting with whether the government is working on an office for men.'),
-    ('28', 'index.html', '30 November 2026', 'A new opening that says what the page is, adopted from a reader\'s criticism. The first decision is posted.'),
+    ('28', 'v28/index.html', '30 November 2026', 'A new opening that says what the page is, adopted from a reader\'s criticism. The first decision is posted.'),
+    ('29', 'index.html', '30 November 2026', 'Restores the author\'s own opening. Keeps the button for sending a correction.'),
 ]
 NOTES = {
+ '29': [
+  ('The opening from version 27 is restored: "One point. One count. One ask."', 'The author did not like the reader\'s opening once it was up. He said the page had continuity and he could see his thought process in it, and that the break meant it was no longer his.'),
+  ('Kept from version 28: the button for sending a correction, and the shorter row of links.', 'That part of the criticism stands. The decision is updated on the decisions page.'),
+  ('Added under the opening: a link to the step-by-step record of how the page got here, in the author\'s words and the AI\'s.', 'So the thinking behind the page can be followed from the top.'),
+ ],
  '28': [
   ('New opening: a title that says what the page is, then "What this is", "Why a ruler" and "How to read it", in the first person.', 'A reader\'s criticism, accepted by the author. Listed on the decisions page as the first decision.'),
   ('A button at the top for sending a correction, and a shorter row of links.', 'The same reader could not find where to send feedback.'),
@@ -271,6 +277,10 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 29', [
+  ('Author', 'Does not like it. It feels like something for someone else. The page had continuity and he could see his thought process; the discontinuity means it is not his any more.'),
+  ('AI', 'I had judged the reader\'s opening on whether it was clearer to a stranger. That was the wrong test. His opening states a position, and the new one explained the page and reassured the reader. I put his back and kept only the fix for the form being hard to find.'),
  ]),
  ('Version 28', [
   ('Author', 'Passed on a friend\'s feedback: they could not find where to submit, and they drafted a clearer opening. Asked for it to be published as an accepted criticism and adopted, with the AI\'s exceptions.'),

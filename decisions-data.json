@@ -8,6 +8,13 @@
   "reasons": "Accepted. The reader was right that the page did not say plainly what it is, and right that the way to send a correction was hard to find. The opening now follows their structure and is in the first person, and the form has a button at the top. Three things were not taken up. Their notes were written against version 9, so the lines about scores out of 10 and setting your own weights no longer apply. One sentence, about having first tried to make the case with rhetoric, was left out because the author had not confirmed it as his own words. The request for one line on who the author is was met only by \"I am one voter, and I prefer no party\".",
   "version": "28",
   "quote": null,
-  "challenges": []
+  "challenges": [
+   {
+    "id": "FT-261130-f0002",
+    "received": "30 November 2026",
+    "outcome": "changed",
+    "reasons": "The author took the new opening back after one version. He said the page had lost its continuity and that he could no longer see his own thought process in it, so it no longer felt like his. His own opening is restored. The button for sending a correction and the shorter row of links are kept, because the reader was right that the form was hard to find."
+   }
+  ]
  }
 ]
