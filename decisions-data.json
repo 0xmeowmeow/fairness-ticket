@@ -1,1 +1,13 @@
-[]
+[
+ {
+  "id": "FT-261130-f0001",
+  "received": "30 November 2026",
+  "decided": "30 November 2026",
+  "summary": "A reader could not find where to send feedback, and proposed a new opening for the page: a title that says what the page is, a short \"what this is\" paragraph, the rule, a \"why a ruler\" paragraph, how to read it, and the one ask. It was written in the first person. It reached the author directly, not through the form.",
+  "decision": "added",
+  "reasons": "Accepted. The reader was right that the page did not say plainly what it is, and right that the way to send a correction was hard to find. The opening now follows their structure and is in the first person, and the form has a button at the top. Three things were not taken up. Their notes were written against version 9, so the lines about scores out of 10 and setting your own weights no longer apply. One sentence, about having first tried to make the case with rhetoric, was left out because the author had not confirmed it as his own words. The request for one line on who the author is was met only by \"I am one voter, and I prefer no party\".",
+  "version": "28",
+  "quote": null,
+  "challenges": []
+ }
+]
