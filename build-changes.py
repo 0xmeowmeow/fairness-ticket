@@ -27,9 +27,16 @@ VERSIONS = [
     ('16', 'v16/index.html', '30 November 2026', 'Adds a disclaimer to the method: the page is not correct, takes a side, and is open to challenge.'),
     ('17', 'v17/index.html', '30 November 2026', 'States that choosing legal action over the open challenge process will be counted as an act.'),
     ('18', 'v18/index.html', '30 November 2026', 'A claim nobody has sent a correction for is treated as unchallenged. Adds a one-page record of what was done to be fair.'),
-    ('19', 'index.html', '30 November 2026', 'Restores one act on the author\'s own first-hand account, marked as his and on his responsibility.'),
+    ('19', 'v19/index.html', '30 November 2026', 'Restores one act on the author\'s own first-hand account, marked as his and on his responsibility.'),
+    ('20', 'index.html', '30 November 2026', 'Adds a count of what eleven of the thirteen people posted on Facebook, and one act for each who marked International Men\'s Day.'),
 ]
 NOTES = {
+ '20': [
+  ('New page: "What they posted", a count of recent Facebook posts by eleven of the thirteen people, sorted by a stated rule, with each post quoted and linked.', 'The author\'s instruction: read the politicians\' own public posts, pick anything that fits a stated rule, and say how it was counted. A politician\'s own page is treated as a source.'),
+  ('New act, +1, for four people: posting publicly to mark International Men\'s Day 2026. Applied to everyone who did it: Repacholi, Bell, O\'Brien and Kearney.', 'One mechanical rule applied the same way to all, whichever block they were in. No other post was turned into an act; the rest are shown as counts and quotes for the reader to weigh.'),
+  ('Steele-John\'s three acts now link to his own statement in place of a news report of it.', 'The statement was found on his page, and his own words are the stronger source.'),
+  ('Two pages could not be found and are not in the count of posts: Whitten\'s and Pocock\'s.', 'The addresses tried did not exist.'),
+ ],
  '19': [
   ('Restored against Dan Repacholi: not attending the action to end male suicide. His number goes from +2 back to +1.', 'The author witnessed it. His position: it is his page and his liability, so he is the one person who can put his own account on it, qualified and published as his. Nobody else\'s unsourced account is accepted.'),
   ('The act is marked as resting on the author\'s account, and links to a statement of that on the page.', 'So that a reader can see it is different in kind from every other act.'),
@@ -221,6 +228,12 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 20', [
+  ('Author', 'Check the politicians\' Facebook posts for Men\'s Day and for violence against women; they can be sorted by topic and counted. It does not have to be thorough: say what was picked and how it was counted. No need to show him first, since politicians are accountable for what they publish. Keep it unbiased.'),
+  ('AI', 'I read about fifty recent posts from each of eleven pages and counted them with a rule that a computer applies the same way to everyone. I added only one kind of act from it, a post marking International Men\'s Day, because it needs no judgment. It raises the number of one person in the lowest blocks as well as three in the higher ones.'),
+  ('AI', 'I did not turn the posts about violence into acts. Whether a post that names only women as victims moves away from the point is a judgment, and the author was not there to make it. The counts and the quotes are on the page instead. One post that names two men as victims of a killing is noted, because the word count would have missed it.'),
+  ('AI', 'Not captured: how many reactions each post had. The reader did not pick the numbers up.'),
  ]),
  ('Version 19', [
   ('Author', 'Asked which act he had witnessed himself. He is the one person who gets to decide that, because he owns the liability: it is his page. Other people do not get that. He can qualify the claim and publish it.'),
@@ -1006,6 +1019,32 @@ gb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
 (HERE/'bias').mkdir(exist_ok=True)
 (HERE/'bias'/'index.html').write_text(page('Fairness Ticket: the bias, and the job','Gamma bias: the pattern the Fairness Ticket documents, what the public record shows, and the narrow job of an office for men.',BASE+'bias/','\n'.join(gb)).replace('</head>','<style>blockquote{margin:.5rem 0;padding:.6rem 1rem;border-left:4px solid var(--muted);background:var(--surface);max-width:68ch}</style></head>',1))
 print('built bias/')
+
+# ---------------------------------------------------------------- what they posted
+_pj=json.loads((HERE/'posts.json').read_text())
+def _pl(x): return f'<a href="{E(x["link"])}">post</a>' if x['link'] else 'no direct link captured'
+pg=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · their own words</div><h1>What they posted</h1>',
+ f'<p class="lede">A count of recent public Facebook posts by people in the blocks, read on {_pj["read_on"]}. Each post that fits the rule is quoted and linked. Nothing here is scored.</p>',
+ f'<p class="note"><a href="{BASE}">Back to the count</a> · <a href="{BASE}bias/">The bias, and the job</a> · <a href="{BASE}submit/">Submit a post we missed</a></p></section>',
+ '<section id="rule"><h2>What was picked, and how it was counted</h2><ul>'
+ '<li><b>Who:</b> the thirteen people in the blocks. Two pages could not be found: '+' and '.join(_pj['not_found'])+'.</li>'
+ '<li><b>What:</b> the posts visible on each person\'s public page after scrolling back thirty screens. That gave between 46 and 58 posts each. The time covered differs from person to person.</li>'
+ '<li><b>About men:</b> a post counts if it contains any of: International Men\'s Day, Movember, men\'s health, men\'s mental health, male suicide, suicide, men\'s shed, prostate, "men and boys", or fathers together with mental health or depression.</li>'
+ '<li><b>About violence:</b> a post counts if it contains any of: violence against women, 16 Days of Activism, domestic violence, family violence, gender-based violence, sexual violence, elimination of violence, coercive control.</li>'
+ '<li><b>A word for men:</b> among the posts about violence, the number that contain the word men, man, male, boy, boys, father or dad. The sentences are quoted so the reader can see how the word is used.</li>'
+ '<li>The matching was done by computer, the same way for everyone. It is a sample and not a full search. Reactions and comment numbers were not captured.</li></ul></section>',
+ '<section id="table"><h2>The count</h2><p class="how"><b>How to read this:</b> each row is one person. "Read" is how many posts were looked at. The other columns are how many of those posts fit each rule above. A zero means none of the posts read fit the rule, not that the person has never posted on it.</p>'
+ '<div class="tw"><table><tr><th>Person</th><th>Read</th><th>About men</th><th>About violence</th><th>Of those, with a word for men</th></tr>'+''.join(f'<tr><td class="t"><a href="#q{i}">{E(o["name"])}</a></td><td>{o["read"]}</td><td>{len(o["men"])}</td><td>{len(o["violence"])}</td><td>{sum(1 for x in o["violence"] if x["men"])}</td></tr>' for i,o in enumerate(_pj['people']))+'</table></div></section>']
+for i,o in enumerate(_pj['people']):
+    b=f'<section id="q{i}"><h2>{E(o["name"])}</h2><p class="note"><a href="{E(o["page"])}">Their page</a> · {o["read"]} posts read</p>'
+    if not o['men'] and not o['violence']: b+='<p>None of the posts read fit either rule.</p>'
+    if o['men']: b+='<h3>About men</h3><ul>'+''.join(f'<li>"{E(x["quote"])}" ({_pl(x)})</li>' for x in o['men'])+'</ul>'
+    if o['violence']: b+='<h3>About violence</h3><ul>'+''.join(f'<li>"{E(x["quote"])}" ({_pl(x)})'+(('<br><span class="src">Sentences with a word for men: '+' '.join('"'+E(m)+'"' for m in x['men'])+'</span>') if x['men'] else '')+((' <br><span class="src">Note: '+E(x['note'])+'</span>') if x.get('note') else '')+'</li>' for x in o['violence'])+'</ul>'
+    pg.append(b+'</section>')
+pg.append(f'<footer>Missed a post, or think one is sorted wrongly? <a href="{BASE}submit/">Send it in</a>.</footer></div>')
+(HERE/'posts').mkdir(exist_ok=True)
+(HERE/'posts'/'index.html').write_text(page('Fairness Ticket: what they posted','A count of recent public Facebook posts by members of Parliament about men and about violence, quoted and linked.',BASE+'posts/','\n'.join(pg)).replace('</head>','<style>.src{color:var(--muted);font-size:.88rem}section ul{max-width:72ch}</style></head>',1))
+print('built posts/')
 
 # ---------------------------------------------------------------- what was done to be fair
 _dec=json.loads((HERE/'decisions-data.json').read_text())

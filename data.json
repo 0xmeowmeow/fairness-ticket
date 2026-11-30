@@ -1,5 +1,5 @@
 {
- "version": "19",
+ "version": "20",
  "date": "30 November 2026",
  "source": "https://meow-meow.io/fairness-ticket/",
  "method": "Each kind of act on the public record that moves toward the point counts +1; each that moves away counts -1. The number is the total. People with the same number share a block. People with nothing on the record about the point are not listed.",
@@ -14,27 +14,27 @@
     {
      "value": 1,
      "act": "Said publicly that he, a man, had experienced domestic violence.",
-     "source": "SBS, 19 October 2026",
-     "link": "https://www.sbs.com.au/news/article/greens-senator-jordon-steele-john-response-to-misbehaviour-allegations/ympu0y1z7"
+     "source": "his own statement, Facebook, October 2026",
+     "link": "https://www.facebook.com/JordonSteeleJohn/posts/pfbid0ns35nzddzx9tQgrNEQkSQuz8R3ieZtoCQSmYLTc4sAzKZisXDdT3HDLwz2S4J9whl"
     },
     {
      "value": 1,
      "act": "Said the processes that protect victims must not be turned into weapons, because survivors are then less likely to be believed.",
-     "source": "SBS, 19 October 2026",
-     "link": "https://www.sbs.com.au/news/article/greens-senator-jordon-steele-john-response-to-misbehaviour-allegations/ympu0y1z7"
+     "source": "his own statement, Facebook, October 2026",
+     "link": "https://www.facebook.com/JordonSteeleJohn/posts/pfbid0ns35nzddzx9tQgrNEQkSQuz8R3ieZtoCQSmYLTc4sAzKZisXDdT3HDLwz2S4J9whl"
     },
     {
      "value": 1,
      "act": "Asked for the allegations against himself to be investigated fairly and thoroughly, and said he would take part.",
-     "source": "SBS, 19 October 2026",
-     "link": "https://www.sbs.com.au/news/article/greens-senator-jordon-steele-john-response-to-misbehaviour-allegations/ympu0y1z7"
+     "source": "his own statement, Facebook, October 2026",
+     "link": "https://www.facebook.com/JordonSteeleJohn/posts/pfbid0ns35nzddzx9tQgrNEQkSQuz8R3ieZtoCQSmYLTc4sAzKZisXDdT3HDLwz2S4J9whl"
     }
    ]
   },
   {
    "name": "Dan Repacholi",
    "role": "Member for Hunter",
-   "number": 1,
+   "number": 2,
    "block": "B",
    "acts": [
     {
@@ -66,6 +66,12 @@
      "act": "Did not attend the action to end male suicide at Parliament House in November 2026. The reason given was that Parliament was not sitting. This act rests on the author's own account, and he takes responsibility for it.",
      "source": "the author's own account. His own post about International Men's Day shows him at a council event in Maitland: Facebook",
      "link": "https://meow-meow.io/fairness-ticket/#witness"
+    },
+    {
+     "value": 1,
+     "act": "Posted publicly to mark International Men's Day, 19 November 2026.",
+     "source": "their own post, Facebook",
+     "link": "https://www.facebook.com/DanRepacholi/posts/pfbid024Mj6tkM3ZAvgwpfEhR6scvHhMrHX2N3M9DXbNrhqKjJL6J5i5Shb2Q24ENmnzBXzl"
     }
    ]
   },
@@ -73,7 +79,7 @@
    "name": "Tyron Whitten",
    "role": "Senator, Western Australia",
    "number": 1,
-   "block": "B",
+   "block": "C",
    "acts": [
     {
      "value": 1,
@@ -86,7 +92,7 @@
   {
    "name": "Sean Bell",
    "role": "Senator, New South Wales",
-   "number": 1,
+   "number": 2,
    "block": "B",
    "acts": [
     {
@@ -94,6 +100,12 @@
      "act": "Said of Steele-John, a political opponent: \"People do deserve due process.\"",
      "source": "News24, October 2026",
      "link": "https://www.news24.com.au/politics/australian-politics/greens-leader-david-shoebridge-refuses-to-reveal-whether-jordon-steelejohn-inquiry-findings-will-be-made-public/news-story/65ee9e0341723f71329c776ac395eef8"
+    },
+    {
+     "value": 1,
+     "act": "Posted publicly to mark International Men's Day, 19 November 2026.",
+     "source": "their own post, Facebook",
+     "link": "https://www.facebook.com/SeanBell.PHON/posts/pfbid037csrSYeY4JeKaSd5BbvCZ7wgRffULxeBR3pqtuXMncshDFecVMHPZC8KWxXCfVeGl"
     }
    ]
   },
@@ -101,7 +113,7 @@
    "name": "Nick McKim",
    "role": "Senator, Tasmania",
    "number": 1,
-   "block": "B",
+   "block": "C",
    "acts": [
     {
      "value": 1,
@@ -114,7 +126,7 @@
   {
    "name": "Llew O'Brien",
    "role": "Member for Wide Bay",
-   "number": 1,
+   "number": 2,
    "block": "B",
    "acts": [
     {
@@ -122,6 +134,12 @@
      "act": "Took the role of Shadow Special Envoy for Men and Boys, May 2026.",
      "source": "announcement, 1 May 2026",
      "link": "https://dantehan.com.au/2026/05/01/coalition-announces-new-position-to-address-challenges-facing-men-boys-and-fathers/"
+    },
+    {
+     "value": 1,
+     "act": "Posted publicly to mark International Men's Day, 19 November 2026.",
+     "source": "their own post, Facebook",
+     "link": "https://www.facebook.com/llewobrienLNP/posts/pfbid0RjhWj4WKhBhpou7BfXgmPFqua45wcxDLfh7XqievWfW7ow76RiSNrX7MEwp2QNDEl"
     }
    ]
   },
@@ -129,7 +147,7 @@
    "name": "Pauline Hanson",
    "role": "Senator, Queensland",
    "number": 1,
-   "block": "B",
+   "block": "C",
    "acts": [
     {
      "value": 1,
@@ -155,7 +173,7 @@
    "name": "David Pocock",
    "role": "Senator, Australian Capital Territory",
    "number": 0,
-   "block": "C",
+   "block": "D",
    "acts": [
     {
      "value": 1,
@@ -174,7 +192,7 @@
   {
    "name": "Ged Kearney",
    "role": "Assistant Minister",
-   "number": -1,
+   "number": 0,
    "block": "D",
    "acts": [
     {
@@ -182,6 +200,12 @@
      "act": "In announcing the $217.6 million package, named men only as the source of violence: \"tragically taken by men's violence\".",
      "source": "New England Times, 25 November 2026",
      "link": "https://www.netimes.com.au/2026/11/25/217m-push-to-end-violence-against-women/"
+    },
+    {
+     "value": 1,
+     "act": "Posted publicly to mark International Men's Day, 19 November 2026.",
+     "source": "their own post, Facebook",
+     "link": "https://www.facebook.com/GedKearneyLabor/posts/pfbid08Rqfz8yx7vRnjkna1rB6eRuH3y5tDJhx5FqxAbafV1vokgsLcawjxayURUaBT4Epl"
     }
    ]
   },
@@ -189,7 +213,7 @@
    "name": "Tanya Plibersek",
    "role": "Minister",
    "number": -1,
-   "block": "D",
+   "block": "E",
    "acts": [
     {
      "value": -1,
@@ -203,7 +227,7 @@
    "name": "Anthony Albanese",
    "role": "Prime Minister",
    "number": -1,
-   "block": "D",
+   "block": "E",
    "acts": [
     {
      "value": -1,
@@ -217,7 +241,7 @@
    "name": "Penny Wong",
    "role": "Senator, South Australia",
    "number": -1,
-   "block": "D",
+   "block": "E",
    "acts": [
     {
      "value": -1,
@@ -231,7 +255,7 @@
    "name": "David Shoebridge",
    "role": "Senator, New South Wales",
    "number": -2,
-   "block": "E",
+   "block": "F",
    "acts": [
     {
      "value": -1,
