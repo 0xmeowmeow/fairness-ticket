@@ -174,6 +174,7 @@ SAID = [
  ('Version 10', [
   ('Author', 'There is too much drift. Pick a single point and reject anything that does not address it directly: a strong coherent stance backed by evidence, with one suggested ask as a solution. Everything else gets archived.'),
   ('Author', 'The more the site drifts, the more people can pull it away through the submission form. Rejecting something as not relevant is a strong defence, and he has to hold to it too.'),
+  ('Author', 'The rule covers the questions page too. The question about him can be answered "it is not relevant": even if nothing had happened to him the issue would still exist, and anything that aims to take away from that is not relevant.'),
   ('AI', 'I archived the exchange page and ten questions, and put the point, the evidence and the ask at the top. Two of the six scoring dimensions, power answerable to citizens and conduct integrity, do not address the point directly either. Removing them changes the order, so I have not done it without the author seeing the result first.'),
  ]),
  ('Version 7', [
@@ -658,6 +659,10 @@ FAQ = [
  ('ai', 'The scores were drafted by an AI. Why should anyone trust them?',
   ['You should not take them on trust. The page says <a href="'+BASE+'#record">where the AI leaned</a> while building it, with the evidence, and that <a href="'+BASE+'#calibration">its calibration has not been checked</a>.',
    'Three things let you check instead of trust. Every score is tied to a cited source. <a href="'+BASE+'try/">You can change any weight or score</a> and see what happens to the order. And <a href="'+REPO+'">all the code and data are public</a>.']),
+ ('author', 'What happened to the author? Why won\'t he say?',
+  ['It is not relevant. The issue exists whatever did or did not happen to the author, and the evidence for it is public. Anything that aims to take attention away from the issue is not relevant.']),
+ ('relevance', 'Why is my question not answered here?',
+  ['This site makes one point: men\'s and women\'s lives should be valued equally, and an office for men, next to the Office for Women, is the ask. A question that does not address that point is not relevant, and the answer to it is the same every time. The same rule applies to <a href="'+BASE+'submit/">submissions</a>, and to the author.']),
  ('wrong', 'I think a score is wrong. What can I do?',
   ['<a href="'+BASE+'submit/">Send it in</a>, with what should change and how it can be checked. The decision is posted on the <a href="'+BASE+'decisions/">decisions page</a> whichever way it goes, and a decision not to add something can be challenged by anyone.',
    'Evidence is applied the same whichever party it raises or lowers.']),
