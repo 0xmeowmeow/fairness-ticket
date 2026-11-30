@@ -17,9 +17,16 @@ VERSIONS = [
     ('6', 'v6/index.html', '30 November 2026', 'Sets out what is and is not supported about where the letter against Steele-John came from.'),
     ('7', 'v7/index.html', '30 November 2026', 'Withdraws a suggested link between the letter and the leadership ballot. Moves the affair to its own page.'),
     ('8', 'v8/index.html', '30 November 2026', 'Narrows the site to the ranking and the case for an office for men. Side pages are archived.'),
-    ('9', 'index.html', '1 December 2026', 'Says who the argument includes: trans men and trans women.'),
+    ('9', 'v9/index.html', '30 November 2026', 'Says who the argument includes: trans men and trans women.'),
+    ('10', 'index.html', '30 November 2026', 'Opens with the one point, the evidence for it and the one ask. Everything that does not address the point is archived.'),
 ]
 NOTES = {
+ '10': [
+  ('New opening section: the point, the evidence and the ask.', 'The author asked for a single point, backed by evidence, with one suggested ask as the solution. No score changed.'),
+  ('Archived: the page on the exchange between two senators, and ten of the questions on the questions page.', 'The author judged that the site had drifted, and that anything not addressing the point directly should go. Archived pages stay readable and are no longer linked.'),
+  ('New rule on the submission form: a submission that does not address the point is declined as not relevant.', 'The author\'s rule, which he says binds him as well.'),
+  ('Corrected: version 9 was dated 1 December 2026. It was published on 30 November 2026.', 'The AI\'s dating error.'),
+ ],
  '9': [
   ('Added under "What this page is after": a statement that trans men and trans women both need support and are at least partly under this argument\'s umbrella.', 'The author\'s own statement, added at his request. No score changed.'),
   ('Added to the same section: intersex people need representation; whether trans and intersex people want their own office or a place in this one is theirs to decide.', 'The author\'s own statement. He will support those fights where warranted and does not claim to lead them.'),
@@ -163,6 +170,11 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 10', [
+  ('Author', 'There is too much drift. Pick a single point and reject anything that does not address it directly: a strong coherent stance backed by evidence, with one suggested ask as a solution. Everything else gets archived.'),
+  ('Author', 'The more the site drifts, the more people can pull it away through the submission form. Rejecting something as not relevant is a strong defence, and he has to hold to it too.'),
+  ('AI', 'I archived the exchange page and ten questions, and put the point, the evidence and the ask at the top. Two of the six scoring dimensions, power answerable to citizens and conduct integrity, do not address the point directly either. Removing them changes the order, so I have not done it without the author seeing the result first.'),
  ]),
  ('Version 7', [
   ('Author', 'Said the suggestion had come from a party supporter, a woman who strongly supports women and who saw the affair as gender being used as a weapon. Said that if the source could not be found the claim would not be made, even as circumstantial: "I am not going around inventing conspiracies."'),
@@ -396,6 +408,7 @@ PHP_BODY=r'''<div class="wrap">
 <?php else: ?>
 <h1>Submit something for evaluation</h1>
 <p class="lede">If the ranking is missing evidence, has a fact wrong, leaves someone out, or weighs something badly, send it here.</p>
+<p><b>One rule on relevance.</b> This site makes one point: men's and women's lives should be valued equally, and an office for men, next to the Office for Women, is the ask. A submission that does not address that point directly is declined as not relevant. The author holds himself to the same rule.</p>
 <p class="note"><a href="__BASE__">Back to the ranking</a> · <a href="__BASE__decisions/">Decisions so far</a></p>
 </section>
 <section><h2>What happens to it</h2>
@@ -701,9 +714,19 @@ FAQ_COMMENTS = [
   ['What he has to say about trans and intersex people is on the ranking, under <a href="'+BASE+'#after">who this includes</a>. This page is about one thing, and that is not it.']),
 ]
 
+FAQ_OFF = {'centrist','joyce','racist','whathappened','whysay','whynotgreens','sides','speech','limits','nobetter'}
+FAQ_OLD = [x for x in FAQ+FAQ_COMMENTS if x[0] in FAQ_OFF]
+FAQ = [x for x in FAQ if x[0] not in FAQ_OFF]; FAQ_COMMENTS = [x for x in FAQ_COMMENTS if x[0] not in FAQ_OFF]
+ob=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · questions · archived</div><h1>Archived questions</h1><p class="lede">Questions and answers that were on the questions page until 30 November 2026. They do not address the point of the ranking directly.</p></section>']
+for i,q,ps_ in FAQ_OLD:
+    ob.append(f'<section id="{i}"><h2>{E(q)}</h2>'+''.join(f'<p>{x}</p>' for x in ps_)+'</section>')
+ob.append('<footer>This page is archived and is no longer being added to.</footer></div>')
+op=page('Fairness Ticket: archived questions','Archived questions from the Fairness Ticket questions page.',BASE+'faq/archive/','\n'.join(ob)).replace('href="#centrist"','href="'+BASE+'faq/archive/#centrist"')
+(HERE/'faq'/'archive').mkdir(exist_ok=True)
+(HERE/'faq'/'archive'/'index.html').write_text(archived(op,'These questions were removed from the questions page on 30 November 2026.'))
 fb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · questions</div><h1>Questions people ask</h1>',
  '<p class="lede">Short answers to the things this page gets asked, starting with the obvious one: why the order looks the way it does.</p>',
- f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}exchange/">One exchange, read in layers</a> · <a href="{BASE}try/">Try your own weights</a> · <a href="{BASE}submit/">Submit evidence or a correction</a></p>',
+ f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}try/">Try your own weights</a> · <a href="{BASE}submit/">Submit evidence or a correction</a></p>',
  '<ul>'+''.join(f'<li><a href="#{i}">{E(q)}</a></li>' for i,q,_ in FAQ)+'</ul><p><b>Raised in the comments</b></p><ul>'+''.join(f'<li><a href="#{i}">{E(q)}</a></li>' for i,q,_ in FAQ_COMMENTS)+'</ul></section>']
 for i,q,ps_ in FAQ:
     fb.append(f'<section id="{i}"><h2>{E(q)}</h2>'+''.join(f'<p>{x}</p>' for x in ps_)+'</section>')
@@ -858,7 +881,7 @@ xb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
  f'<footer>Sources: <a href="https://www.hrlc.org.au/case-summaries/2024-11-25-faruqi-v-hanson">summary of Faruqi v Hanson [2024] FCA 1264</a>; <a href="https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2026/2026fcafc0096">Hanson v Faruqi [2026] FCAFC 96</a>; <a href="https://scanloninstitute.org.au/mapping-social-cohesion-2025/">Mapping Social Cohesion 2025</a>; <a href="https://www.abc.net.au/news/2026-11-29/greens-celebrate-historic-victorian-success/107438624">ABC on the Victorian result</a>.</footer></div>']
 xp=page('Fairness Ticket: one exchange','The 2022 exchange between Pauline Hanson and Mehreen Faruqi, read in layers: race, class, power, the Australian dream and what came after.',BASE+'exchange/','\n'.join(xb))
 xp=xp.replace('</head>','<style>blockquote{margin:0;padding:.7rem 1rem;border-left:4px solid var(--muted);background:var(--surface);max-width:68ch;font-style:italic}ol{margin:0;padding-left:1.3rem;max-width:68ch;display:flex;flex-direction:column;gap:.45rem}</style></head>',1)
-(HERE/'exchange'/'index.html').write_text(xp)
+(HERE/'exchange'/'index.html').write_text(archived(xp,'This page reads one 2022 exchange between two senators. It was archived on 30 November 2026.'))
 print('built exchange/')
 
 

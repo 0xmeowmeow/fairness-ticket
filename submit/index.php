@@ -148,6 +148,7 @@ button{align-self:flex-start;font:inherit;font-weight:600;background:var(--accen
 <?php else: ?>
 <h1>Submit something for evaluation</h1>
 <p class="lede">If the ranking is missing evidence, has a fact wrong, leaves someone out, or weighs something badly, send it here.</p>
+<p><b>One rule on relevance.</b> This site makes one point: men's and women's lives should be valued equally, and an office for men, next to the Office for Women, is the ask. A submission that does not address that point directly is declined as not relevant. The author holds himself to the same rule.</p>
 <p class="note"><a href="https://meow-meow.io/fairness-ticket/">Back to the ranking</a> · <a href="https://meow-meow.io/fairness-ticket/decisions/">Decisions so far</a></p>
 </section>
 <section><h2>What happens to it</h2>
