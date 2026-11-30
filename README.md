@@ -8,7 +8,7 @@ Everything served on that site under `/fairness-ticket/` is in this repository, 
 
 ## How the ranking is made
 
-Each party gets a score from 0 to 10 on six dimensions. Each dimension has a weight. A party's score is the weighted average. A person's score is their party's score plus a personal adjustment.
+Each kind of act on the public record that moves toward the point counts +1, and each that moves away counts -1. A person's number is the total. People with the same number share a lettered block. No party is named. People with nothing on the record about the point are not listed. Versions 1 to 11 ranked by party on six weighted dimensions; they are kept under `v1/` to `v11/`.
 
 | Dimension | Weight |
 |---|---|
@@ -21,7 +21,7 @@ Each party gets a score from 0 to 10 on six dimensions. Each dimension has a wei
 
 The scores are judgments from the evidence cited on the page. They were drafted by an AI model (Claude) and accepted or corrected by the author. The page says where that process leaned, and that it has not been independently calibrated.
 
-All the numbers are in [`data.json`](data.json). To see how a different set of weights or scores changes the order, use <https://meow-meow.io/fairness-ticket/try/>.
+Every act and its source is in [`data.json`](data.json). The data behind version 11's party scores is in [`data-v11.json`](data-v11.json).
 
 ## What is here
 
@@ -30,8 +30,8 @@ All the numbers are in [`data.json`](data.json). To see how a different set of w
 | `index.html` | The current ranking, with its evidence, limits, glossary and sources |
 | `v1/`, `v2/`, ... | Every earlier published version, exactly as it was |
 | `changes/` | The change record: what changed between versions, why, and what was said at each step |
-| `try/` | Change the weights and scores yourself |
-| `data.json` | The scores, weights and adjustments as data |
+| `try/` | Archived: change the weights and scores of version 11 |
+| `data.json` | Each person's acts, number and block, as data |
 | `submit/index.php` | The form for sending evidence, corrections or challenges |
 | `decisions/` | Decisions on submissions |
 | `decisions-data.json` | The decisions as data |
@@ -39,7 +39,7 @@ All the numbers are in [`data.json`](data.json). To see how a different set of w
 
 ## Checking it
 
-- **The ranking follows from the data.** `build-changes.py` reads the party scores out of `index.html`, applies the weights, and stops with an error if the result does not match the published order.
+- **The count follows from the data.** Each person's number is the sum of the acts listed for them in `data.json`.
 - **The change record follows from the pages.** The differences between versions are computed from the archived pages themselves, not written by hand. The reasons and the quoted remarks are in the script, where they can be read.
 - **This repository records changes from 30 November 2026 onward.** Its earlier history was reset on that date when the author withdrew some material. The published versions of the ranking and the change record are unaffected.
 

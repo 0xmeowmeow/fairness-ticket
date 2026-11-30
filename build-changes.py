@@ -19,9 +19,18 @@ VERSIONS = [
     ('8', 'v8/index.html', '30 November 2026', 'Narrows the site to the ranking and the case for an office for men. Side pages are archived.'),
     ('9', 'v9/index.html', '30 November 2026', 'Says who the argument includes: trans men and trans women.'),
     ('10', 'v10/index.html', '30 November 2026', 'Opens with the one point, the evidence for it and the one ask. Everything that does not address the point is archived.'),
-    ('11', 'index.html', '30 November 2026', 'Names the pattern the evidence shows, gamma bias, and makes removing it the job of the office for men.'),
+    ('11', 'v11/index.html', '30 November 2026', 'Names the pattern the evidence shows, gamma bias, and makes removing it the job of the office for men.'),
+    ('12', 'index.html', '30 November 2026', 'Removes party from the page. People are grouped in lettered blocks by a count of recorded acts.'),
 ]
 NOTES = {
+ '12': [
+  ('Party names, party colours, the party score table and the party-by-party evidence are removed.', 'The author\'s decision: party is what drives the tribal reading of the page and has no bearing on the point.'),
+  ('The score out of 10 on six dimensions is replaced by a count: +1 for each kind of recorded act toward the point, −1 for each away from it. People with the same number share a lettered block.', 'Proposed by the AI when party scores had nothing left to stand on. The author accepted it as fair to the purpose while saying it strips nuance that matters to him.'),
+  ('Only people with something on the record about the point are listed. The rows for "all other" members, and people credited only for votes on other matters, are gone.', 'The author\'s rule. He holds that not commenting is not neutral, and chose to leave those people out instead of counting it against them.'),
+  ('Removed: the sections on how criticism is handled, the two new laws, and how the ranking turns into a voting preference.', 'They do not address the point directly.'),
+  ('Four people who previously carried only a party score now have a number of their own: Albanese, Kearney, Plibersek and Wong.', 'Each rests on a statement already cited on earlier versions.'),
+  ('The page for changing weights and scores is archived with version 11\'s data.', 'It was built on the six dimensions and the party table, which no longer exist.'),
+ ],
  '11': [
   ('New page linked from the ask: "The bias, and the job", on gamma bias.', 'The author found the term and judged it directly relevant: it is both the reason for an office for men and its job. No score changed.'),
   ('The page uses gamma bias as a name for a pattern and measures the pattern from official sources. It does not use the theory as evidence.', 'The AI checked the theory\'s standing: a 2019 book chapter, criticised in print, with no independent test found. The page says so.'),
@@ -176,6 +185,14 @@ SAID = [
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
  ]),
+ ('Version 12', [
+  ('Author', 'Remove anything that claims anything about any party. Put people in blocks with names in a drop-down, call each block by a name with no connection to a party, and mix everyone who shares a number. The point is to reject what drives the tribalism: a group that does the same thing is not the same party.'),
+  ('AI', 'I agreed, and suggested naming each block by what its members did, because a neutral letter is decoded in seconds and then looks like hiding.'),
+  ('Author', 'Keep the letters. If people want to talk about it they can call it block C, until there is enough data that the blocks stop making sense. People with nothing found are not in the ranking: not commenting is not neutral, but leaving them out is kinder.'),
+  ('AI', 'With party gone, a party score has nowhere to sit, so each person has to be counted on their own record. I proposed a plain count of kinds of act, +1 or −1. Its weakness is that asking for an office for men counts the same as taking a job title.'),
+  ('Author', 'Does not like it, and accepts it as the way to do this. It strips nuance that is important to him, and it is fair to the purpose.'),
+  ('AI', 'Three consequences I pointed out before building: the "all other" rows disappear; Barnaby Joyce drops out, because his floor-crossings were on other matters; and six recorded acts have no source link and are marked as needing one.'),
+ ]),
  ('Version 11', [
   ('Author', 'Found gamma bias and judged it directly relevant. His reading: it exists now and is driving Labor\'s actions. Nobody is trying to harm men; they are working from a model that creates harm through actions meant to help. Removing the bias is both the reason for the office for men and its sole job until it is gone. It is narrow and measurable, it respects Labor\'s efforts, and it does not call for women to be less safe.'),
   ('AI', 'It is a published name for the pattern the page already documents. It is a framework and not a finding: I found no independent test of it, most favourable material comes from one centre, and it has been criticised in print. I advised using it as a label and keeping the Bureau of Statistics and the national plan as the evidence, so that a critic who attacks the theory still has to answer the numbers.'),
@@ -259,7 +276,7 @@ def scores(path):
     t=(HERE/path).read_text()
     return [(html.unescape(n), float(sc)) for n,sc in re.findall(r'<div class="who"><b>(.*?)</b>.*?<div class="sc">([\d.]+)</div>', t)]
 E=html.escape
-cur=(HERE/'index.html').read_text()
+cur=(HERE/'index.html').read_text(); cur11=(HERE/'v11'/'index.html').read_text()
 style=cur[cur.index('<style>'):cur.index('</style>')+8]
 fonts=re.search(r'<link rel="stylesheet" href="https://fonts[^>]+>',cur).group(0)
 extra='''<style>
@@ -507,19 +524,19 @@ ROSTER = [  # name, role, colour class, party row in the table, personal adjustm
  ('All other Labor','','alp','Labor',0,''),
  ('David Shoebridge','Greens leader','grn','Greens',-0.7,'Announced a leave of absence Steele-John says he never agreed to.'),
 ]
-tbl=cur[cur.index('<h3>Party scores</h3>'):]; tbl=tbl[:tbl.index('</table>')]
+tbl=cur11[cur11.index('<h3>Party scores</h3>'):]; tbl=tbl[:tbl.index('</table>')]
 PARTIES=[(html.unescape(n),[int(x) for x in re.findall(r'<td class="n">(\d+)</td>',rest)]) for n,rest in re.findall(r'<tr><td class="t">(.*?)</td>(.*?)</tr>',tbl)]
 assert len(PARTIES)==9 and all(len(v)==6 for _,v in PARTIES), PARTIES
 pmap=dict(PARTIES); Wd=[d[2] for d in DIMS]
-shown=dict(scores('index.html'))
+shown=dict(scores('v11/index.html'))
 for n,r,c_,pk,adj,why in ROSTER:   # the default weights must reproduce the published ranking exactly
     v=sum(a*b for a,b in zip(pmap[pk],Wd))/sum(Wd)+adj
     assert abs(round(v+1e-9,1)-shown[n])<0.051, (n,v,shown[n])
-DATA={'version':VERSIONS[-1][0],'date':VERSIONS[-1][2],'source':BASE,
+DATA={'version':'11','date':'30 November 2026','source':BASE,
       'dimensions':[{'name':a,'short':b,'weight':w,'means':m} for a,b,w,m in DIMS],
       'parties':[{'name':n,'scores':v} for n,v in PARTIES],
       'people':[{'name':n,'role':r,'colour':c_,'party':pk,'adjustment':adj,'reason':why} for n,r,c_,pk,adj,why in ROSTER]}
-(HERE/'data.json').write_text(json.dumps(DATA,indent=1,ensure_ascii=False))
+(HERE/'data-v11.json').write_text(json.dumps(DATA,indent=1,ensure_ascii=False))
 TRY_CSS='''<style>
 .ctl{display:grid;grid-template-columns:minmax(0,1fr) 9rem 2.2rem;gap:.25rem .8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--line)}
 .ctl label{font-weight:600}.ctl small{grid-column:1 / -1;color:var(--muted);font-size:.84rem}
@@ -634,7 +651,7 @@ load(); controls(); draw();
 tp=page('Fairness Ticket: your own weights','Change the weights and scores behind the Fairness Ticket ranking and see how the order changes.',BASE+'try/',
         TRY_BODY.replace('__BASE__',BASE).replace('__REPO__',REPO).replace('__VER__',DATA['version']).replace('__DATE__',DATA['date']).replace('__DATA__',json.dumps(DATA,ensure_ascii=False).replace('</','<\\/')))
 tp=tp.replace('</head>',TRY_CSS+'</head>',1)
-(HERE/'try'/'index.html').write_text(tp)
+(HERE/'try'/'index.html').write_text(archived(tp,'This page changes the weights and scores of version 11, which ranked by party on six dimensions. The current page counts recorded acts instead.'))
 print('built try/ and data.json from', len(PARTIES), 'party rows; default weights reproduce the published ranking')
 
 # ---------------------------------------------------------------- questions people ask
@@ -669,12 +686,12 @@ FAQ = [
    'What it asks for is an office for men standing next to the Office for Women, not in place of it and not against it.']),
  ('worse', 'Is it saying men have it worse?',
   ['No. It says men are also harmed, in numbers the Bureau of Statistics has measured, and that almost nothing is built for them. Both things are true at once: women are harmed more often by partners, and about 1.5 million men have been harmed too. The rule asks for proportion with a floor for every group: neither equal nor nothing.']),
- ('ai', 'The scores were drafted by an AI. Why should anyone trust them?',
-  ['You should not take them on trust. The page says <a href="'+BASE+'#record">where the AI leaned</a> while building it, with the evidence, and that <a href="'+BASE+'#calibration">its calibration has not been checked</a>.',
-   'Three things let you check instead of trust. Every score is tied to a cited source. <a href="'+BASE+'try/">You can change any weight or score</a> and see what happens to the order. And <a href="'+REPO+'">all the code and data are public</a>.']),
- ('wrong', 'I think a score is wrong. What can I do?',
+ ('ai', 'The count was drafted by an AI. Why should anyone trust it?',
+  ['You should not take it on trust. The page says <a href="'+BASE+'#record">where the AI leaned</a> while building it, with the evidence, and that <a href="'+BASE+'#calibration">its calibration has not been checked</a>.',
+   'Two things let you check instead of trust. Every act counted is listed with its source, or marked as needing one. And <a href="'+REPO+'">all the code and data are public</a>.']),
+ ('wrong', 'I think something is counted wrongly. What can I do?',
   ['<a href="'+BASE+'submit/">Send it in</a>, with what should change and how it can be checked. The decision is posted on the <a href="'+BASE+'decisions/">decisions page</a> whichever way it goes, and a decision not to add something can be challenged by anyone.',
-   'Evidence is applied the same whichever party it raises or lowers.']),
+   'Evidence is applied the same whoever it raises or lowers.']),
  ('reasons', 'Why might a decision be posted without reasons?',
   ['The author reserves that right and says so up front. A decision without reasons is still listed, still dated, and can still be challenged.']),
  ('vote', 'Is this telling me how to vote?',
@@ -728,11 +745,11 @@ FAQ_COMMENTS = [
   ['What he has to say about trans and intersex people is on the ranking, under <a href="'+BASE+'#after">who this includes</a>. This page is about one thing, and that is not it.']),
 ]
 
-FAQ_OFF = {'centrist','joyce','racist','whathappened','whysay','whynotgreens','sides','speech','limits','nobetter'}
+FAQ_OFF = {'centrist','joyce','racist','whathappened','whysay','whynotgreens','sides','speech','limits','nobetter','random','onenation','stunt','nopolicy','already','twoway','words','vote','change'}
 FAQ_OLD = [x for x in FAQ+FAQ_COMMENTS if x[0] in FAQ_OFF]
 FAQ = [x for x in FAQ if x[0] not in FAQ_OFF]; FAQ_COMMENTS = [x for x in FAQ_COMMENTS if x[0] not in FAQ_OFF]
 NR = ["It's not relevant."]
-FAQ_COMMENTS += [('author', "What happened to the author? Why won't he say?", NR)] + [(i,q,NR) for i,q,_ in FAQ_OLD if i in ('centrist','joyce','racist','whynotgreens','speech','limits','nobetter')]
+FAQ_COMMENTS += [('author', "What happened to the author? Why won't he say?", NR)] + [(i,q,NR) for i,q,_ in FAQ_OLD if i in ('centrist','racist','whynotgreens')]
 ob=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · questions · archived</div><h1>Archived questions</h1><p class="lede">Questions and answers that were on the questions page until 30 November 2026. They do not address the point of the ranking directly.</p></section>']
 for i,q,ps_ in FAQ_OLD:
     ob.append(f'<section id="{i}"><h2>{E(q)}</h2>'+''.join(f'<p>{x}</p>' for x in ps_)+'</section>')
@@ -741,8 +758,8 @@ op=page('Fairness Ticket: archived questions','Archived questions from the Fairn
 (HERE/'faq'/'archive').mkdir(exist_ok=True)
 (HERE/'faq'/'archive'/'index.html').write_text(archived(op,'These questions were removed from the questions page on 30 November 2026.'))
 fb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · questions</div><h1>Questions people ask</h1>',
- '<p class="lede">Short answers to the things this page gets asked, starting with the obvious one: why the order looks the way it does.</p>',
- f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}try/">Try your own weights</a> · <a href="{BASE}submit/">Submit evidence or a correction</a></p>',
+ '<p class="lede">Short answers to the things this page gets asked.</p>',
+ f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}submit/">Submit evidence or a correction</a></p>',
  '<ul>'+''.join(f'<li><a href="#{i}">{E(q)}</a></li>' for i,q,_ in FAQ)+'</ul><p><b>Raised in the comments</b></p><ul>'+''.join(f'<li><a href="#{i}">{E(q)}</a></li>' for i,q,_ in FAQ_COMMENTS)+'</ul></section>']
 for i,q,ps_ in FAQ:
     fb.append(f'<section id="{i}"><h2>{E(q)}</h2>'+''.join(f'<p>{x}</p>' for x in ps_)+'</section>')

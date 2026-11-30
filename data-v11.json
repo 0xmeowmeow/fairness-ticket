@@ -1,0 +1,298 @@
+{
+ "version": "11",
+ "date": "30 November 2026",
+ "source": "https://meow-meow.io/fairness-ticket/",
+ "dimensions": [
+  {
+   "name": "Push toward equal value of lives",
+   "short": "Equal value",
+   "weight": 3,
+   "means": "Measured against today's default, which treats women as the only victims: does this party move the system toward counting men too?"
+  },
+  {
+   "name": "One standard for both sexes",
+   "short": "One standard",
+   "weight": 3,
+   "means": "The same conduct gets the same judgment whoever does it. Women held accountable as full agents; messaging addressed to everyone."
+  },
+  {
+   "name": "Men in crisis: help as help",
+   "short": "Men in crisis",
+   "weight": 2,
+   "means": "Services, roles or funding that support men directly, not only perpetrator programs."
+  },
+  {
+   "name": "Fair process",
+   "short": "Fair process",
+   "weight": 2,
+   "means": "Natural justice in family law, complaints and the party's treatment of its own accused members. Room to dissent."
+  },
+  {
+   "name": "Power answerable to citizens",
+   "short": "Answerable",
+   "weight": 2,
+   "means": "Citizens can see, criticise and repeal what government does: referenda, free political speech, transparency."
+  },
+  {
+   "name": "Conduct integrity",
+   "short": "Conduct",
+   "weight": 1,
+   "means": "Record on expenses, donations and disclosure."
+  }
+ ],
+ "parties": [
+  {
+   "name": "Jordon Steele-John, own record",
+   "scores": [
+    9,
+    9,
+    7,
+    8,
+    5,
+    5
+   ]
+  },
+  {
+   "name": "One Nation",
+   "scores": [
+    9,
+    6,
+    7,
+    6,
+    6,
+    3
+   ]
+  },
+  {
+   "name": "David Pocock",
+   "scores": [
+    5,
+    4,
+    6,
+    5,
+    8,
+    8
+   ]
+  },
+  {
+   "name": "Community independents",
+   "scores": [
+    5,
+    5,
+    5,
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "Jacqui Lambie",
+   "scores": [
+    5,
+    5,
+    6,
+    5,
+    5,
+    7
+   ]
+  },
+  {
+   "name": "Nationals",
+   "scores": [
+    4,
+    5,
+    5,
+    6,
+    4,
+    4
+   ]
+  },
+  {
+   "name": "Liberals",
+   "scores": [
+    4,
+    5,
+    5,
+    5,
+    2,
+    4
+   ]
+  },
+  {
+   "name": "Greens",
+   "scores": [
+    2,
+    2,
+    3,
+    2,
+    6,
+    5
+   ]
+  },
+  {
+   "name": "Labor",
+   "scores": [
+    2,
+    2,
+    6,
+    2,
+    1,
+    4
+   ]
+  }
+ ],
+ "people": [
+  {
+   "name": "Jordon Steele-John",
+   "role": "Greens senator, Western Australia",
+   "colour": "grn",
+   "party": "Jordon Steele-John, own record",
+   "adjustment": 1.5,
+   "reason": "Publicly contradicted his own leader over a leave of absence he says he never agreed to."
+  },
+  {
+   "name": "Tyron Whitten",
+   "role": "One Nation senator, Western Australia",
+   "colour": "on",
+   "party": "One Nation",
+   "adjustment": 0.8,
+   "reason": "Asked for an office for men by name five times in 2026."
+  },
+  {
+   "name": "Sean Bell",
+   "role": "One Nation senator, New South Wales",
+   "colour": "on",
+   "party": "One Nation",
+   "adjustment": 0.3,
+   "reason": "Said an opponent deserves due process."
+  },
+  {
+   "name": "Barnaby Joyce",
+   "role": "One Nation member for New England",
+   "colour": "on",
+   "party": "One Nation",
+   "adjustment": 0.3,
+   "reason": "Voted against his own party 28 times as a Nationals senator."
+  },
+  {
+   "name": "Pauline Hanson, Malcolm Roberts, David Farley",
+   "role": "One Nation",
+   "colour": "on",
+   "party": "One Nation",
+   "adjustment": 0,
+   "reason": ""
+  },
+  {
+   "name": "Leah Blyth",
+   "role": "One Nation senator, South Australia",
+   "colour": "on",
+   "party": "One Nation",
+   "adjustment": -0.3,
+   "reason": "Said she was \"not completely across\" her new party's policies."
+  },
+  {
+   "name": "Pat Conaghan",
+   "role": "Nationals member for Cowper",
+   "colour": "nat",
+   "party": "Nationals",
+   "adjustment": 1.0,
+   "reason": "Voted against his party on the gambling advertising bill."
+  },
+  {
+   "name": "Llew O'Brien",
+   "role": "Coalition member for Wide Bay",
+   "colour": "nat",
+   "party": "Nationals",
+   "adjustment": 1.0,
+   "reason": "Shadow Special Envoy for Men and Boys."
+  },
+  {
+   "name": "David Pocock",
+   "role": "Independent senator, Australian Capital Territory",
+   "colour": "ind",
+   "party": "David Pocock",
+   "adjustment": 0,
+   "reason": ""
+  },
+  {
+   "name": "Community independents",
+   "role": "Haines, Wilkie, Chaney, Ryan, Scamps, Boele, Spender, Steggall",
+   "colour": "ind",
+   "party": "Community independents",
+   "adjustment": 0,
+   "reason": ""
+  },
+  {
+   "name": "Jacqui Lambie",
+   "role": "Senator, Tasmania",
+   "colour": "ind",
+   "party": "Jacqui Lambie",
+   "adjustment": 0,
+   "reason": ""
+  },
+  {
+   "name": "Andrew Wallace",
+   "role": "Liberal member for Fisher",
+   "colour": "lib",
+   "party": "Liberals",
+   "adjustment": 1.0,
+   "reason": "Voted against his party on the gambling advertising bill."
+  },
+  {
+   "name": "All other Nationals",
+   "role": "",
+   "colour": "nat",
+   "party": "Nationals",
+   "adjustment": 0,
+   "reason": ""
+  },
+  {
+   "name": "All other Liberals",
+   "role": "",
+   "colour": "lib",
+   "party": "Liberals",
+   "adjustment": 0,
+   "reason": ""
+  },
+  {
+   "name": "Nick McKim",
+   "role": "Greens senator, Tasmania",
+   "colour": "grn",
+   "party": "Greens",
+   "adjustment": 1.0,
+   "reason": "Asked publicly for natural justice for Steele-John."
+  },
+  {
+   "name": "Dan Repacholi",
+   "role": "Labor member for Hunter",
+   "colour": "alp",
+   "party": "Labor",
+   "adjustment": 0.5,
+   "reason": "Put men's health in Labor's platform (+1.5); stayed away from the action to end male suicide (-1.0)."
+  },
+  {
+   "name": "All other Greens",
+   "role": "",
+   "colour": "grn",
+   "party": "Greens",
+   "adjustment": 0,
+   "reason": ""
+  },
+  {
+   "name": "All other Labor",
+   "role": "",
+   "colour": "alp",
+   "party": "Labor",
+   "adjustment": 0,
+   "reason": ""
+  },
+  {
+   "name": "David Shoebridge",
+   "role": "Greens leader",
+   "colour": "grn",
+   "party": "Greens",
+   "adjustment": -0.7,
+   "reason": "Announced a leave of absence Steele-John says he never agreed to."
+  }
+ ]
+}

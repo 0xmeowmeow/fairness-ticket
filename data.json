@@ -1,298 +1,228 @@
 {
- "version": "11",
+ "version": "12",
  "date": "30 November 2026",
  "source": "https://meow-meow.io/fairness-ticket/",
- "dimensions": [
-  {
-   "name": "Push toward equal value of lives",
-   "short": "Equal value",
-   "weight": 3,
-   "means": "Measured against today's default, which treats women as the only victims: does this party move the system toward counting men too?"
-  },
-  {
-   "name": "One standard for both sexes",
-   "short": "One standard",
-   "weight": 3,
-   "means": "The same conduct gets the same judgment whoever does it. Women held accountable as full agents; messaging addressed to everyone."
-  },
-  {
-   "name": "Men in crisis: help as help",
-   "short": "Men in crisis",
-   "weight": 2,
-   "means": "Services, roles or funding that support men directly, not only perpetrator programs."
-  },
-  {
-   "name": "Fair process",
-   "short": "Fair process",
-   "weight": 2,
-   "means": "Natural justice in family law, complaints and the party's treatment of its own accused members. Room to dissent."
-  },
-  {
-   "name": "Power answerable to citizens",
-   "short": "Answerable",
-   "weight": 2,
-   "means": "Citizens can see, criticise and repeal what government does: referenda, free political speech, transparency."
-  },
-  {
-   "name": "Conduct integrity",
-   "short": "Conduct",
-   "weight": 1,
-   "means": "Record on expenses, donations and disclosure."
-  }
- ],
- "parties": [
-  {
-   "name": "Jordon Steele-John, own record",
-   "scores": [
-    9,
-    9,
-    7,
-    8,
-    5,
-    5
-   ]
-  },
-  {
-   "name": "One Nation",
-   "scores": [
-    9,
-    6,
-    7,
-    6,
-    6,
-    3
-   ]
-  },
-  {
-   "name": "David Pocock",
-   "scores": [
-    5,
-    4,
-    6,
-    5,
-    8,
-    8
-   ]
-  },
-  {
-   "name": "Community independents",
-   "scores": [
-    5,
-    5,
-    5,
-    5,
-    7,
-    8
-   ]
-  },
-  {
-   "name": "Jacqui Lambie",
-   "scores": [
-    5,
-    5,
-    6,
-    5,
-    5,
-    7
-   ]
-  },
-  {
-   "name": "Nationals",
-   "scores": [
-    4,
-    5,
-    5,
-    6,
-    4,
-    4
-   ]
-  },
-  {
-   "name": "Liberals",
-   "scores": [
-    4,
-    5,
-    5,
-    5,
-    2,
-    4
-   ]
-  },
-  {
-   "name": "Greens",
-   "scores": [
-    2,
-    2,
-    3,
-    2,
-    6,
-    5
-   ]
-  },
-  {
-   "name": "Labor",
-   "scores": [
-    2,
-    2,
-    6,
-    2,
-    1,
-    4
-   ]
-  }
- ],
+ "method": "Each kind of act on the public record that moves toward the point counts +1; each that moves away counts -1. The number is the total. People with the same number share a block. People with nothing on the record about the point are not listed.",
+ "point": "Men's and women's lives should be valued equally.",
  "people": [
   {
    "name": "Jordon Steele-John",
-   "role": "Greens senator, Western Australia",
-   "colour": "grn",
-   "party": "Jordon Steele-John, own record",
-   "adjustment": 1.5,
-   "reason": "Publicly contradicted his own leader over a leave of absence he says he never agreed to."
+   "role": "Senator, Western Australia",
+   "number": 3,
+   "block": "A",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Said publicly that he, a man, had experienced domestic violence.",
+     "source": "SBS, 19 October 2026"
+    },
+    {
+     "value": 1,
+     "act": "Said the processes that protect victims must not be turned into weapons, because survivors are then less likely to be believed.",
+     "source": "SBS, 19 October 2026"
+    },
+    {
+     "value": 1,
+     "act": "Asked for the allegations against himself to be investigated fairly and thoroughly, and said he would take part.",
+     "source": "SBS, 19 October 2026"
+    }
+   ]
   },
   {
    "name": "Tyron Whitten",
-   "role": "One Nation senator, Western Australia",
-   "colour": "on",
-   "party": "One Nation",
-   "adjustment": 0.8,
-   "reason": "Asked for an office for men by name five times in 2026."
+   "role": "Senator, Western Australia",
+   "number": 1,
+   "block": "B",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Asked the Senate for an office for men, five times in 2026.",
+     "source": "Senate, 17 November 2026"
+    }
+   ]
   },
   {
    "name": "Sean Bell",
-   "role": "One Nation senator, New South Wales",
-   "colour": "on",
-   "party": "One Nation",
-   "adjustment": 0.3,
-   "reason": "Said an opponent deserves due process."
-  },
-  {
-   "name": "Barnaby Joyce",
-   "role": "One Nation member for New England",
-   "colour": "on",
-   "party": "One Nation",
-   "adjustment": 0.3,
-   "reason": "Voted against his own party 28 times as a Nationals senator."
-  },
-  {
-   "name": "Pauline Hanson, Malcolm Roberts, David Farley",
-   "role": "One Nation",
-   "colour": "on",
-   "party": "One Nation",
-   "adjustment": 0,
-   "reason": ""
-  },
-  {
-   "name": "Leah Blyth",
-   "role": "One Nation senator, South Australia",
-   "colour": "on",
-   "party": "One Nation",
-   "adjustment": -0.3,
-   "reason": "Said she was \"not completely across\" her new party's policies."
-  },
-  {
-   "name": "Pat Conaghan",
-   "role": "Nationals member for Cowper",
-   "colour": "nat",
-   "party": "Nationals",
-   "adjustment": 1.0,
-   "reason": "Voted against his party on the gambling advertising bill."
-  },
-  {
-   "name": "Llew O'Brien",
-   "role": "Coalition member for Wide Bay",
-   "colour": "nat",
-   "party": "Nationals",
-   "adjustment": 1.0,
-   "reason": "Shadow Special Envoy for Men and Boys."
-  },
-  {
-   "name": "David Pocock",
-   "role": "Independent senator, Australian Capital Territory",
-   "colour": "ind",
-   "party": "David Pocock",
-   "adjustment": 0,
-   "reason": ""
-  },
-  {
-   "name": "Community independents",
-   "role": "Haines, Wilkie, Chaney, Ryan, Scamps, Boele, Spender, Steggall",
-   "colour": "ind",
-   "party": "Community independents",
-   "adjustment": 0,
-   "reason": ""
-  },
-  {
-   "name": "Jacqui Lambie",
-   "role": "Senator, Tasmania",
-   "colour": "ind",
-   "party": "Jacqui Lambie",
-   "adjustment": 0,
-   "reason": ""
-  },
-  {
-   "name": "Andrew Wallace",
-   "role": "Liberal member for Fisher",
-   "colour": "lib",
-   "party": "Liberals",
-   "adjustment": 1.0,
-   "reason": "Voted against his party on the gambling advertising bill."
-  },
-  {
-   "name": "All other Nationals",
-   "role": "",
-   "colour": "nat",
-   "party": "Nationals",
-   "adjustment": 0,
-   "reason": ""
-  },
-  {
-   "name": "All other Liberals",
-   "role": "",
-   "colour": "lib",
-   "party": "Liberals",
-   "adjustment": 0,
-   "reason": ""
+   "role": "Senator, New South Wales",
+   "number": 1,
+   "block": "B",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Said on the record that Steele-John, a political opponent, deserves due process.",
+     "source": "no link held"
+    }
+   ]
   },
   {
    "name": "Nick McKim",
-   "role": "Greens senator, Tasmania",
-   "colour": "grn",
-   "party": "Greens",
-   "adjustment": 1.0,
-   "reason": "Asked publicly for natural justice for Steele-John."
+   "role": "Senator, Tasmania",
+   "number": 1,
+   "block": "B",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Asked publicly for procedural fairness and natural justice for Steele-John.",
+     "source": "no link held"
+    }
+   ]
+  },
+  {
+   "name": "Llew O'Brien",
+   "role": "Member for Wide Bay",
+   "number": 1,
+   "block": "B",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Took the role of Shadow Special Envoy for Men and Boys, May 2026.",
+     "source": "announcement, 1 May 2026"
+    }
+   ]
+  },
+  {
+   "name": "Pauline Hanson",
+   "role": "Senator, Queensland",
+   "number": 1,
+   "block": "B",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Moved for the 2019 parliamentary inquiry into the family law system.",
+     "source": "University of New South Wales, August 2026"
+    },
+    {
+     "value": 1,
+     "act": "Said domestic violence is \"a two-way street\".",
+     "source": "University of New South Wales, August 2026"
+    },
+    {
+     "value": -1,
+     "act": "Called paid domestic violence leave a \"holiday\". She says this was out of context.",
+     "source": "University of New South Wales, August 2026"
+    }
+   ]
   },
   {
    "name": "Dan Repacholi",
-   "role": "Labor member for Hunter",
-   "colour": "alp",
-   "party": "Labor",
-   "adjustment": 0.5,
-   "reason": "Put men's health in Labor's platform (+1.5); stayed away from the action to end male suicide (-1.0)."
+   "role": "Member for Hunter",
+   "number": 1,
+   "block": "B",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Serves as Special Envoy for Men's Health.",
+     "source": "speech, 24 July 2026"
+    },
+    {
+     "value": 1,
+     "act": "Had men's health written into his party's platform, July 2026.",
+     "source": "same speech"
+    },
+    {
+     "value": 1,
+     "act": "Co-launched a group on young men's mental health, November 2025.",
+     "source": "no link held"
+    },
+    {
+     "value": -1,
+     "act": "That group is framed as helping boys \"become better men\".",
+     "source": "no link held"
+    },
+    {
+     "value": -1,
+     "act": "Did not attend the action to end male suicide in November 2026; the reason given was that Parliament was not sitting.",
+     "source": "reported first-hand by the author"
+    }
+   ]
   },
   {
-   "name": "All other Greens",
-   "role": "",
-   "colour": "grn",
-   "party": "Greens",
-   "adjustment": 0,
-   "reason": ""
+   "name": "David Pocock",
+   "role": "Senator, Australian Capital Territory",
+   "number": 0,
+   "block": "C",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Co-launched a group on young men's mental health, November 2025.",
+     "source": "no link held"
+    },
+    {
+     "value": -1,
+     "act": "That group is framed as helping boys \"become better men\".",
+     "source": "no link held"
+    }
+   ]
   },
   {
-   "name": "All other Labor",
-   "role": "",
-   "colour": "alp",
-   "party": "Labor",
-   "adjustment": 0,
-   "reason": ""
+   "name": "Ged Kearney",
+   "role": "Minister",
+   "number": 0,
+   "block": "C",
+   "acts": [
+    {
+     "value": -1,
+     "act": "In announcing the $217.6 million package, named men only as the source of violence: \"tragically taken by men's violence\".",
+     "source": "New England Times, 25 November 2026"
+    },
+    {
+     "value": 1,
+     "act": "Has said courage, strength, leadership and protection are valuable.",
+     "source": "no link held"
+    }
+   ]
+  },
+  {
+   "name": "Tanya Plibersek",
+   "role": "Minister",
+   "number": -1,
+   "block": "D",
+   "acts": [
+    {
+     "value": -1,
+     "act": "In the same announcement, named men and boys only as holders of \"harmful attitudes and behaviours that can lead to violence\".",
+     "source": "New England Times, 25 November 2026"
+    }
+   ]
+  },
+  {
+   "name": "Anthony Albanese",
+   "role": "Prime Minister",
+   "number": -1,
+   "block": "D",
+   "acts": [
+    {
+     "value": -1,
+     "act": "Called family violence an epidemic that \"has to involve men stepping up\", addressed to men as a class.",
+     "source": "no link held"
+    }
+   ]
+  },
+  {
+   "name": "Penny Wong",
+   "role": "Senator, South Australia",
+   "number": -1,
+   "block": "D",
+   "acts": [
+    {
+     "value": -1,
+     "act": "Asked at Senate estimates in February 2026 whether the government would create an office for men, pointed to the health envoy instead.",
+     "source": "an opinion piece describing the exchange"
+    }
+   ]
   },
   {
    "name": "David Shoebridge",
-   "role": "Greens leader",
-   "colour": "grn",
-   "party": "Greens",
-   "adjustment": -0.7,
-   "reason": "Announced a leave of absence Steele-John says he never agreed to."
+   "role": "Senator, New South Wales",
+   "number": -1,
+   "block": "D",
+   "acts": [
+    {
+     "value": -1,
+     "act": "As party leader, announced Steele-John's leave within two days of a letter becoming public, on matters his party had examined in 2016 and found not substantiated.",
+     "source": "ABC, 15 and 16 October 2026"
+    }
+   ]
   }
  ]
 }
