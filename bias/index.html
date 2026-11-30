@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fairness Ticket: the bias, and the job — meow-meow.io</title><meta name="description" content="Gamma bias: the pattern the Fairness Ticket documents, what the public record shows, and the narrow job of an office for men.">
+<link rel="canonical" href="https://meow-meow.io/fairness-ticket/bias/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; the ranking is a ballot-paper list (numbered boxes, party tab, score bar) shown before the rule that explains it. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#161a22; --muted:#566070; --line:#d5dae2; --accent:#3b2f8f; --accent-soft:#e9e6f7;
+  --grn:#2c8a3c; --on:#d9661c; --alp:#c22d3a; --lib:#2759b0; --nat:#a8820f; --ind:#1d8f8c; --track:#e6e9ee;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e27; --fg:#e8ebf1; --muted:#9aa5b5; --line:#303746; --accent:#a99cf5; --accent-soft:#262347;
+  --grn:#58c06a; --on:#f08c45; --alp:#ee6470; --lib:#6f9bea; --nat:#d9b23a; --ind:#4cc4c0; --track:#2a303c; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e27; --fg:#e8ebf1; --muted:#9aa5b5; --line:#303746; --accent:#a99cf5; --accent-soft:#262347;
+  --grn:#58c06a; --on:#f08c45; --alp:#ee6470; --lib:#6f9bea; --nat:#d9b23a; --ind:#4cc4c0; --track:#2a303c; color-scheme:dark }
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:2.75rem}
+section{display:flex;flex-direction:column;gap:.9rem;min-width:0}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.2;margin:0;text-wrap:balance}
+h3{font-family:var(--display);font-weight:500;font-size:1.12rem;margin:.6rem 0 0}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.12rem}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+abbr{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+a.term{color:inherit;text-decoration:none}
+.note{font-size:.88rem;color:var(--muted)}
+.how{font-size:.88rem;color:var(--muted);border-left:3px solid var(--line);padding-left:.75rem}
+/* ballot list */
+.ballot{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:2.4rem minmax(0,1fr) 9rem 3rem;gap:.35rem .8rem;align-items:center;padding:.6rem .8rem;border-bottom:1px solid var(--line);border-left:6px solid var(--pc)}
+.row:last-child{border-bottom:0}
+.box{width:2.1rem;height:2.1rem;border:2px solid var(--fg);display:grid;place-items:center;font-family:var(--mono);font-weight:500;font-size:1rem}
+.who{min-width:0}
+.who b{font-weight:600}
+.who span{display:block;font-size:.84rem;color:var(--muted)}
+.bar{height:.7rem;background:var(--track)}
+.bar i{display:block;height:100%;background:var(--pc)}
+.sc{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;font-weight:500}
+.why{grid-column:2 / -1;font-size:.86rem;color:var(--muted)}
+.grn{--pc:var(--grn)} .on{--pc:var(--on)} .alp{--pc:var(--alp)} .lib{--pc:var(--lib)} .nat{--pc:var(--nat)} .ind{--pc:var(--ind)}
+.key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.84rem;color:var(--muted)}
+.key span::before{content:"";display:inline-block;width:.7rem;height:.7rem;background:var(--pc);margin-right:.4rem;vertical-align:-1px}
+@media (max-width:560px){ .row{grid-template-columns:2.4rem minmax(0,1fr) 3rem} .bar{grid-column:2 / -1;grid-row:2} .why{grid-row:3} }
+.rule{background:var(--accent-soft);border-left:6px solid var(--accent);padding:1rem 1.1rem;font-family:var(--display);font-size:1.25rem;line-height:1.35;font-weight:500}
+.tw{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:.5rem .65rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:.8rem;color:var(--muted)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.t{font-weight:600}
+ul{margin:0;padding-left:1.2rem;max-width:68ch;display:flex;flex-direction:column;gap:.45rem}
+dl{margin:0;display:grid;gap:.8rem}
+dt{font-weight:600}
+dd{margin:0;color:var(--muted);max-width:68ch}
+.party{border-top:2px solid var(--pc);padding-top:.7rem;display:flex;flex-direction:column;gap:.55rem}
+.party h3{margin:0}
+.party h3 .n{font-family:var(--mono);font-weight:400;color:var(--muted);font-size:.95rem}
+blockquote{margin:0;padding:.7rem 1rem;border-left:4px solid var(--muted);background:var(--surface);max-width:68ch;font-style:italic}
+footer{font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem}
+</style>
+<style>
+.diff{display:flex;flex-direction:column;gap:.5rem}
+.diff div{padding:.45rem .7rem;font-size:.9rem;max-width:72ch;border-left:4px solid var(--line);background:var(--surface)}
+.diff .del{border-color:var(--alp);text-decoration:line-through;text-decoration-color:var(--alp);color:var(--muted)}
+.diff .ins{border-color:var(--grn)}
+.diff .lab{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;text-decoration:none}
+.up{color:var(--grn)} .down{color:var(--alp)}
+.said{display:flex;flex-direction:column;gap:.5rem}
+.said div{padding:.5rem .75rem;font-size:.92rem;max-width:72ch;border-left:4px solid var(--line);background:var(--surface)}
+.said .s-ai{border-color:var(--accent)} .said .s-author{border-color:var(--ind)} .said .s-note{border-color:var(--alp);font-style:italic}
+.said .lab{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
+.banner{background:var(--accent-soft);border-bottom:2px solid var(--accent);padding:.7rem max(16px,env(safe-area-inset-right,0px)) .7rem max(16px,env(safe-area-inset-left,0px));font-size:.92rem}
+</style></head><body>
+<div class="wrap">
+<section><div class="eyebrow">Fairness Ticket 2026 · the ask</div><h1>The bias, and the job</h1>
+<p class="lede">The pattern this site documents has a name: gamma bias. Removing it is the reason for an office for men, and the whole of its job.</p>
+<p class="note"><a href="https://meow-meow.io/fairness-ticket/">Back to the ranking</a> · <a href="https://meow-meow.io/fairness-ticket/submit/">Submit evidence or a correction</a></p></section>
+<section id="what"><h2>What gamma bias is</h2><p>Two psychologists, Martin Seager and John Barry, proposed the term in 2019. Psychology already had names for two errors: exaggerating a difference between the sexes, and playing one down. <a href="#g-gamma">Gamma bias</a> is both happening at once, in a set direction, across four kinds of judgment.</p><p class="how"><b>How to read this:</b> each row is a situation a person can be in. Each cell is what the theory predicts happens to public attention when the person is a man or a woman.</p><table><tr><th>Situation</th><th>A man</th><th>A woman</th></tr><tr><td>Doing good</td><td>played down</td><td>highlighted</td></tr><tr><td>Doing harm</td><td>highlighted</td><td>played down</td></tr><tr><td>Receiving good</td><td>highlighted</td><td>played down</td></tr><tr><td>Receiving harm</td><td>played down</td><td>highlighted</td></tr></table><p>Source: Seager and Barry, "Cognitive distortion in thinking about gender issues: gamma bias and the gender distortion matrix", in <i>The Palgrave Handbook of Male Psychology and Mental Health</i>, 2019, pages 87 to 104. <a href="https://doi.org/10.1007/978-3-030-04384-1_5">Link to the chapter</a>.</p></section>
+<section id="standing"><h2>How far the theory can be leaned on</h2><p>It is a proposed framework. No independent test of it was found, and it has been <a href="https://www.bps.org.uk/psychologist/examining-gamma-bias">criticised in print</a>. So this page does not use the theory as evidence. It uses it as a name, and measures the pattern directly from official sources. If the theory were withdrawn tomorrow, every figure below would still stand.</p></section>
+<section id="record"><h2>What the record shows today</h2><p class="how"><b>How to read this:</b> each row is one thing that can be checked in a public document. "Matches" means the record shows what gamma bias predicts. The sources for every row are in <a href="https://meow-meow.io/fairness-ticket/#sources">the ranking's source list</a>.</p><table><tr><th>Situation</th><th>What can be checked</th><th>What the record shows</th><th>Matches?</th></tr><tr><td>Receiving harm</td><td>Who the national homicide target counts</td><td>Female victims only</td><td>Yes</td></tr><tr><td>Receiving harm</td><td>Which partner homicide figure ministers cite</td><td>A woman about every ten days is cited. A man every 26 days, from the same official source, is left out</td><td>Yes</td></tr><tr><td>Receiving harm</td><td>Specialist services against the number harmed</td><td>About 1.5 million men have experienced violence or abuse by a partner. Almost no specialist services exist for them</td><td>Yes</td></tr><tr><td>Doing harm</td><td>How men appear in the $217.6 million package of 25 November 2026</td><td>Only as the source of violence. Nothing in it names or funds male victims</td><td>Yes</td></tr><tr><td>Doing good</td><td>What ministers say about men's contribution</td><td>One minister has said courage, strength, leadership and protection are valuable</td><td>No, on the one statement found</td></tr><tr><td>Receiving good</td><td>Not measured on this site</td><td>Nothing gathered</td><td>Not known</td></tr></table><p>Four of the four checks in the first two situations match. The other two situations have one data point between them. That is the state of the evidence, and it is a reason for the job below.</p></section>
+<section id="how"><h2>How help turns into harm</h2><p>Nothing here says anyone is trying to harm men. The government is trying to protect women, and women are the larger group harmed on every survey measure.</p><p>The harm comes from the model. A plan that counts only one sex as victims cannot see a man who is one. It then has nothing to offer him, and it records his absence from the figures as the problem being smaller. Each step is taken to help. The result is that a group is left out, and nobody decided to leave it out.</p><p>This page shows that pattern in what the government publishes. It does not claim to know what is in anyone's mind.</p></section>
+<section id="job"><h2>The job</h2><p>The <a href="https://meow-meow.io/fairness-ticket/#point">one ask</a> on this site is an office for men, standing next to the Office for Women. Its job is narrow: measure this bias, publish the measurements, and remove it. Until it is gone, that is the sole job.</p><p>It is done when these are true:</p><ul><li>National targets count victims of both sexes.</li><li>When a figure for one sex is cited from an official source, the figure for the other sex from the same source is cited with it.</li><li>Funding follows the measured harm, with a floor for every group. Women are harmed more often and should receive more. Proportion does not mean equal, and it does not mean nothing.</li><li>The two situations not measured today, doing good and receiving good, have been measured.</li></ul><p>Any department could start counting tomorrow, with or without an office. The risk of leaving it to nobody is that there is then no data to show whether the system has drifted into inequality, in either direction.</p></section>
+<section id="not"><h2>What this does not ask for</h2><ul><li>It does not ask for anything women have won to be reduced or removed.</li><li>It does not say the government's work for women is wrong.</li><li>It does not say men are harmed more than women.</li></ul></section>
+<section id="glossary"><h2>Glossary</h2><dl><dt id="g-gamma">Gamma bias</dt><dd>A term proposed by Seager and Barry in 2019 for exaggerating some differences between the sexes while playing others down, in a consistent direction. A proposed framework that has not been independently tested. On this page it is a name for a pattern; the pattern is measured from official sources.</dd><dt>Office for Women</dt><dd>The office inside the Department of the Prime Minister and Cabinet that looks at government policy for its effect on women.</dd></dl></section>
+<footer>Think a row in the table is wrong, or have a measurement to add? <a href="https://meow-meow.io/fairness-ticket/submit/">Send it in</a>.</footer></div><script src="/lightbox.js" defer></script>
+</body></html>

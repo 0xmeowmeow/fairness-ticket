@@ -18,9 +18,14 @@ VERSIONS = [
     ('7', 'v7/index.html', '30 November 2026', 'Withdraws a suggested link between the letter and the leadership ballot. Moves the affair to its own page.'),
     ('8', 'v8/index.html', '30 November 2026', 'Narrows the site to the ranking and the case for an office for men. Side pages are archived.'),
     ('9', 'v9/index.html', '30 November 2026', 'Says who the argument includes: trans men and trans women.'),
-    ('10', 'index.html', '30 November 2026', 'Opens with the one point, the evidence for it and the one ask. Everything that does not address the point is archived.'),
+    ('10', 'v10/index.html', '30 November 2026', 'Opens with the one point, the evidence for it and the one ask. Everything that does not address the point is archived.'),
+    ('11', 'index.html', '30 November 2026', 'Names the pattern the evidence shows, gamma bias, and makes removing it the job of the office for men.'),
 ]
 NOTES = {
+ '11': [
+  ('New page linked from the ask: "The bias, and the job", on gamma bias.', 'The author found the term and judged it directly relevant: it is both the reason for an office for men and its job. No score changed.'),
+  ('The page uses gamma bias as a name for a pattern and measures the pattern from official sources. It does not use the theory as evidence.', 'The AI checked the theory\'s standing: a 2019 book chapter, criticised in print, with no independent test found. The page says so.'),
+ ],
  '10': [
   ('New opening section: the point, the evidence and the ask.', 'The author asked for a single point, backed by evidence, with one suggested ask as the solution. No score changed.'),
   ('Archived: the page on the exchange between two senators, and ten of the questions on the questions page.', 'The author judged that the site had drifted, and that anything not addressing the point directly should go. Archived pages stay readable and are no longer linked.'),
@@ -170,6 +175,11 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 11', [
+  ('Author', 'Found gamma bias and judged it directly relevant. His reading: it exists now and is driving Labor\'s actions. Nobody is trying to harm men; they are working from a model that creates harm through actions meant to help. Removing the bias is both the reason for the office for men and its sole job until it is gone. It is narrow and measurable, it respects Labor\'s efforts, and it does not call for women to be less safe.'),
+  ('AI', 'It is a published name for the pattern the page already documents. It is a framework and not a finding: I found no independent test of it, most favourable material comes from one centre, and it has been criticised in print. I advised using it as a label and keeping the Bureau of Statistics and the national plan as the evidence, so that a critic who attacks the theory still has to answer the numbers.'),
+  ('AI', 'One place I did not write it as the author put it. The page shows the pattern in what the government publishes. It does not claim to show what is in anyone\'s mind, because nothing on the page can show that.'),
  ]),
  ('Version 10', [
   ('Author', 'There is too much drift. Pick a single point and reject anything that does not address it directly: a strong coherent stance backed by evidence, with one suggested ask as a solution. Everything else gets archived.'),
@@ -840,6 +850,43 @@ pp=re.sub(r'<footer>Want the author\'s reasoning on something else\?.*?</footer>
 (HERE/'positions'/'index.html').write_text(archived(pp,'These are the author\'s positions on questions other than the ranking, as they stood on 30 November 2026.'))
 print('built positions/ (archived) with', len(POSITIONS), 'position(s)')
 
+
+# ---------------------------------------------------------------- the bias, and the job
+SRC=BASE+'#sources'
+gb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · the ask</div><h1>The bias, and the job</h1>',
+ '<p class="lede">The pattern this site documents has a name: gamma bias. Removing it is the reason for an office for men, and the whole of its job.</p>',
+ f'<p class="note"><a href="{BASE}">Back to the ranking</a> · <a href="{BASE}submit/">Submit evidence or a correction</a></p></section>',
+ '<section id="what"><h2>What gamma bias is</h2><p>Two psychologists, Martin Seager and John Barry, proposed the term in 2019. Psychology already had names for two errors: exaggerating a difference between the sexes, and playing one down. <a href="#g-gamma">Gamma bias</a> is both happening at once, in a set direction, across four kinds of judgment.</p>'
+ '<p class="how"><b>How to read this:</b> each row is a situation a person can be in. Each cell is what the theory predicts happens to public attention when the person is a man or a woman.</p>'
+ '<table><tr><th>Situation</th><th>A man</th><th>A woman</th></tr>'
+ '<tr><td>Doing good</td><td>played down</td><td>highlighted</td></tr>'
+ '<tr><td>Doing harm</td><td>highlighted</td><td>played down</td></tr>'
+ '<tr><td>Receiving good</td><td>highlighted</td><td>played down</td></tr>'
+ '<tr><td>Receiving harm</td><td>played down</td><td>highlighted</td></tr></table>'
+ '<p>Source: Seager and Barry, "Cognitive distortion in thinking about gender issues: gamma bias and the gender distortion matrix", in <i>The Palgrave Handbook of Male Psychology and Mental Health</i>, 2019, pages 87 to 104. <a href="https://doi.org/10.1007/978-3-030-04384-1_5">Link to the chapter</a>.</p></section>',
+ '<section id="standing"><h2>How far the theory can be leaned on</h2><p>It is a proposed framework. No independent test of it was found, and it has been <a href="https://www.bps.org.uk/psychologist/examining-gamma-bias">criticised in print</a>. So this page does not use the theory as evidence. It uses it as a name, and measures the pattern directly from official sources. If the theory were withdrawn tomorrow, every figure below would still stand.</p></section>',
+ '<section id="record"><h2>What the record shows today</h2><p class="how"><b>How to read this:</b> each row is one thing that can be checked in a public document. "Matches" means the record shows what gamma bias predicts. The sources for every row are in <a href="'+SRC+'">the ranking\'s source list</a>.</p>'
+ '<table><tr><th>Situation</th><th>What can be checked</th><th>What the record shows</th><th>Matches?</th></tr>'
+ '<tr><td>Receiving harm</td><td>Who the national homicide target counts</td><td>Female victims only</td><td>Yes</td></tr>'
+ '<tr><td>Receiving harm</td><td>Which partner homicide figure ministers cite</td><td>A woman about every ten days is cited. A man every 26 days, from the same official source, is left out</td><td>Yes</td></tr>'
+ '<tr><td>Receiving harm</td><td>Specialist services against the number harmed</td><td>About 1.5 million men have experienced violence or abuse by a partner. Almost no specialist services exist for them</td><td>Yes</td></tr>'
+ '<tr><td>Doing harm</td><td>How men appear in the $217.6 million package of 25 November 2026</td><td>Only as the source of violence. Nothing in it names or funds male victims</td><td>Yes</td></tr>'
+ '<tr><td>Doing good</td><td>What ministers say about men\'s contribution</td><td>One minister has said courage, strength, leadership and protection are valuable</td><td>No, on the one statement found</td></tr>'
+ '<tr><td>Receiving good</td><td>Not measured on this site</td><td>Nothing gathered</td><td>Not known</td></tr></table>'
+ '<p>Four of the four checks in the first two situations match. The other two situations have one data point between them. That is the state of the evidence, and it is a reason for the job below.</p></section>',
+ '<section id="how"><h2>How help turns into harm</h2><p>Nothing here says anyone is trying to harm men. The government is trying to protect women, and women are the larger group harmed on every survey measure.</p><p>The harm comes from the model. A plan that counts only one sex as victims cannot see a man who is one. It then has nothing to offer him, and it records his absence from the figures as the problem being smaller. Each step is taken to help. The result is that a group is left out, and nobody decided to leave it out.</p><p>This page shows that pattern in what the government publishes. It does not claim to know what is in anyone\'s mind.</p></section>',
+ '<section id="job"><h2>The job</h2><p>The <a href="'+BASE+'#point">one ask</a> on this site is an office for men, standing next to the Office for Women. Its job is narrow: measure this bias, publish the measurements, and remove it. Until it is gone, that is the sole job.</p><p>It is done when these are true:</p><ul>'
+ '<li>National targets count victims of both sexes.</li>'
+ '<li>When a figure for one sex is cited from an official source, the figure for the other sex from the same source is cited with it.</li>'
+ '<li>Funding follows the measured harm, with a floor for every group. Women are harmed more often and should receive more. Proportion does not mean equal, and it does not mean nothing.</li>'
+ '<li>The two situations not measured today, doing good and receiving good, have been measured.</li></ul>'
+ '<p>Any department could start counting tomorrow, with or without an office. The risk of leaving it to nobody is that there is then no data to show whether the system has drifted into inequality, in either direction.</p></section>',
+ '<section id="not"><h2>What this does not ask for</h2><ul><li>It does not ask for anything women have won to be reduced or removed.</li><li>It does not say the government\'s work for women is wrong.</li><li>It does not say men are harmed more than women.</li></ul></section>',
+ '<section id="glossary"><h2>Glossary</h2><dl><dt id="g-gamma">Gamma bias</dt><dd>A term proposed by Seager and Barry in 2019 for exaggerating some differences between the sexes while playing others down, in a consistent direction. A proposed framework that has not been independently tested. On this page it is a name for a pattern; the pattern is measured from official sources.</dd><dt>Office for Women</dt><dd>The office inside the Department of the Prime Minister and Cabinet that looks at government policy for its effect on women.</dd></dl></section>',
+ f'<footer>Think a row in the table is wrong, or have a measurement to add? <a href="{BASE}submit/">Send it in</a>.</footer></div>']
+(HERE/'bias').mkdir(exist_ok=True)
+(HERE/'bias'/'index.html').write_text(page('Fairness Ticket: the bias, and the job','Gamma bias: the pattern the Fairness Ticket documents, what the public record shows, and the narrow job of an office for men.',BASE+'bias/','\n'.join(gb)))
+print('built bias/')
 
 # ---------------------------------------------------------------- one exchange, read in layers
 xb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · one exchange</div><h1>Two posts that hold the whole country</h1>',
