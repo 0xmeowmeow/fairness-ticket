@@ -25,9 +25,14 @@ VERSIONS = [
     ('14', 'v14/index.html', '30 November 2026', 'Lists by name every member of Parliament with nothing counted, under a title the author chose.'),
     ('15', 'v15/index.html', '30 November 2026', 'Adds one act: a senator standing at a media conference beside a writer who has said "kill all men".'),
     ('16', 'v16/index.html', '30 November 2026', 'Adds a disclaimer to the method: the page is not correct, takes a side, and is open to challenge.'),
-    ('17', 'index.html', '30 November 2026', 'States that choosing legal action over the open challenge process will be counted as an act.'),
+    ('17', 'v17/index.html', '30 November 2026', 'States that choosing legal action over the open challenge process will be counted as an act.'),
+    ('18', 'index.html', '30 November 2026', 'A claim nobody has sent a correction for is treated as unchallenged. Adds a one-page record of what was done to be fair.'),
 ]
 NOTES = {
+ '18': [
+  ('Added to the disclaimer: a claim that nobody has sent a correction for is not considered challenged.', 'The author\'s rule.'),
+  ('New page linked from the disclaimer: "What was done to be fair", a single printable record.', 'The author asked for one piece of paper showing every effort made to be fair to people with far more power than he has. It also lists what has not been done.'),
+ ],
  '17': [
   ('Added to the disclaimer: using legal action to silence the page, in place of the challenge process, is counted as an act against the point.', 'The author\'s rule. His reasoning: silencing criticism is a deliberate act, and rejecting an open mechanism for critique in favour of litigation works against the objective.'),
  ],
@@ -211,6 +216,10 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 18', [
+  ('Author', 'If a claim has no corrections, it is not considered challenged. He wants to be able to hand over a piece of paper that shows he made every effort to be fair against someone with a lot more power than him.'),
+  ('AI', 'I wrote the record from the change history, and included a section on what has not been done, because a record that lists only the efforts would not be a fair one. The main gap is that nobody counted on the page has been told directly.'),
  ]),
  ('Version 17', [
   ('Author', 'Silencing criticism is a deliberate act. If the mechanisms for critique are rejected as viable and litigation is preferred, that is an action against the objective.'),
@@ -988,6 +997,39 @@ gb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
 (HERE/'bias').mkdir(exist_ok=True)
 (HERE/'bias'/'index.html').write_text(page('Fairness Ticket: the bias, and the job','Gamma bias: the pattern the Fairness Ticket documents, what the public record shows, and the narrow job of an office for men.',BASE+'bias/','\n'.join(gb)).replace('</head>','<style>blockquote{margin:.5rem 0;padding:.6rem 1rem;border-left:4px solid var(--muted);background:var(--surface);max-width:68ch}</style></head>',1))
 print('built bias/')
+
+# ---------------------------------------------------------------- what was done to be fair
+_dec=json.loads((HERE/'decisions-data.json').read_text())
+_acts=sum(len(a) for _,_,a in COUNT)
+fr=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · record</div><h1>What was done to be fair</h1>',
+ f'<p class="lede">One page setting out the steps taken to be fair to the people counted on the Fairness Ticket, and the steps not taken. As at version {VERSIONS[-1][0]}, {VERSIONS[-1][2]}.</p>',
+ f'<p class="note"><a href="{BASE}">Back to the count</a> · <a href="{BASE}changes/">The change record</a> · <a href="{BASE}submit/">Submit a correction</a></p></section>',
+ '<section><h2>What the page is</h2><p>A count of acts on the public record by '+str(len(COUNT))+' members of the Australian Parliament: '+str(_acts)+' acts in all. Each act is marked as moving toward, or away from, one stated point. The page says of itself that it is not correct, that it takes a biased stance, that it never aimed to be neutral, and that it does not aim to misrepresent anyone.</p></section>',
+ '<section><h2>Steps taken</h2><ol>'
+ f'<li><b>Every act links to a published source.</b> Since version 13 the page cannot be built if an act has no link. All {_acts} acts carry one.</li>'
+ '<li><b>Acts without a published source were removed</b>, including one the author witnessed himself. Removing it raised that person\'s number.</li>'
+ '<li><b>A wrongly attributed statement was removed when it was found</b>, in version 13, and the change record says whose error it was.</li>'
+ '<li><b>Wording was changed to match the sources</b> where earlier versions had paraphrased more strongly than the source supports.</li>'
+ '<li><b>A claim was withdrawn when its source could not be found</b>, in version 7, and the page says it does not make that claim.</li>'
+ '<li><b>Presumptions are stated.</b> Where a person has been charged and not convicted, the page says so and says they are owed the same presumption as anyone else. Where an inquiry has not reported, the page says so.</li>'
+ '<li><b>What is not known is listed</b> on the page, under that heading.</li>'
+ f'<li><b>Every version is kept public.</b> {len(VERSIONS)} versions, each readable, with a record of every change, the reason for it, and what the author and the AI said at the time, including where they disagreed.</li>'
+ f'<li><b>A way to correct the page has been open since 29 November 2026</b> to anyone, including the people counted. Each decision is published, and a decision not to make a change can be challenged. Decisions published so far: {len(_dec)}.</li>'
+ '<li><b>The method is stated and unweighted.</b> Every act counts the same, +1 or −1, and the rule for what counts is on the page.</li>'
+ '<li><b>No party is named</b> in the count. People are grouped only by their number.</li>'
+ f'<li><b>The code and data are public</b>, with a dated history of every change: <a href="{REPO}">{REPO}</a>.</li>'
+ '<li><b>The AI that drafted the page published an account of its own bias</b>, and a note that its calibration has not been checked.</li></ol></section>',
+ '<section><h2>Steps not taken</h2><ul>'
+ '<li>Nobody counted on the page has been contacted directly or asked to respond.</li>'
+ '<li>Not every member\'s record was searched. A person may have no act counted because nothing was found.</li>'
+ '<li>The list of members came from a public encyclopaedia and was not checked against the Parliament\'s own list.</li>'
+ '<li>Some acts rest on a news report or an opinion piece and not on a transcript. Each source is linked so this can be seen.</li>'
+ '<li>Whether an act moves toward or away from the point is the author\'s judgment in every case.</li></ul></section>',
+ '<section><h2>How a claim is treated</h2><p>A claim that nobody has sent a correction for is not considered challenged. A claim that has been challenged is listed on the <a href="'+BASE+'decisions/">decisions page</a> with the outcome.</p></section>',
+ '<footer>This page is generated from the same files as the count, so its numbers change when the count does.</footer></div>']
+(HERE/'fair').mkdir(exist_ok=True)
+(HERE/'fair'/'index.html').write_text(page('Fairness Ticket: what was done to be fair','A one-page record of the steps taken, and not taken, to be fair to the people counted on the Fairness Ticket.',BASE+'fair/','\n'.join(fr)))
+print('built fair/')
 
 # ---------------------------------------------------------------- one exchange, read in layers
 xb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · one exchange</div><h1>Two posts that hold the whole country</h1>',
