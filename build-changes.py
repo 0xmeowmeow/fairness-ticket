@@ -26,9 +26,14 @@ VERSIONS = [
     ('15', 'v15/index.html', '30 November 2026', 'Adds one act: a senator standing at a media conference beside a writer who has said "kill all men".'),
     ('16', 'v16/index.html', '30 November 2026', 'Adds a disclaimer to the method: the page is not correct, takes a side, and is open to challenge.'),
     ('17', 'v17/index.html', '30 November 2026', 'States that choosing legal action over the open challenge process will be counted as an act.'),
-    ('18', 'index.html', '30 November 2026', 'A claim nobody has sent a correction for is treated as unchallenged. Adds a one-page record of what was done to be fair.'),
+    ('18', 'v18/index.html', '30 November 2026', 'A claim nobody has sent a correction for is treated as unchallenged. Adds a one-page record of what was done to be fair.'),
+    ('19', 'index.html', '30 November 2026', 'Restores one act on the author\'s own first-hand account, marked as his and on his responsibility.'),
 ]
 NOTES = {
+ '19': [
+  ('Restored against Dan Repacholi: not attending the action to end male suicide. His number goes from +2 back to +1.', 'The author witnessed it. His position: it is his page and his liability, so he is the one person who can put his own account on it, qualified and published as his. Nobody else\'s unsourced account is accepted.'),
+  ('The act is marked as resting on the author\'s account, and links to a statement of that on the page.', 'So that a reader can see it is different in kind from every other act.'),
+ ],
  '18': [
   ('Added to the disclaimer: a claim that nobody has sent a correction for is not considered challenged.', 'The author\'s rule.'),
   ('New page linked from the disclaimer: "What was done to be fair", a single printable record.', 'The author asked for one piece of paper showing every effort made to be fair to people with far more power than he has. It also lists what has not been done.'),
@@ -216,6 +221,10 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 19', [
+  ('Author', 'Asked which act he had witnessed himself. He is the one person who gets to decide that, because he owns the liability: it is his page. Other people do not get that. He can qualify the claim and publish it.'),
+  ('AI', 'Restored, marked as his account. I looked for a post in which the envoy reports the absence himself and did not find one. His own post about that day places him at an event in his electorate, and the act links to it.'),
  ]),
  ('Version 18', [
   ('Author', 'If a claim has no corrections, it is not considered challenged. He wants to be able to hand over a piece of paper that shows he made every effort to be fair against someone with a lot more power than him.'),
@@ -1007,7 +1016,7 @@ fr=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
  '<section><h2>What the page is</h2><p>A count of acts on the public record by '+str(len(COUNT))+' members of the Australian Parliament: '+str(_acts)+' acts in all. Each act is marked as moving toward, or away from, one stated point. The page says of itself that it is not correct, that it takes a biased stance, that it never aimed to be neutral, and that it does not aim to misrepresent anyone.</p></section>',
  '<section><h2>Steps taken</h2><ol>'
  f'<li><b>Every act links to a published source.</b> Since version 13 the page cannot be built if an act has no link. All {_acts} acts carry one.</li>'
- '<li><b>Acts without a published source were removed</b>, including one the author witnessed himself. Removing it raised that person\'s number.</li>'
+ '<li><b>One act rests on the author\'s own account</b> and not on a published report. It is marked as his, he takes responsibility for it, and it links to the one related post that could be found. No other unsourced act is accepted from anyone.</li>'
  '<li><b>A wrongly attributed statement was removed when it was found</b>, in version 13, and the change record says whose error it was.</li>'
  '<li><b>Wording was changed to match the sources</b> where earlier versions had paraphrased more strongly than the source supports.</li>'
  '<li><b>A claim was withdrawn when its source could not be found</b>, in version 7, and the page says it does not make that claim.</li>'

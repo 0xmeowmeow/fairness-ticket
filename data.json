@@ -1,5 +1,5 @@
 {
- "version": "18",
+ "version": "19",
  "date": "30 November 2026",
  "source": "https://meow-meow.io/fairness-ticket/",
  "method": "Each kind of act on the public record that moves toward the point counts +1; each that moves away counts -1. The number is the total. People with the same number share a block. People with nothing on the record about the point are not listed.",
@@ -34,7 +34,7 @@
   {
    "name": "Dan Repacholi",
    "role": "Member for Hunter",
-   "number": 2,
+   "number": 1,
    "block": "B",
    "acts": [
     {
@@ -60,6 +60,12 @@
      "act": "The same report describes the group's aim as encouraging boys to grow into better men.",
      "source": "ABC Radio National, November 2025",
      "link": "https://www.abc.net.au/listen/programs/radionational-breakfast/parliamentary-group-launched-to-tackle-mens-mental-health/106025068"
+    },
+    {
+     "value": -1,
+     "act": "Did not attend the action to end male suicide at Parliament House in November 2026. The reason given was that Parliament was not sitting. This act rests on the author's own account, and he takes responsibility for it.",
+     "source": "the author's own account. His own post about International Men's Day shows him at a council event in Maitland: Facebook",
+     "link": "https://meow-meow.io/fairness-ticket/#witness"
     }
    ]
   },
@@ -67,7 +73,7 @@
    "name": "Tyron Whitten",
    "role": "Senator, Western Australia",
    "number": 1,
-   "block": "C",
+   "block": "B",
    "acts": [
     {
      "value": 1,
@@ -81,7 +87,7 @@
    "name": "Sean Bell",
    "role": "Senator, New South Wales",
    "number": 1,
-   "block": "C",
+   "block": "B",
    "acts": [
     {
      "value": 1,
@@ -95,7 +101,7 @@
    "name": "Nick McKim",
    "role": "Senator, Tasmania",
    "number": 1,
-   "block": "C",
+   "block": "B",
    "acts": [
     {
      "value": 1,
@@ -109,7 +115,7 @@
    "name": "Llew O'Brien",
    "role": "Member for Wide Bay",
    "number": 1,
-   "block": "C",
+   "block": "B",
    "acts": [
     {
      "value": 1,
@@ -123,7 +129,7 @@
    "name": "Pauline Hanson",
    "role": "Senator, Queensland",
    "number": 1,
-   "block": "C",
+   "block": "B",
    "acts": [
     {
      "value": 1,
@@ -149,7 +155,7 @@
    "name": "David Pocock",
    "role": "Senator, Australian Capital Territory",
    "number": 0,
-   "block": "D",
+   "block": "C",
    "acts": [
     {
      "value": 1,
@@ -169,7 +175,7 @@
    "name": "Ged Kearney",
    "role": "Assistant Minister",
    "number": -1,
-   "block": "E",
+   "block": "D",
    "acts": [
     {
      "value": -1,
@@ -183,7 +189,7 @@
    "name": "Tanya Plibersek",
    "role": "Minister",
    "number": -1,
-   "block": "E",
+   "block": "D",
    "acts": [
     {
      "value": -1,
@@ -197,7 +203,7 @@
    "name": "Anthony Albanese",
    "role": "Prime Minister",
    "number": -1,
-   "block": "E",
+   "block": "D",
    "acts": [
     {
      "value": -1,
@@ -211,7 +217,7 @@
    "name": "Penny Wong",
    "role": "Senator, South Australia",
    "number": -1,
-   "block": "E",
+   "block": "D",
    "acts": [
     {
      "value": -1,
@@ -225,7 +231,7 @@
    "name": "David Shoebridge",
    "role": "Senator, New South Wales",
    "number": -2,
-   "block": "F",
+   "block": "E",
    "acts": [
     {
      "value": -1,
