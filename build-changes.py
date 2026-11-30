@@ -28,9 +28,15 @@ VERSIONS = [
     ('17', 'v17/index.html', '30 November 2026', 'States that choosing legal action over the open challenge process will be counted as an act.'),
     ('18', 'v18/index.html', '30 November 2026', 'A claim nobody has sent a correction for is treated as unchallenged. Adds a one-page record of what was done to be fair.'),
     ('19', 'v19/index.html', '30 November 2026', 'Restores one act on the author\'s own first-hand account, marked as his and on his responsibility.'),
-    ('20', 'index.html', '30 November 2026', 'Adds a count of what eleven of the thirteen people posted on Facebook, and one act for each who marked International Men\'s Day.'),
+    ('20', 'v20/index.html', '30 November 2026', 'Adds a count of what eleven of the thirteen people posted on Facebook, and one act for each who marked International Men\'s Day.'),
+    ('21', 'index.html', '30 November 2026', 'The envoy\'s absence now rests on his own published words, not the author\'s account.'),
 ]
 NOTES = {
+ '21': [
+  ('The act against Dan Repacholi now quotes his own reply, "no. Parliament isn\'t sitting.", and links to the post it sits under. His number is unchanged.', 'The reply was found in the comments under his own post of 18 November 2026. The author had said it was there.'),
+  ('Removed: the section "The author\'s own account", and the exception in the method that allowed an act on the author\'s word.', 'No act needs it now. Every act on the page again links to a published source.'),
+  ('The person who asked the question is not named.', 'They are a member of the public.'),
+ ],
  '20': [
   ('New page: "What they posted", a count of recent Facebook posts by eleven of the thirteen people, sorted by a stated rule, with each post quoted and linked.', 'The author\'s instruction: read the politicians\' own public posts, pick anything that fits a stated rule, and say how it was counted. A politician\'s own page is treated as a source.'),
   ('New act, +1, for four people: posting publicly to mark International Men\'s Day 2026. Applied to everyone who did it: Repacholi, Bell, O\'Brien and Kearney.', 'One mechanical rule applied the same way to all, whichever block they were in. No other post was turned into an act; the rest are shown as counts and quotes for the reader to weigh.'),
@@ -228,6 +234,10 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 21', [
+  ('Author', 'Said the envoy had reported the absence in a Facebook post or comment, and to look harder.'),
+  ('AI', 'It was there. My first search had failed because I gave the reader shortened post addresses, and I had reported that search as done when it had captured the wrong pages. Searched properly, his reply is under his own post from the day before the event.'),
  ]),
  ('Version 20', [
   ('Author', 'Check the politicians\' Facebook posts for Men\'s Day and for violence against women; they can be sorted by topic and counted. It does not have to be thorough: say what was picked and how it was counted. No need to show him first, since politicians are accountable for what they publish. Keep it unbiased.'),
@@ -1055,7 +1065,7 @@ fr=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
  '<section><h2>What the page is</h2><p>A count of acts on the public record by '+str(len(COUNT))+' members of the Australian Parliament: '+str(_acts)+' acts in all. Each act is marked as moving toward, or away from, one stated point. The page says of itself that it is not correct, that it takes a biased stance, that it never aimed to be neutral, and that it does not aim to misrepresent anyone.</p></section>',
  '<section><h2>Steps taken</h2><ol>'
  f'<li><b>Every act links to a published source.</b> Since version 13 the page cannot be built if an act has no link. All {_acts} acts carry one.</li>'
- '<li><b>One act rests on the author\'s own account</b> and not on a published report. It is marked as his, he takes responsibility for it, and it links to the one related post that could be found. No other unsourced act is accepted from anyone.</li>'
+ '<li><b>An act the author had witnessed was held off the page until a published source was found.</b> It was restored on his own account for two versions, marked as his, and then replaced with the person\'s own published words.</li>'
  '<li><b>A wrongly attributed statement was removed when it was found</b>, in version 13, and the change record says whose error it was.</li>'
  '<li><b>Wording was changed to match the sources</b> where earlier versions had paraphrased more strongly than the source supports.</li>'
  '<li><b>A claim was withdrawn when its source could not be found</b>, in version 7, and the page says it does not make that claim.</li>'

@@ -1,5 +1,5 @@
 {
- "version": "20",
+ "version": "21",
  "date": "30 November 2026",
  "source": "https://meow-meow.io/fairness-ticket/",
  "method": "Each kind of act on the public record that moves toward the point counts +1; each that moves away counts -1. The number is the total. People with the same number share a block. People with nothing on the record about the point are not listed.",
@@ -63,9 +63,9 @@
     },
     {
      "value": -1,
-     "act": "Did not attend the action to end male suicide at Parliament House in November 2026. The reason given was that Parliament was not sitting. This act rests on the author's own account, and he takes responsibility for it.",
-     "source": "the author's own account. His own post about International Men's Day shows him at a council event in Maitland: Facebook",
-     "link": "https://meow-meow.io/fairness-ticket/#witness"
+     "act": "On 18 November 2026 a member of the public asked him, under his own post, whether he would be at the lawn of Parliament House the next day for the display for men lost to suicide. He replied: \"no. Parliament isn't sitting.\"",
+     "source": "his reply in the comments under his own post, Facebook",
+     "link": "https://www.facebook.com/DanRepacholi/posts/pfbid02rJZai3dihfywGSAknANi2vj2tASSvsN66u3VRH5HF4cZn34hxuasz9pGMiFttcx3l"
     },
     {
      "value": 1,
