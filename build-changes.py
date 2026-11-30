@@ -30,9 +30,13 @@ VERSIONS = [
     ('19', 'v19/index.html', '30 November 2026', 'Restores one act on the author\'s own first-hand account, marked as his and on his responsibility.'),
     ('20', 'v20/index.html', '30 November 2026', 'Adds a count of what eleven of the thirteen people posted on Facebook, and one act for each who marked International Men\'s Day.'),
     ('21', 'v21/index.html', '30 November 2026', 'The envoy\'s absence now rests on his own published words, not the author\'s account.'),
-    ('22', 'index.html', '30 November 2026', 'Sets a start date: only acts on or after 15 October 2026 are counted.'),
+    ('22', 'v22/index.html', '30 November 2026', 'Sets a start date: only acts on or after 15 October 2026 are counted.'),
+    ('23', 'index.html', '30 November 2026', 'Shows the acts from before the start date, marked as not counted.'),
 ]
 NOTES = {
+ '23': [
+  ('New section: "Before the start date", listing the eleven earlier acts with their sources, each marked as not counted.', 'The author\'s decision: what was removed may still matter and can be shown, but the page has to follow its own rule, so none of it is counted.'),
+ ],
  '22': [
   ('Only acts on or after 15 October 2026 are counted. That is the day the allegations against Senator Steele-John became public.', 'The author\'s decision, to bound the page in a way people can understand. He accepted in advance that it would remove acts he had asked for.'),
   ('No longer counted, because they happened before the start date: the media conference of 8 April 2026; the Prime Minister\'s speech of February 2024; the estimates answer of February 2026; the three acts recorded for Pauline Hanson; the shadow envoy appointment of May 2026; the envoy\'s role, the platform change and the young men\'s group.', 'The same rule applied to every act, whichever way it counted.'),
@@ -242,6 +246,10 @@ SAID = [
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
  ]),
+ ('Version 23', [
+  ('Author', 'The things that were removed can be included too. They may be important. But the page cannot include everything, and it has to follow its own rules for anything to mean anything.'),
+  ('AI', 'They are back on the page in a separate list, each with its source and the way it would have counted, and none of them changes anyone\'s number.'),
+ ]),
  ('Version 22', [
   ('Author', 'Set a date: the day the allegations against the senator were made public. If that removes the media conference, so be it. The page needs a bound people can understand.'),
   ('AI', 'The date is 15 October 2026. Applying it removes eleven acts, five that counted against people and six that counted for them, and takes four people out of the blocks. One of the acts it removes is the one the author asked me to add four versions ago.'),
@@ -398,6 +406,11 @@ for n in _nums:
     _bl+=f'<details class="blk"><summary><b>Block {_let[n]}</b><span class="num">{_fmt(n)}</span><span class="cnt">{len(mem)} {"person" if len(mem)==1 else "people"}</span></summary><ul>'+''.join(f'<li><b>{E(p[0])}</b>, {E(p[1])}. <a href="#p{i}">Record</a></li>' for i,p in mem)+'</ul></details>\n'
 _rc=''.join(f'<div id="p{i}" class="person"><h3>{E(nm)} <span class="n">{_fmt(_tot(acts))}</span></h3><ul>'+''.join(f'<li><b>{"+1" if v>0 else "−1"}</b> {t} <span class="src">Source: {src}.</span></li>' for v,t,src in acts)+'</ul></div>\n' for i,(nm,role,acts) in enumerate(COUNT))
 _ix=(HERE/'index.html').read_text()
+_MON=['January','February','March','April','May','June','July','August','September','October','November','December']
+_dt=lambda d: f"{int(d[8:])} {_MON[int(d[5:7])-1]} {d[:4]}" if d[5:]!='01-01' else d[:4]
+_old=sorted([(a[3],n,a) for n,r,acts in COUNT_ALL for a in acts if a[3]<START], reverse=True)
+_ob='<details class="blk"><summary><b>'+str(len(_old))+' earlier acts</b><span class="cnt">on the record, not counted</span></summary><ul>'+''.join(f'<li><b>{E(n)}</b>, {_dt(d)}. {a[1]} <span class="src">Would have counted {"+1" if a[0]>0 else "−1"}. Source: {a[2]}.</span></li>' for d,n,a in _old)+'</ul></details>'
+_ix=re.sub(r'(<!--old-->).*?(<!--/old-->)', lambda m: m.group(1)+_ob+m.group(2), _ix, count=1, flags=re.S)
 _ix=re.sub(r'(<div class="blocks">\n).*?(  </div>)', lambda m: m.group(1)+_bl+m.group(2), _ix, count=1, flags=re.S)
 _ix=re.sub(r'(<section id="people">.*?</p>\n)(?:<div id="p\d+".*?</div>\n)+(</section>)', lambda m: m.group(1)+_rc+m.group(2), _ix, count=1, flags=re.S)
 _mem=json.loads((HERE/'members.json').read_text()); _in={nm for nm,_,_ in COUNT}
