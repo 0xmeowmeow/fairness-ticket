@@ -1,5 +1,5 @@
 {
- "version": "14",
+ "version": "15",
  "date": "30 November 2026",
  "source": "https://meow-meow.io/fairness-ticket/",
  "method": "Each kind of act on the public record that moves toward the point counts +1; each that moves away counts -1. The number is the total. People with the same number share a block. People with nothing on the record about the point are not listed.",
@@ -224,14 +224,20 @@
   {
    "name": "David Shoebridge",
    "role": "Senator, New South Wales",
-   "number": -1,
-   "block": "E",
+   "number": -2,
+   "block": "F",
    "acts": [
     {
      "value": -1,
      "act": "As party leader, announced Steele-John's leave within two days of a letter becoming public, on matters his party had examined in 2016 and found not substantiated.",
      "source": "ABC, 15 October 2026",
      "link": "https://www.abc.net.au/news/2026-10-15/greens-jordon-steele-john-alleged-inappropriate-comments/107270620"
+    },
+    {
+     "value": -1,
+     "act": "On 8 April 2026 stood at a media conference beside a writer who has said, in her own words, that she tweeted \"kill all men\" (her words, ABC, 29 September 2016). No federal politician was found to have criticised this. Anyone who has can send the source and will have it counted.",
+     "source": "Green Left, April 2026",
+     "link": "https://www.greenleft.org.au/2026/1451/news/australians-join-biggest-ever-global-sumud-flotilla-gaza"
     }
    ]
   }

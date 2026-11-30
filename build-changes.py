@@ -22,9 +22,15 @@ VERSIONS = [
     ('11', 'v11/index.html', '30 November 2026', 'Names the pattern the evidence shows, gamma bias, and makes removing it the job of the office for men.'),
     ('12', 'v12/index.html', '30 November 2026', 'Removes party from the page. People are grouped in lettered blocks by a count of recorded acts.'),
     ('13', 'v13/index.html', '30 November 2026', 'Every act now links to a source. One act was wrongly attributed and is removed; one had no published source and is removed.'),
-    ('14', 'index.html', '30 November 2026', 'Lists by name every member of Parliament with nothing counted, under a title the author chose.'),
+    ('14', 'v14/index.html', '30 November 2026', 'Lists by name every member of Parliament with nothing counted, under a title the author chose.'),
+    ('15', 'index.html', '30 November 2026', 'Adds one act: a senator standing at a media conference beside a writer who has said "kill all men".'),
 ]
 NOTES = {
+ '15': [
+  ('New act against David Shoebridge: on 8 April 2026 he stood at a media conference beside a writer who has said, in her own words, that she tweeted "kill all men". His number goes from −1 to −2.', 'The author asked for it to be counted as an act. Two sources: a report of the media conference, and her own words in a 2016 interview.'),
+  ('A line under that act says no federal politician was found to have criticised it.', 'The author asked whether silence could be counted. The AI advised against scoring individuals for silence, because silence has no source, and suggested stating what was found instead. One search was made.'),
+  ('Not restored: the envoy\'s absence from the action to end male suicide.', 'The author said it was reported in a Facebook post. The AI read the envoy\'s public page and the comments on his four Men\'s Day posts and did not find it. It goes back when the post is located.'),
+ ],
  '14': [
   ('New section: "Blind, Avoidant, Inactive, or Ignorant", listing every current member of both houses who has no act counted.', 'The author\'s decision and the author\'s title. His reasoning: the count concedes as much as it can, since any single act of any size gives a person a number, so those with none can be named as a group and the name can be a judgment.'),
   ('The title carries a link asking "Are we wrong? Tell us here".', 'The author\'s wording. He holds that he is not required to search each member\'s record, because the submission form exists for that.'),
@@ -197,6 +203,12 @@ SAID = [
   ('AI', 'Checked the new answers for bias afterwards. Three things in them were the author\'s views and not established by the page: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
+ ('Version 15', [
+  ('Author', 'The event where certain members stood beside the writer is an act, and has to be added. A politician\'s Facebook page is an official channel and should be treated as a source.'),
+  ('Author', 'Did any of them criticise it? The absence of that is also an act. A lot of this feeds on not calling out, because doing so would cost political capital. It is weaponised silence.'),
+  ('AI', 'I found no politician criticising it. I agreed about the mechanism and advised against giving individuals a number for silence: silence has no source, everyone is silent about almost everything so someone has to choose which silences count, and the list of members with nothing counted already carries it.'),
+  ('Author', 'What is being measured is what a stance costs in political capital, and the cost is not even: calling out another party costs less than calling out your own. It cannot be measured, so raw unweighted numbers that people can see are not equal are better. He does not want to contact politicians yet; it means more if people choose to engage.'),
  ]),
  ('Version 14', [
   ('Author', 'The method shows what people do and counts any action. It makes the case for the other side with the greatest concessions and generosity. That allows one ace card: list every person who did not get a number, and choose what that group is called. It is a judgment, not an abstract letter. All it takes to move is any single thing, no matter how small.'),
