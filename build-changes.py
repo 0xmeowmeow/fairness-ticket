@@ -157,6 +157,12 @@ SAID = [
  ('Version 9', [
   ('Author', 'Asked for one more thing to be added: support for trans men and trans women. Both need support. The fight is for men, it has large effects on trans people too, and neither group is completely included or excluded.'),
  ]),
+ ('Questions page, after version 9', [
+  ('AI', 'A second read of the comments found five things being said: whether the ranking rests on words or votes; that the author will not say what happened to him; that he is not objective because he is a man; why he does not work inside the Greens; and one commenter being pressed about a party\'s position on gender identity. I suggested answering the first four and leaving the fifth alone.'),
+  ('Author', 'Gave his answer to all five and asked for all of them to go up as he said them, including his reason for not saying what happened to him: "I don\'t owe anyone anything so don\'t pretend I do."'),
+  ('AI', 'Checked the new answers for bias afterwards. Three things are the author\'s views and are marked as his, because the page does not establish them: that the Greens\' behaviour is cult-like, that hypocrisy is what moves people from the left to One Nation, and why the Greens leader acted as he did over Steele-John.'),
+  ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
+ ]),
  ('Version 7', [
   ('Author', 'Said the suggestion had come from a party supporter, a woman who strongly supports women and who saw the affair as gender being used as a weapon. Said that if the source could not be found the claim would not be made, even as circumstantial: "I am not going around inventing conspiracies."'),
   ('AI', 'I found commentary that makes the argument you remember, about women\'s safety being used for political ends, and that asks who benefits if he is not in Parliament. It does not mention the leadership ballot or any candidate in it. By your own test the claim comes out.'),
@@ -677,6 +683,26 @@ FAQ_COMMENTS = [
   ['Both true. Australia has only an implied freedom of political communication, which is exactly why what Parliament writes into a law matters so much. The page does not argue for no limits. It argues that whoever sets the limits should be answerable: the decisions visible, the mistakes counted, and a way to contest them.']),
  ('nobetter', 'One Nation and the Liberals will not protect free speech either.',
   ['The page agrees. One Nation voted for the defence bill with its secret zones and no exception for journalists. The Liberals voted for that and for the hate speech laws. <a href="'+BASE+'#preference">No party passes every time</a>, and the table shows how each one voted.']),
+ ('words', 'Is this built on what politicians say, or on how they vote?',
+  ['Both, and the gap between the two is the basis of the whole argument. The Greens are the case. Their justice policy asserts the right to a fair hearing. When that was tested on their own senator, Jordon Steele-John, the leader announced his leave within two days of a letter becoming public, over matters the party had already examined and found not substantiated. The author\'s view is that this is not fair: a party that calls out its opponents for failing a standard is guilty of failing it itself. The facts are on <a href="'+BASE+'steele-john/">the Steele-John page</a>.',
+   'Which scores rest on votes: the defence bill, the Digital Duty of Care bill, the hate speech laws, Labor\'s 2023 family law changes, and every floor-crossing credited to a named person.',
+   'Which rest on things done without a vote: the $217.6 million package and who it names, the envoys for men\'s health, the Greens\' handling of their senator, the 2019 family law inquiry.',
+   'Which rest on words: published party policy, ministers\' statements, and speeches, including the One Nation senator\'s calls for an office for men. One Nation has never held government, so most of what it scores on is words, and of its two votes counted here, one went against the rule and cost it points. The <a href="'+BASE+'#evidence">evidence section</a> says what each score stands on.']),
+ ('whysay', 'Why won\'t the author say what happened to him? Without it the posts look incoherent.',
+  ['His answer, in his words: "Because I don\'t think it will help anyone. I can support this with evidence, but I am not going to. If you don\'t accept that, go fuck yourself."',
+   'He does not owe anyone an account of his life, and this page does not pretend he does.',
+   'He has also tried answering. Each time, the goalposts moved. His conclusion is that the demand cannot be met, because the people making it do not accept the frame, and what is being attacked is his credibility and not his argument. The argument is on these pages with its sources, and none of it depends on his story.']),
+ ('objective', 'The author is a man. He is not objective about this.',
+  ['Correct. Neither is anyone else. The author has said in terms that this is not objective: it is one man\'s account of his own vote, and the decision is rooted in helping himself first.',
+   'Having a stake in something does not make an argument about it wrong. To show it is wrong, name the step that fails and <a href="'+BASE+'submit/">send it in</a>.']),
+ ('whynotgreens', 'Why not work for this inside the Greens? Their policy comes up from the members.',
+  ['The author finds this the hardest part. The Greens are the whole problem inside a single party: the senator ranked first on this page and the leader ranked last belong to the same party.',
+   'His view is that the party\'s behaviour around this is cult-like, and that at this point it is not worth his effort to engage with it. That is his judgment, and it is not a score. The scores and what they stand on are in <a href="'+BASE+'#evidence">the evidence</a>.']),
+ ('sides', 'In the comments, one person was pressed to answer for a whole party\'s position on gender identity, and the author was asked which side he is on. Where does he stand?',
+  ['What he will say about trans and intersex people is on the ranking, under <a href="'+BASE+'#after">who this includes</a>. He took the rest to a private conversation.',
+   'His view of why these arguments go the way they do: they force a stance that was unstated out into the open, and any answer divides people. People attack from a fixed frame and ignore it when their own side does the same thing.',
+   'He holds that hypocrisy is the engine that moves people from the left to One Nation, and that the left needs to face that even if it costs them in the short term. He holds that it is why the Greens leader abandoned Steele-John: the senator did not fit the frame, and the party\'s own conduct showed the hypocrisy. It could not be hidden, because every option open to the party forced it into the light.',
+   'These are the author\'s views. What is established about the Steele-John affair, and what is not, is on <a href="'+BASE+'steele-john/">its own page</a>.']),
 ]
 
 fb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · questions</div><h1>Questions people ask</h1>',
@@ -685,7 +711,7 @@ fb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
  '<ul>'+''.join(f'<li><a href="#{i}">{E(q)}</a></li>' for i,q,_ in FAQ)+'</ul><p><b>Raised in the comments</b></p><ul>'+''.join(f'<li><a href="#{i}">{E(q)}</a></li>' for i,q,_ in FAQ_COMMENTS)+'</ul></section>']
 for i,q,ps_ in FAQ:
     fb.append(f'<section id="{i}"><h2>{E(q)}</h2>'+''.join(f'<p>{x}</p>' for x in ps_)+'</section>')
-fb.append('<section id="from-comments"><h2>Raised in the comments</h2><p>The questions below come from public comments on the author\'s posts in November 2026: about 300 comments on four posts. They have been reworded and grouped by how often they came up. Nobody is named and nobody is quoted. Several of them are objections, stated as the objector would put them.</p></section>')
+fb.append('<section id="from-comments"><h2>Raised in the comments</h2><p>The questions below come from public comments on the author\'s posts in November 2026: about 300 comments on four posts, and a second read of about 200 comments on twelve posts. They have been reworded and grouped by how often they came up. Nobody is named and nobody is quoted. Several of them are objections, stated as the objector would put them.</p></section>')
 for i,q,ps_ in FAQ_COMMENTS:
     fb.append(f'<section id="{i}"><h2>{E(q)}</h2>'+''.join(f'<p>{x}</p>' for x in ps_)+'</section>')
 fb.append(f'<footer>Have a question that is not here? <a href="{BASE}submit/">Send it in</a>.</footer></div>')
