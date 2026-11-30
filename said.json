@@ -1,0 +1,859 @@
+{
+ "window": [
+  "15 October 2026",
+  "30 November 2026"
+ ],
+ "phrases": [
+  {
+   "phrase": "violence against women",
+   "cell": "receiving harm",
+   "sex": "women",
+   "n": 37,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22violence%20against%20women%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "violence against men",
+   "cell": "receiving harm",
+   "sex": "men",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22violence%20against%20men%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "female victims",
+   "cell": "receiving harm",
+   "sex": "women",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22female%20victims%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "male victims",
+   "cell": "receiving harm",
+   "sex": "men",
+   "n": 1,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22male%20victims%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "women killed",
+   "cell": "receiving harm",
+   "sex": "women",
+   "n": 2,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22women%20killed%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "men killed",
+   "cell": "receiving harm",
+   "sex": "men",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22men%20killed%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "female suicide",
+   "cell": "receiving harm",
+   "sex": "women",
+   "n": 1,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22female%20suicide%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "male suicide",
+   "cell": "receiving harm",
+   "sex": "men",
+   "n": 1,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22male%20suicide%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "women's violence",
+   "cell": "doing harm",
+   "sex": "women",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22women%27s%20violence%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "men's violence",
+   "cell": "doing harm",
+   "sex": "men",
+   "n": 2,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22men%27s%20violence%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "female perpetrators",
+   "cell": "doing harm",
+   "sex": "women",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22female%20perpetrators%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "male perpetrators",
+   "cell": "doing harm",
+   "sex": "men",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22male%20perpetrators%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "women who use violence",
+   "cell": "doing harm",
+   "sex": "women",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22women%20who%20use%20violence%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "men who use violence",
+   "cell": "doing harm",
+   "sex": "men",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22men%20who%20use%20violence%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "International Women's Day",
+   "cell": "doing good",
+   "sex": "women",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22International%20Women%27s%20Day%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "International Men's Day",
+   "cell": "doing good",
+   "sex": "men",
+   "n": 4,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22International%20Men%27s%20Day%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "women's health",
+   "cell": "receiving good",
+   "sex": "women",
+   "n": 41,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22women%27s%20health%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "men's health",
+   "cell": "receiving good",
+   "sex": "men",
+   "n": 12,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22men%27s%20health%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "Office for Women",
+   "cell": "receiving good",
+   "sex": "women",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22Office%20for%20Women%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "office for men",
+   "cell": "receiving good",
+   "sex": "men",
+   "n": 1,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22office%20for%20men%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "female privilege",
+   "cell": "receiving good",
+   "sex": "women",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22female%20privilege%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "male privilege",
+   "cell": "receiving good",
+   "sex": "men",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22male%20privilege%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "women's safety",
+   "cell": "receiving good",
+   "sex": "women",
+   "n": 6,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22women%27s%20safety%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  },
+  {
+   "phrase": "men's safety",
+   "cell": "receiving good",
+   "sex": "men",
+   "n": 0,
+   "url": "https://parlinfo.aph.gov.au/parlInfo/search/summary/summary.w3p;adv=yes;orderBy=date-eFirst;page=0;query=%22men%27s%20safety%22%20Dataset%3Ahansardr,hansards%20Date%3A15%2F10%2F2026%20%3E%3E%2030%2F11%2F2026;resCount=100"
+  }
+ ],
+ "speeches": [
+  {
+   "id": "chamber/hansardr/29198/0318",
+   "speaker": "Ed Husic",
+   "presiding": false,
+   "date": "26/11/2026",
+   "title": "Federation Chamber - ADJOURNMENT - Domestic, Family and Sexual Violence",
+   "phrases": [
+    "violence against women",
+    "women killed"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29254/0094",
+   "speaker": "Dorinda Cox",
+   "presiding": false,
+   "date": "25/11/2026",
+   "title": "STATEMENTS BY SENATORS - Domestic, Family and Sexual Violence",
+   "phrases": [
+    "violence against women",
+    "women's health",
+    "women's safety"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29197/0068",
+   "speaker": "Andrew Wilkie",
+   "presiding": false,
+   "date": "25/11/2026",
+   "title": "STATEMENTS BY MEMBERS - 16 Days of Activism against Gender-Based Violence",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29197/0094",
+   "speaker": "Kara Cook",
+   "presiding": false,
+   "date": "25/11/2026",
+   "title": "STATEMENTS BY MEMBERS - International Day for the Elimination of Violence Against Women",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29197/0256",
+   "speaker": "Monique Ryan",
+   "presiding": false,
+   "date": "25/11/2026",
+   "title": "ADJOURNMENT - International Day for the Elimination of Violence Against Women",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29197/0282",
+   "speaker": "Fiona Phillips",
+   "presiding": false,
+   "date": "25/11/2026",
+   "title": "Federation Chamber - CONSTITUENCY STATEMENTS - Domestic, Family and Sexual Violence",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29197/0302",
+   "speaker": "Tanya Plibersek",
+   "presiding": false,
+   "date": "25/11/2026",
+   "title": "Federation Chamber - CONSTITUENCY STATEMENTS - International Day for the Elimination of Violence Against Women , Sydney Electorate: Community Services",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29253/0051",
+   "speaker": "Nick McKim",
+   "presiding": false,
+   "date": "24/11/2026",
+   "title": "STATEMENTS BY SENATORS - Domestic, Family and Sexual Violence",
+   "phrases": [
+    "men's violence",
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29196/0062",
+   "speaker": "Jodie Belyea",
+   "presiding": false,
+   "date": "24/11/2026",
+   "title": "STATEMENTS BY MEMBERS - 16 Days of Activism against Gender-Based Violence",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29196/0086",
+   "speaker": "Claire Clutterham",
+   "presiding": false,
+   "date": "24/11/2026",
+   "title": "STATEMENTS BY MEMBERS - 16 Days of Activism against Gender-Based Violence",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29195/0284",
+   "speaker": "Sharon Claydon",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "MOTIONS - International Day for the Elimination of Violence Against Women",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29195/0285",
+   "speaker": "Mary Aldred",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "MOTIONS - International Day for the Elimination of Violence Against Women",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29195/0286",
+   "speaker": "Kara Cook",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "MOTIONS - International Day for the Elimination of Violence Against Women",
+   "phrases": [
+    "violence against women",
+    "women killed"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29195/0287",
+   "speaker": "Zali Steggall",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "MOTIONS - International Day for the Elimination of Violence Against Women",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29195/0288",
+   "speaker": "Matt Smith",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "MOTIONS - International Day for the Elimination of Violence Against Women",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29195/0289",
+   "speaker": "Alison Penfold",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "MOTIONS - International Day for the Elimination of Violence Against Women",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29252/0019",
+   "speaker": "Ellie Whiteaker",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "BILLS - Online Safety Amendment (Digital Duty of Care) Bill 2026 - Second Reading",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29194/0224",
+   "speaker": "Jodie Belyea",
+   "presiding": false,
+   "date": "29/10/2026",
+   "title": "BILLS - Child Support and Family Assistance Legislation Amendment (Ending Financial Abuse in the Child Support Scheme No. 1) Bill 2026 - Second Reading",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29193/0004",
+   "speaker": "Milton Dick",
+   "presiding": true,
+   "date": "28/10/2026",
+   "title": "COMMITTEES - Selection Committee - Report",
+   "phrases": [
+    "violence against women",
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29192/0129",
+   "speaker": "Monique Ryan",
+   "presiding": false,
+   "date": "27/10/2026",
+   "title": "MATTERS OF PUBLIC IMPORTANCE - Social Cohesion",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29192/0148",
+   "speaker": "Tanya Plibersek",
+   "presiding": false,
+   "date": "27/10/2026",
+   "title": "BILLS - Online Safety Amendment (Digital Duty of Care) Bill 2026 - Second Reading",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29192/0156",
+   "speaker": "Llew O'Brien",
+   "presiding": false,
+   "date": "27/10/2026",
+   "title": "BILLS - Online Safety Amendment (Digital Duty of Care) Bill 2026 - Second Reading",
+   "phrases": [
+    "male victims",
+    "men's violence",
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29192/0158",
+   "speaker": "Sophie Scamps",
+   "presiding": false,
+   "date": "27/10/2026",
+   "title": "BILLS - Online Safety Amendment (Digital Duty of Care) Bill 2026 - Second Reading",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29191/0027",
+   "speaker": "Michelle Rowland",
+   "presiding": false,
+   "date": "26/10/2026",
+   "title": "MOTIONS - Member for Indi",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29190/0045",
+   "speaker": "Alison Byrnes",
+   "presiding": false,
+   "date": "15/10/2026",
+   "title": "BILLS - Child Support and Family Assistance Legislation Amendment (Ending Financial Abuse in the Child Support Scheme No. 1) Bill 2026 - Second Reading",
+   "phrases": [
+    "violence against women"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29253/0265",
+   "speaker": "Malcolm Roberts",
+   "presiding": false,
+   "date": "24/11/2026",
+   "title": "ADJOURNMENT - Child Abuse",
+   "phrases": [
+    "female suicide"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29193/0088",
+   "speaker": "Rowan Holzberger",
+   "presiding": false,
+   "date": "28/10/2026",
+   "title": "STATEMENTS BY MEMBERS - Mental Health",
+   "phrases": [
+    "male suicide"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29195/0604",
+   "speaker": "Andrew Willcox",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "Federation Chamber - STATEMENTS BY MEMBERS - Dawson Electorate: International Men's Day",
+   "phrases": [
+    "International Men's Day"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29249/0308",
+   "speaker": "Tyron Whitten",
+   "presiding": false,
+   "date": "17/11/2026",
+   "title": "ADJOURNMENT - International Men's Day",
+   "phrases": [
+    "International Men's Day",
+    "office for men"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29255/0117",
+   "speaker": "Sue Lines",
+   "presiding": true,
+   "date": "26/11/2026",
+   "title": "COMMITTEES - Aboriginal and Torres Strait Islander Affairs Joint Committee, Community Affairs Legislation Committee, Community Affairs References Committee, Economics Legislation Committee, Economics References Committee, Education and Employment Legislation Committee, Education and Employment References Committee, Environment and Communications Legislation Committee, Environment and Communications References Committee, Finance and Public Administration Legislation Committee, Finance and Public Administration References Committee, Foreign Affairs, Defence and Trade Legislation Committee, Foreign Affairs, Defence and Trade References Committee, Legal and Constitutional Affairs Legislation Committee, Legal and Constitutional Affairs References Committee, Migration Joint Committee, National Disability Insurance Scheme Joint Committee, Public Works Joint Committee, Rural and Regional Affairs and Transport Legislation Committee, Rural and Regional Affairs and Transport References Committee, Senators' Interests Committee, Women's Health Select Committee - Membership",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29255/0118",
+   "speaker": "Katy Gallagher",
+   "presiding": false,
+   "date": "26/11/2026",
+   "title": "COMMITTEES - Aboriginal and Torres Strait Islander Affairs Joint Committee, Community Affairs Legislation Committee, Community Affairs References Committee, Economics Legislation Committee, Economics References Committee, Education and Employment Legislation Committee, Education and Employment References Committee, Environment and Communications Legislation Committee, Environment and Communications References Committee, Finance and Public Administration Legislation Committee, Finance and Public Administration References Committee, Foreign Affairs, Defence and Trade Legislation Committee, Foreign Affairs, Defence and Trade References Committee, Legal and Constitutional Affairs Legislation Committee, Legal and Constitutional Affairs References Committee, Migration Joint Committee, National Disability Insurance Scheme Joint Committee, Public Works Joint Committee, Rural and Regional Affairs and Transport Legislation Committee, Rural and Regional Affairs and Transport References Committee, Senators' Interests Committee, Women's Health Select Committee - Membership",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29198/0314",
+   "speaker": "Madonna Jarrett",
+   "presiding": false,
+   "date": "26/11/2026",
+   "title": "Federation Chamber - ADJOURNMENT - Labor Government",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29254/0049",
+   "speaker": "Sarah Henderson",
+   "presiding": false,
+   "date": "25/11/2026",
+   "title": "MOTIONS - Health Care: Maternity Services",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29196/0078",
+   "speaker": "Ash Ambihaipahar",
+   "presiding": false,
+   "date": "24/11/2026",
+   "title": "STATEMENTS BY MEMBERS - Menopause and Perimenopause",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29196/0134",
+   "speaker": "Ali France",
+   "presiding": false,
+   "date": "24/11/2026",
+   "title": "BILLS - National Health Amendment (Cheaper Medicines) Bill 2026 - Second Reading",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29196/0136",
+   "speaker": "Fiona Phillips",
+   "presiding": false,
+   "date": "24/11/2026",
+   "title": "BILLS - National Health Amendment (Cheaper Medicines) Bill 2026 - Second Reading",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29253/0121",
+   "speaker": "Steph Hodgins-May",
+   "presiding": false,
+   "date": "24/11/2026",
+   "title": "QUESTIONS WITHOUT NOTICE: TAKE NOTE OF ANSWERS - Health Care: Maternity Services",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29195/0561",
+   "speaker": "Kara Cook",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Perinatal Mental Health Week",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29195/0564",
+   "speaker": "Anne Webster",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Perinatal Mental Health Week",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29195/0567",
+   "speaker": "Renee Coffey",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Perinatal Mental Health Week",
+   "phrases": [
+    "men's health",
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29250/0107",
+   "speaker": "Jacqui Lambie",
+   "presiding": false,
+   "date": "18/11/2026",
+   "title": "STATEMENTS BY SENATORS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29250/0288",
+   "speaker": "Marielle Smith",
+   "presiding": false,
+   "date": "18/11/2026",
+   "title": "ADJOURNMENT - Women's Health Select Committee",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29249/0056",
+   "speaker": "Fatima Payman",
+   "presiding": false,
+   "date": "17/11/2026",
+   "title": "STATEMENTS BY SENATORS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29192/0009",
+   "speaker": "Dan Tehan",
+   "presiding": false,
+   "date": "27/10/2026",
+   "title": "MOTIONS - Prime Minister",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29192/0211",
+   "speaker": "Rebekha Sharkie",
+   "presiding": false,
+   "date": "27/10/2026",
+   "title": "Federation Chamber - CONSTITUENCY STATEMENTS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29191/0177",
+   "speaker": "Sharon Claydon",
+   "presiding": false,
+   "date": "26/10/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29191/0178",
+   "speaker": "Tom Venning",
+   "presiding": false,
+   "date": "26/10/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29191/0179",
+   "speaker": "Ash Ambihaipahar",
+   "presiding": false,
+   "date": "26/10/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29191/0180",
+   "speaker": "Melissa McIntosh",
+   "presiding": false,
+   "date": "26/10/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29191/0181",
+   "speaker": "Jess Teesdale",
+   "presiding": false,
+   "date": "26/10/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29191/0182",
+   "speaker": "Sophie Scamps",
+   "presiding": false,
+   "date": "26/10/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29191/0183",
+   "speaker": "Madonna Jarrett",
+   "presiding": false,
+   "date": "26/10/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29191/0184",
+   "speaker": "Anne Webster",
+   "presiding": false,
+   "date": "26/10/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29191/0185",
+   "speaker": "Gordon Reid",
+   "presiding": false,
+   "date": "26/10/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29191/0186",
+   "speaker": "Michael McCormack",
+   "presiding": false,
+   "date": "26/10/2026",
+   "title": "Federation Chamber - PRIVATE MEMBERS' BUSINESS - Women's Health",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29190/0056",
+   "speaker": "Jodie Belyea",
+   "presiding": false,
+   "date": "15/10/2026",
+   "title": "BILLS - Child Support and Family Assistance Legislation Amendment (Ending Financial Abuse in the Child Support Scheme No. 1) Bill 2026 - Second Reading",
+   "phrases": [
+    "women's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29198/0125",
+   "speaker": "Dan Repacholi",
+   "presiding": false,
+   "date": "26/11/2026",
+   "title": "STATEMENTS BY MEMBERS - Men's Health",
+   "phrases": [
+    "men's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29198/0288",
+   "speaker": "Dan Repacholi",
+   "presiding": false,
+   "date": "26/11/2026",
+   "title": "Federation Chamber - CONSTITUENCY STATEMENTS - Men's Health",
+   "phrases": [
+    "men's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29196/0168",
+   "speaker": "David Moncrieff",
+   "presiding": false,
+   "date": "24/11/2026",
+   "title": "ADJOURNMENT - Hughes Electorate: Community Events, Black, Mr Ron",
+   "phrases": [
+    "men's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29196/0182",
+   "speaker": "Jess Teesdale",
+   "presiding": false,
+   "date": "24/11/2026",
+   "title": "Federation Chamber - GRIEVANCE DEBATE - Bass Electorate: Legends of Launceston",
+   "phrases": [
+    "men's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29195/0339",
+   "speaker": "Dan Repacholi",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "STATEMENTS BY MEMBERS - Health Care: Men's Health Education Rural Van",
+   "phrases": [
+    "men's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29193/0096",
+   "speaker": "Dan Repacholi",
+   "presiding": false,
+   "date": "28/10/2026",
+   "title": "STATEMENTS BY MEMBERS - Mental Health",
+   "phrases": [
+    "men's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29191/0149",
+   "speaker": "Dan Repacholi",
+   "presiding": false,
+   "date": "26/10/2026",
+   "title": "MOTIONS - Member for Indi",
+   "phrases": [
+    "men's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29190/0055",
+   "speaker": "Dan Repacholi",
+   "presiding": false,
+   "date": "15/10/2026",
+   "title": "BILLS - Child Support and Family Assistance Legislation Amendment (Ending Financial Abuse in the Child Support Scheme No. 1) Bill 2026 - Second Reading",
+   "phrases": [
+    "men's health"
+   ]
+  },
+  {
+   "id": "chamber/hansardr/29195/0004",
+   "speaker": "Jodie Belyea",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "COMMITTEES - Petitions Committee - Report",
+   "phrases": [
+    "women's safety"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29252/0063",
+   "speaker": "Ellie Whiteaker",
+   "presiding": false,
+   "date": "23/11/2026",
+   "title": "STATEMENTS BY SENATORS - Liberal Party of Australia",
+   "phrases": [
+    "women's safety"
+   ]
+  },
+  {
+   "id": "chamber/hansards/29250/0013",
+   "speaker": "Penny Allman-Payne",
+   "presiding": false,
+   "date": "18/11/2026",
+   "title": "BILLS - Wearable Recording Devices (Import Control) Bill 2026 - Second Reading",
+   "phrases": [
+    "women's safety"
+   ]
+  }
+ ],
+ "no_speaker": 29
+}

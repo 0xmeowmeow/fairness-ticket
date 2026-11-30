@@ -31,9 +31,16 @@ VERSIONS = [
     ('20', 'v20/index.html', '30 November 2026', 'Adds a count of what eleven of the thirteen people posted on Facebook, and one act for each who marked International Men\'s Day.'),
     ('21', 'v21/index.html', '30 November 2026', 'The envoy\'s absence now rests on his own published words, not the author\'s account.'),
     ('22', 'v22/index.html', '30 November 2026', 'Sets a start date: only acts on or after 15 October 2026 are counted.'),
-    ('23', 'index.html', '30 November 2026', 'Shows the acts from before the start date, marked as not counted.'),
+    ('23', 'v23/index.html', '30 November 2026', 'Shows the acts from before the start date, marked as not counted.'),
+    ('24', 'index.html', '30 November 2026', 'Adds data from the Parliament\'s own record of speeches: a grid for each person, and ten new acts.'),
 ]
 NOTES = {
+ '24': [
+  ('New page: "What they said in Parliament". Every speech in either house from 15 October to 30 November 2026 that uses one of 24 phrases, with its speaker, date and a link to the official record.', 'The author asked for a way to get more data. The Parliament\'s speech search covers every member, needs no login, and gives a permanent link to each speech.'),
+  ('Each person in the blocks now has a grid: how many of their speeches used phrases about women and about men in four situations.', 'The author\'s point: a number on its own needs something beside it to show what it means. The four situations are those of the gamma bias matrix.'),
+  ('Ten new acts, each from a speech read in full. Counted for: Repacholi (two), O\'Brien, Holzberger, Roberts, Willcox, Coffey and Teesdale. Counted against: McKim and Husic.', 'Six people who were on the list of members with nothing counted now have a number. The two acts counted against use the standard the page already applied to ministers: men named only as the source of violence, or addressed as a class.'),
+  ('Not counted: a speech that named only women killed and did not mention men at all.', 'The page\'s existing standard is about leaving out a figure for men from a source that has one. The speech cited a count that covers women only, so the standard does not reach it.'),
+ ],
  '23': [
   ('New section: "Before the start date", listing the thirteen earlier acts with their sources, each marked as not counted.', 'The author\'s decision: what was removed may still matter and can be shown, but the page has to follow its own rule, so none of it is counted.'),
  ],
@@ -246,6 +253,12 @@ SAID = [
   ('Author', 'Had all three removed, along with his remarks on how these arguments operate, as finger-pointing and speculation that shift the issue away from the focus. "All we know is what happened to the party. If people have some explanation, they are welcome to submit evidence. Until then, there is a hole." Asked for his answer on what happened to him to be printed exactly as he wrote it, with nothing added or taken away.'),
   ('AI', 'The words-or-votes question cuts hardest at the party ranked highest. One Nation has never governed, most of its score rests on speeches and policy, and one of its two counted votes went against the rule. The answer says so.'),
  ]),
+ ('Version 24', [
+  ('Author', 'Work out a way to get more data. Each person needs a score that generates a gamma bias quadrant, because a very high score now needs the bias shown beside it to say what the score means.'),
+  ('AI', 'I used the Parliament\'s own record of speeches. It needs no login and covers all members, so it carries none of the risk to the author\'s Facebook account. I searched 24 phrases in mirrored pairs, one about women and one about men for each of the four situations.'),
+  ('AI', 'Before turning any speech into an act I read it in full. Two people in the higher blocks gained acts and one lost a point: the senator credited for asking for fair process also told the Senate that men need to step up and take responsibility, with men appearing only as the source of violence. That is the same standard already applied to a minister, so it counts against him.'),
+  ('AI', 'The envoy\'s number rose by two. On the day the period starts he told the House that men who experience abuse need to be listened to and helped. The author had asked for him to be marked down; the record gives him more for than against.'),
+ ]),
  ('Version 23', [
   ('Author', 'The things that were removed can be included too. They may be important. But the page cannot include everything, and it has to follow its own rules for anything to mean anything.'),
   ('AI', 'They are back on the page in a separate list, each with its source and the way it would have counted, and none of them changes anyone\'s number.'),
@@ -396,6 +409,19 @@ START='2026-10-15'   # the day the allegations against Senator Steele-John becam
 COUNT_ALL=json.loads((HERE/'count.json').read_text())
 COUNT=[[n,r,[a[:3] for a in acts if a[3]>=START]] for n,r,acts in COUNT_ALL]; COUNT=[c for c in COUNT if c[2]]
 _tot=lambda acts: sum(a[0] for a in acts)
+SJ=json.loads((HERE/'said.json').read_text()); CELLS=['Doing good','Doing harm','Receiving good','Receiving harm']
+_pc={x['phrase']:(x['cell'],x['sex']) for x in SJ['phrases']}
+def quad(name):
+    g={c:{'women':set(),'men':set()} for c in CELLS}
+    for sp_ in SJ['speeches']:
+        if sp_['speaker']!=name: continue
+        for ph in sp_['phrases']:
+            c,sx=_pc[ph]; g[c.capitalize()][sx].add(sp_['id'])
+    return {c:(len(g[c]['women']),len(g[c]['men'])) for c in CELLS}
+def quad_html(name, anchor=True):
+    g=quad(name); n=sum(a+b for a,b in g.values())
+    if not n: return '<p class="src">Speeches in Parliament in the period: none used any of the phrases counted.</p>'
+    return '<table class="quad"><tr><th>Speeches in Parliament</th><th>About women</th><th>About men</th></tr>'+''.join(f'<tr><td>{c}</td><td>{g[c][0]}</td><td>{g[c][1]}</td></tr>' for c in CELLS)+'</table>'+(f'<p class="src"><a href="{BASE}said/#{re.sub(r"[^a-z]","",name.lower())}">The speeches behind these numbers</a></p>' if anchor else '')
 _fmt=lambda n: ('+' if n>0 else '−' if n<0 else '')+str(abs(n))
 _nums=sorted({_tot(a) for _,_,a in COUNT},reverse=True); _let={n:'ABCDEFGHIJ'[i] for i,n in enumerate(_nums)}
 for nm,_,acts in COUNT:
@@ -404,7 +430,7 @@ _bl=''
 for n in _nums:
     mem=[(i,p) for i,p in enumerate(COUNT) if _tot(p[2])==n]
     _bl+=f'<details class="blk"><summary><b>Block {_let[n]}</b><span class="num">{_fmt(n)}</span><span class="cnt">{len(mem)} {"person" if len(mem)==1 else "people"}</span></summary><ul>'+''.join(f'<li><b>{E(p[0])}</b>, {E(p[1])}. <a href="#p{i}">Record</a></li>' for i,p in mem)+'</ul></details>\n'
-_rc=''.join(f'<div id="p{i}" class="person"><h3>{E(nm)} <span class="n">{_fmt(_tot(acts))}</span></h3><ul>'+''.join(f'<li><b>{"+1" if v>0 else "−1"}</b> {t} <span class="src">Source: {src}.</span></li>' for v,t,src in acts)+'</ul></div>\n' for i,(nm,role,acts) in enumerate(COUNT))
+_rc=''.join(f'<div id="p{i}" class="person"><h3>{E(nm)} <span class="n">{_fmt(_tot(acts))}</span></h3><ul>'+''.join(f'<li><b>{"+1" if v>0 else "−1"}</b> {t} <span class="src">Source: {src}.</span></li>' for v,t,src in acts)+'</ul>'+quad_html(nm)+'</div>\n' for i,(nm,role,acts) in enumerate(COUNT))
 _ix=(HERE/'index.html').read_text()
 _MON=['January','February','March','April','May','June','July','August','September','October','November','December']
 _dt=lambda d: f"{int(d[8:])} {_MON[int(d[5:7])-1]} {d[:4]}" if d[5:]!='01-01' else d[:4]
@@ -1055,6 +1081,32 @@ gb=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · 
 (HERE/'bias').mkdir(exist_ok=True)
 (HERE/'bias'/'index.html').write_text(page('Fairness Ticket: the bias, and the job','Gamma bias: the pattern the Fairness Ticket documents, what the public record shows, and the narrow job of an office for men.',BASE+'bias/','\n'.join(gb)).replace('</head>','<style>blockquote{margin:.5rem 0;padding:.6rem 1rem;border-left:4px solid var(--muted);background:var(--surface);max-width:68ch}</style></head>',1))
 print('built bias/')
+
+# ---------------------------------------------------------------- what they said in Parliament
+_HL=lambda i,t: f'<a href="https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22{i.replace("/","%2F")}%22">{E(t)}</a>'
+_sn=sorted({x['speaker'] for x in SJ['speeches']}, key=lambda n:(n.split()[-1].lower(),n))
+_pairs=[]
+for c in CELLS:
+    w=[x for x in SJ['phrases'] if x['cell'].capitalize()==c and x['sex']=='women']; m=[x for x in SJ['phrases'] if x['cell'].capitalize()==c and x['sex']=='men']
+    for a,b in zip(w,m): _pairs.append((c,a,b))
+sd=['<div class="wrap">','<section><div class="eyebrow">Fairness Ticket 2026 · the official record</div><h1>What they said in Parliament</h1>',
+ f'<p class="lede">Every speech in the House of Representatives and the Senate from {SJ["window"][0]} to {SJ["window"][1]} that used one of 24 phrases, counted by speaker. Nothing here is scored.</p>',
+ f'<p class="note"><a href="{BASE}">Back to the count</a> · <a href="{BASE}bias/">The bias, and the job</a> · <a href="{BASE}posts/">What they posted</a> · <a href="{BASE}submit/">Submit a correction</a></p></section>',
+ '<section id="rule"><h2>What was picked, and how it was counted</h2><ul>'
+ '<li><b>Source:</b> the Parliament of Australia\'s own search of Hansard, the official record of what is said in both houses.</li>'
+ f'<li><b>Period:</b> {SJ["window"][0]} to {SJ["window"][1]}. The first date is the start date used across this site.</li>'
+ '<li><b>Phrases:</b> 24, in twelve mirrored pairs. Each phrase about women has a matching phrase about men. The pairs are sorted into the four situations of the <a href="'+BASE+'bias/">gamma bias matrix</a>.</li>'
+ '<li><b>What is counted:</b> a speech counts once for a phrase if the phrase appears in it anywhere. The search treats upper and lower case alike.</li>'
+ f'<li><b>Left out:</b> {SJ["no_speaker"]} matching records with no single speaker, such as debate headings and petitions.</li>'
+ '<li>A count says a phrase was used. It does not say how. Each speech is linked so it can be read.</li></ul></section>',
+ '<section id="all"><h2>The whole Parliament</h2><p class="how"><b>How to read this:</b> each row is a pair of matching phrases. The numbers are how many records in the period contain each phrase, before records with no single speaker are left out. International Women\'s Day falls in March, outside the period.</p><div class="tw"><table><tr><th>Situation</th><th>Phrase about women</th><th>Speeches</th><th>Phrase about men</th><th>Speeches</th></tr>'+''.join(f'<tr><td>{c}</td><td><a href="{E(a["url"])}">{E(a["phrase"])}</a></td><td>{a["n"]}</td><td><a href="{E(b["url"])}">{E(b["phrase"])}</a></td><td>{b["n"]}</td></tr>' for c,a,b in _pairs)+'</table></div></section>',
+ '<section id="people"><h2>By speaker</h2><p class="how"><b>How to read this:</b> each row is one person. Each pair of columns is one situation: the number of that person\'s speeches using a phrase about women (W), then a phrase about men (M). Presiding officers are marked, because much of what they say is procedure.</p><div class="tw"><table><tr><th>Speaker</th>'+''.join(f'<th>{c} W</th><th>{c} M</th>' for c in CELLS)+'</tr>'+''.join(f'<tr><td class="t"><a href="#{re.sub(r"[^a-z]","",n.lower())}">{E(n)}</a>{" (presiding)" if any(x["presiding"] for x in SJ["speeches"] if x["speaker"]==n) else ""}</td>'+''.join(f'<td>{quad(n)[c][0]}</td><td>{quad(n)[c][1]}</td>' for c in CELLS)+'</tr>' for n in _sn)+'</table></div></section>']
+for n in _sn:
+    sd.append(f'<section id="{re.sub(r"[^a-z]","",n.lower())}"><h3>{E(n)}</h3><ul>'+''.join(f'<li>{x["date"]}: {_HL(x["id"],x["title"])} <span class="src">Phrases: {E(", ".join(x["phrases"]))}</span></li>' for x in sorted([x for x in SJ["speeches"] if x["speaker"]==n], key=lambda x:(x["date"][6:],x["date"][3:5],x["date"][:2])))+'</ul></section>')
+sd.append(f'<footer>Think a speech is missing or wrongly attributed? <a href="{BASE}submit/">Send it in</a>.</footer></div>')
+(HERE/'said').mkdir(exist_ok=True)
+(HERE/'said'/'index.html').write_text(page('Fairness Ticket: what they said in Parliament','Speeches in the Australian Parliament from 15 October to 30 November 2026 using mirrored phrases about women and men, counted by speaker and linked to Hansard.',BASE+'said/','\n'.join(sd)).replace('</head>','<style>.src{color:var(--muted);font-size:.88rem}section ul{max-width:76ch}h3{margin:.2rem 0}</style></head>',1))
+print('built said/ with', len(SJ['speeches']), 'speeches by', len(_sn), 'speakers')
 
 # ---------------------------------------------------------------- what they posted
 _pj=json.loads((HERE/'posts.json').read_text())

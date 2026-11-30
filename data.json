@@ -1,5 +1,5 @@
 {
- "version": "23",
+ "version": "24",
  "date": "30 November 2026",
  "source": "https://meow-meow.io/fairness-ticket/",
  "method": "Each kind of act on the public record that moves toward the point counts +1; each that moves away counts -1. The number is the total. People with the same number share a block. People with nothing on the record about the point are not listed.",
@@ -34,8 +34,8 @@
   {
    "name": "Dan Repacholi",
    "role": "Member for Hunter",
-   "number": 0,
-   "block": "D",
+   "number": 2,
+   "block": "B",
    "acts": [
     {
      "value": -1,
@@ -48,6 +48,18 @@
      "act": "Posted publicly to mark International Men's Day, 19 November 2026.",
      "source": "their own post, Facebook",
      "link": "https://www.facebook.com/DanRepacholi/posts/pfbid024Mj6tkM3ZAvgwpfEhR6scvHhMrHX2N3M9DXbNrhqKjJL6J5i5Shb2Q24ENmnzBXzl"
+    },
+    {
+     "value": 1,
+     "act": "Told the House, in the debate on a child support bill: \"We also need to listen to men who experience abuse, take their concerns seriously and make sure they can get the help they need.\"",
+     "source": "House Hansard, 15 October 2026",
+     "link": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29190%2F0055%22"
+    },
+    {
+     "value": 1,
+     "act": "Spoke in the House about men's health, four times in the period.",
+     "source": "House Hansard, 26 November 2026, one of the four",
+     "link": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29198%2F0125%22"
     }
    ]
   },
@@ -88,28 +100,40 @@
   {
    "name": "Nick McKim",
    "role": "Senator, Tasmania",
-   "number": 1,
-   "block": "C",
+   "number": 0,
+   "block": "D",
    "acts": [
     {
      "value": 1,
      "act": "Said the investigation into Steele-John would ensure \"procedural fairness and natural justice for everyone\".",
      "source": "ABC, 15 October 2026",
      "link": "https://www.abc.net.au/news/2026-10-15/greens-jordon-steele-john-alleged-inappropriate-comments/107270620"
+    },
+    {
+     "value": -1,
+     "act": "Told the Senate: \"Men's violence against women is at crisis level in Australia,\" and \"men need to step up. Men need to take responsibility and men need to act.\" Men appear in the speech only as the source of violence.",
+     "source": "Senate Hansard, 24 November 2026",
+     "link": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29253%2F0051%22"
     }
    ]
   },
   {
    "name": "Llew O'Brien",
    "role": "Member for Wide Bay",
-   "number": 1,
-   "block": "C",
+   "number": 2,
+   "block": "B",
    "acts": [
     {
      "value": 1,
      "act": "Posted publicly to mark International Men's Day, 19 November 2026.",
      "source": "their own post, Facebook",
      "link": "https://www.facebook.com/llewobrienLNP/posts/pfbid0RjhWj4WKhBhpou7BfXgmPFqua45wcxDLfh7XqievWfW7ow76RiSNrX7MEwp2QNDEl"
+    },
+    {
+     "value": 1,
+     "act": "Told the House: \"to achieve equality we need to understand that men can be and all too often are the victims of violence.\"",
+     "source": "House Hansard, 27 October 2026",
+     "link": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29192%2F0156%22"
     }
    ]
   },
@@ -158,6 +182,90 @@
      "act": "As party leader, announced Steele-John's leave within two days of a letter becoming public, on matters his party had examined in 2016 and found not substantiated.",
      "source": "ABC, 15 October 2026",
      "link": "https://www.abc.net.au/news/2026-10-15/greens-jordon-steele-john-alleged-inappropriate-comments/107270620"
+    }
+   ]
+  },
+  {
+   "name": "Ed Husic",
+   "role": "Member for Chifley",
+   "number": -1,
+   "block": "E",
+   "acts": [
+    {
+     "value": -1,
+     "act": "Told the House there had been \"63 women killed in Australia this year\", and of ending violence said: \"Real men stand up and real men speak out.\" Men are addressed as a class and no man is named as harmed.",
+     "source": "House Hansard, 26 November 2026",
+     "link": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29198%2F0318%22"
+    }
+   ]
+  },
+  {
+   "name": "Rowan Holzberger",
+   "role": "Member for Forde",
+   "number": 1,
+   "block": "C",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Told the House that male suicide \"is still around three-quarters\" of the total, and that male trades workers are being lost at nearly four times the general rate.",
+     "source": "House Hansard, 28 October 2026",
+     "link": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29193%2F0088%22"
+    }
+   ]
+  },
+  {
+   "name": "Malcolm Roberts",
+   "role": "Senator, Queensland",
+   "number": 1,
+   "block": "C",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Told the Senate: \"In 2025, Australia recorded 2,425 male and 858 female suicide deaths,\" and that separation or divorce was a recorded risk factor in about 410 of the male deaths.",
+     "source": "Senate Hansard, 24 November 2026",
+     "link": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29253%2F0265%22"
+    }
+   ]
+  },
+  {
+   "name": "Andrew Willcox",
+   "role": "Member for Dawson",
+   "number": 1,
+   "block": "C",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Spoke in the House for International Men's Day: \"sometimes the bravest thing a bloke can do is ask for someone to show up for them.\"",
+     "source": "House Hansard, 23 November 2026",
+     "link": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29195%2F0604%22"
+    }
+   ]
+  },
+  {
+   "name": "Renee Coffey",
+   "role": "Member for Griffith",
+   "number": 1,
+   "block": "C",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Told the House, on perinatal mental health: \"And we must remember fathers.\" She said one in ten new fathers experience perinatal anxiety or depression.",
+     "source": "House Hansard, 23 November 2026",
+     "link": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29195%2F0567%22"
+    }
+   ]
+  },
+  {
+   "name": "Jess Teesdale",
+   "role": "Member for Bass",
+   "number": 1,
+   "block": "C",
+   "acts": [
+    {
+     "value": 1,
+     "act": "Told the House about an event she set up to celebrate men and boys and to hold \"conversations about men's health, wellbeing and connection\".",
+     "source": "House Hansard, 24 November 2026",
+     "link": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29196%2F0182%22"
     }
    ]
   }
