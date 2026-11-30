@@ -35,7 +35,7 @@ VERSIONS = [
 ]
 NOTES = {
  '23': [
-  ('New section: "Before the start date", listing the eleven earlier acts with their sources, each marked as not counted.', 'The author\'s decision: what was removed may still matter and can be shown, but the page has to follow its own rule, so none of it is counted.'),
+  ('New section: "Before the start date", listing the thirteen earlier acts with their sources, each marked as not counted.', 'The author\'s decision: what was removed may still matter and can be shown, but the page has to follow its own rule, so none of it is counted.'),
  ],
  '22': [
   ('Only acts on or after 15 October 2026 are counted. That is the day the allegations against Senator Steele-John became public.', 'The author\'s decision, to bound the page in a way people can understand. He accepted in advance that it would remove acts he had asked for.'),
@@ -252,7 +252,7 @@ SAID = [
  ]),
  ('Version 22', [
   ('Author', 'Set a date: the day the allegations against the senator were made public. If that removes the media conference, so be it. The page needs a bound people can understand.'),
-  ('AI', 'The date is 15 October 2026. Applying it removes eleven acts, five that counted against people and six that counted for them, and takes four people out of the blocks. One of the acts it removes is the one the author asked me to add four versions ago.'),
+  ('AI', 'The date is 15 October 2026. Applying it removes thirteen acts, six that counted against people and seven that counted for them, and takes four people out of the blocks. One of the acts it removes is the one the author asked me to add four versions ago.'),
  ]),
  ('Version 21', [
   ('Author', 'Said the envoy had reported the absence in a Facebook post or comment, and to look harder.'),
